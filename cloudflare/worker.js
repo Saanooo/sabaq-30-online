@@ -21,6 +21,10 @@ const ITEMS=[
 ];
 const MODES=[['know','ماذا تعرف؟'],['auction','المزاد'],['bell','الجرس'],['picture','الصورة والكلمة'],['tf','صح أم خطأ'],['order','رتّبها'],['quote','من القائل؟'],['proverb','أكمل المثل'],['category','تحدي الفئة'],['golden','الجولة الذهبية']];
 const ROUNDS={know:1,auction:3,bell:5,picture:4,tf:5,order:3,quote:4,proverb:4,category:4,golden:3};
+const BOT_ID=-1;
+const DIFFS={easy:{name:'سهل 🌱',acc:.45,delay:[3500,7000],bell:[3000,6500],bid:.45,bonus:10},medium:{name:'متوسط ⚡',acc:.65,delay:[2200,4500],bell:[1800,4000],bid:.65,bonus:25},hard:{name:'صعب 🔥',acc:.82,delay:[1400,3000],bell:[1000,2500],bid:.85,bonus:50},pro:{name:'محترف 👑',acc:.93,delay:[800,1800],bell:[600,1500],bid:.95,bonus:100}};
+const diffOf=st=>DIFFS[st.difficulty]||DIFFS.medium;
+const randIn=([a,b])=>a+Math.random()*(b-a);
 
 const now=()=>Date.now();
 async function hash(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sabaq30:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -36,33 +40,47 @@ const owned=async uid=>(await all('SELECT item FROM purchases WHERE user_id=?',u
 async function auth(req){const t=(req.headers.get('authorization')||'').replace('Bearer ','');if(!t)return null;const s=await one('SELECT user_id FROM sessions WHERE token=?',t);if(!s)return null;return one('SELECT * FROM users WHERE id=?',s.user_id)}
 async function getRoom(code){const r=await one('SELECT * FROM rooms WHERE code=?',code);if(!r)return null;r.state=JSON.parse(r.state);return r}
 const saveRoom=r=>run('UPDATE rooms SET state=? WHERE code=?',JSON.stringify(r.state),r.code);
-async function playersOf(st){const out=[];for(const id of st.players){const u=await one('SELECT * FROM users WHERE id=?',id);if(u)out.push({...pubUser(u),score:st.scores[id]||0,ready:!!st.ready?.[id]})}return out}
-function newQuestion(mode,cat){
-  if(mode==='tf'){const[q,a]=Q.pick(Q.tf);return{cat:'صح أم خطأ',q,options:['صح','خطأ'],answer:a?0:1}}
-  if(mode==='quote'){const[q,a,w]=Q.pick(Q.quotes);return Q.mcq('من القائل؟',q,a,w)}
-  if(mode==='proverb'){const[q,a,w]=Q.pick(Q.proverbs);return Q.mcq('أكمل المثل',q,a,w)}
-  if(mode==='picture'){const[e,a,w]=Q.pick(Q.picture);return Q.mcq('الصورة والكلمة',e+'  ماذا تعني هذه الصور؟',a,w)}
-  if(mode==='order'){const[q,items]=Q.pick(Q.orders);return{cat:'رتّبها',q,items:Q.shuffle(items),correct:items}}
-  if(mode==='auction'){const[topic,good,bad]=Q.pick(Q.auctions);return{cat:'المزاد',q:topic,options:Q.shuffle([...good,...bad]),good}}
-  return Q.genQuestion(mode==='category'?cat:null);
+async function playersOf(st){const out=[];for(const id of st.players){
+  if(id===BOT_ID){out.push({id:BOT_ID,username:'computer',name:'الكمبيوتر 🤖 '+(diffOf(st).name),country:'',stars:0,points:0,games:0,wins:0,avatar:'robot',frame:'frame-ice',title:'خصمك',dev:false,level:5,score:st.scores[id]||0,ready:true,bot:true});continue}
+  const u=await one('SELECT * FROM users WHERE id=?',id);if(u)out.push({...pubUser(u),score:st.scores[id]||0,ready:!!st.ready?.[id]})}return out}
+let seenReady=false;
+async function ensureSeen(){if(seenReady)return;await run('CREATE TABLE IF NOT EXISTS seen_questions(user_id INTEGER,qkey TEXT,seen_at INTEGER,PRIMARY KEY(user_id,qkey))');seenReady=true}
+const humansOf=st=>st.players.filter(id=>id>0);
+async function loadSeen(st){await ensureSeen();const humans=humansOf(st);
+  if(!humans.length){st.seen=[];return}
+  const rows=await all(`SELECT DISTINCT qkey FROM seen_questions WHERE user_id IN (${humans.map(()=>'?').join(',')})`,...humans);
+  st.seen=rows.map(r=>r.qkey)}
+async function freshQuestion(st,mode,cat){
+  if(!st.seen)await loadSeen(st);
+  let q=Q.newQuestion(mode,cat,new Set(st.seen),st.difficulty||'medium');
+  if(q.exhausted){ // استُنفد البنك: إعادة خلط من جديد
+    await ensureSeen();const humans=humansOf(st);
+    if(humans.length)await run(`DELETE FROM seen_questions WHERE user_id IN (${humans.map(()=>'?').join(',')})`,...humans);
+    st.seen=[];q=Q.newQuestion(mode,cat,new Set(),st.difficulty||'medium');
+  }
+  st.seen.push(q.key);await ensureSeen();
+  for(const id of humansOf(st))await run('INSERT OR IGNORE INTO seen_questions VALUES(?,?,?)',id,q.key,now());
+  return q;
 }
-function startRound(st){
+function scheduleBot(st){st.qid=(st.qid||0)+1;const d=diffOf(st);st.botAt=now()+randIn(st.mode==='bell'?d.bell:d.delay)}
+async function startRound(st){
   const mode=st.modes[st.modeIndex];
   st.mode=mode;st.phase='question';st.answers={};st.buzz=null;st.bids={};st.passed={};st.currentBid=0;st.bidder=null;st.picks=[];st.reveal=null;st.auctionPicking=false;st.knowFlash=null;st.knowWinner=null;
-  st.question=newQuestion(mode,st.category);
+  if(mode==='category'&&st.round===0&&!st.category){st.phase='pickcat';st.question=null;st.deadline=now()+15000;st.catPicks={};scheduleBot(st);return}
+  st.question=await freshQuestion(st,mode,st.category);
   st.deadline=now()+(mode==='auction'?20000:mode==='know'?KNOW_TIME:30000);
   if(mode==='know'){st.knowErrors={};st.players.forEach(id=>st.knowErrors[id]=0);st.knowTurn=st.players[0]}
-  if(mode==='category'&&st.round===0&&!st.category){st.phase='pickcat';st.deadline=now()+15000;st.catPicks={}}
+  scheduleBot(st);
 }
 
 const KNOW_TIME=10000,KNOW_MAX_ERRORS=3,KNOW_WIN_POINTS=30;
 function knowAlive(st){return st.players.filter(id=>(st.knowErrors?.[id]||0)<KNOW_MAX_ERRORS)}
-function knowNext(st){
+async function knowNext(st){
   const alive=knowAlive(st);
   if(alive.length<=1){const w=alive[0]||null;if(w)st.scores[w]=(st.scores[w]||0)+KNOW_WIN_POINTS;st.knowWinner=w;st.phase='reveal';st.reveal={correctText:'نقطة الجولة للفائز',answer:null,knowWinner:w};st.deadline=now()+3000;return}
   let i=st.players.indexOf(st.knowTurn);
   do{i=(i+1)%st.players.length}while((st.knowErrors[st.players[i]]||0)>=KNOW_MAX_ERRORS);
-  st.knowTurn=st.players[i];st.question=newQuestion('know');st.answers={};st.knowFlash=null;st.phase='question';st.deadline=now()+KNOW_TIME;
+  st.knowTurn=st.players[i];st.question=await freshQuestion(st,'know');st.answers={};st.knowFlash=null;st.phase='question';st.deadline=now()+KNOW_TIME;scheduleBot(st);
 }
 function knowJudge(st,choice){
   const pid=st.knowTurn,correct=choice!==null&&choice!==undefined&&choice===st.question.answer;
@@ -75,13 +93,14 @@ async function finishMatch(st){
   st.phase='finished';
   const sorted=[...st.players].sort((a,b)=>(st.scores[b]||0)-(st.scores[a]||0));
   st.winner=sorted[0];
-  for(const id of st.players){const bonus=id===st.winner?50:0;await run('UPDATE users SET points=points+?,stars=stars+?,games=games+1,wins=wins+? WHERE id=?',st.scores[id]||0,(st.scores[id]||0)+bonus,id===st.winner?1:0,id)}
+  st.soloBonus=st.solo&&st.winner!==BOT_ID?diffOf(st).bonus:0;
+  for(const id of st.players){if(id===BOT_ID)continue;const bonus=id===st.winner?50+(st.solo?diffOf(st).bonus:0):0;await run('UPDATE users SET points=points+?,stars=stars+?,games=games+1,wins=wins+? WHERE id=?',st.scores[id]||0,(st.scores[id]||0)+bonus,id===st.winner?1:0,id)}
 }
 async function advance(st){
   st.round++;
   if(st.round>=ROUNDS[st.modes[st.modeIndex]]){st.modeIndex++;st.round=0;st.category=null;
     if(st.modeIndex>=st.modes.length)return finishMatch(st);}
-  startRound(st);
+  await startRound(st);
 }
 function reveal(st){
   const mode=st.mode,q=st.question;let correctText='';
@@ -100,8 +119,39 @@ function reveal(st){
   }
   st.phase='reveal';st.reveal={correctText,answer:q.answer};st.deadline=now()+3500;
 }
+function botChoice(st){const q=st.question,d=diffOf(st);
+  if(Math.random()<d.acc)return q.answer;
+  const wrong=q.options.map((_,i)=>i).filter(i=>i!==q.answer);return wrong[Math.floor(Math.random()*wrong.length)]}
+function botPass(st){st.passed[BOT_ID]=true;
+  if(st.players.every(id=>st.passed[id]||id===st.bidder)&&st.bidder){st.auctionPicking=true;st.deadline=now()+30000;scheduleBot(st)}
+  else if(st.players.every(id=>st.passed[id]))reveal(st)}
+function botTick(st){
+  if(!st.solo||st.phase==='lobby'||st.phase==='finished'||st.phase==='reveal'||st.phase==='knowflash')return;
+  if(now()<(st.botAt||0))return;
+  const d=diffOf(st);
+  if(st.phase==='pickcat'){st.catPicks[BOT_ID]='جغرافيا';return}
+  if(st.phase!=='question')return;
+  if(st.mode==='know'){if(st.knowTurn===BOT_ID)knowJudge(st,botChoice(st));return}
+  if(st.mode==='auction'){
+    if(st.auctionPicking){if(st.bidder===BOT_ID){const good=Q.shuffle(st.question.good),bad=Q.shuffle(st.question.options.filter(o=>!st.question.good.includes(o)));
+      const goodCount=Math.random()<d.acc?st.currentBid:Math.max(0,st.currentBid-1);
+      st.picks=[...good.slice(0,goodCount),...bad.slice(0,st.currentBid-goodCount)];reveal(st)}return}
+    if(st.bidder===BOT_ID||st.passed[BOT_ID])return;
+    const target=Math.max(1,Math.round(st.question.good.length*d.bid));
+    if(st.currentBid>=target){botPass(st);return}
+    st.currentBid=Math.min(target,st.currentBid+(Math.random()<.3?2:1));st.bidder=BOT_ID;st.deadline=now()+12000;
+    st.botAt=now()+randIn(d.delay);return;
+  }
+  if(st.mode==='bell'){if(!st.buzz){st.buzz=BOT_ID;st.answers[BOT_ID]={choice:botChoice(st),at:now()};reveal(st)}return}
+  if(st.answers[BOT_ID])return;
+  if(st.mode==='order'){st.answers[BOT_ID]=Math.random()<d.acc?[...st.question.correct]:Q.shuffle(st.question.items);return}
+  st.answers[BOT_ID]={choice:botChoice(st),at:now()};
+}
 async function tick(st){
   if(!st||st.phase==='lobby'||st.phase==='finished')return;
+  botTick(st);
+  if(st.phase==='pickcat'&&st.solo&&st.catPicks&&st.catPicks[st.host]){
+    st.category=st.catPicks[st.host];st.question=await freshQuestion(st,'category',st.category);st.phase='question';st.deadline=now()+30000;scheduleBot(st);return}
   if(now()<st.deadline){
     if(st.phase==='question'&&st.mode!=='auction'&&st.mode!=='bell'&&st.mode!=='know'){
       const answered=st.players.filter(id=>st.answers[id]).length;
@@ -109,9 +159,9 @@ async function tick(st){
     }
     return;
   }
-  if(st.phase==='knowflash'){knowNext(st);return}
+  if(st.phase==='knowflash'){await knowNext(st);return}
   if(st.phase==='question'&&st.mode==='know'){knowJudge(st,null);return}
-  if(st.phase==='pickcat'){const picks=Object.values(st.catPicks||{});st.category=picks[0]||'جغرافيا';st.question=Q.genQuestion(st.category);st.phase='question';st.deadline=now()+30000;return}
+  if(st.phase==='pickcat'){const picks=Object.values(st.catPicks||{});st.category=picks[0]||'جغرافيا';st.question=await freshQuestion(st,'category',st.category);st.phase='question';st.deadline=now()+30000;scheduleBot(st);return}
   if(st.phase==='question'){
     if(st.mode==='auction'&&st.bidder&&!st.auctionPicking){st.auctionPicking=true;st.deadline=now()+30000;return}
     reveal(st);return;
@@ -157,11 +207,18 @@ const api={
  async createroom(b,u){let code;do{code=String(Math.floor(1000+Math.random()*9000))}while(await getRoom(code));
   const st={host:u.id,players:[u.id],modes:['know','auction','bell'],phase:'lobby',scores:{[u.id]:0},modeIndex:0,round:0};
   await run('INSERT INTO rooms VALUES(?,?,?,?)',code,u.id,JSON.stringify(st),now());return json(200,{code})},
+ async solo(b,u){let code;do{code=String(Math.floor(1000+Math.random()*9000))}while(await getRoom(code));
+  const difficulty=DIFFS[b.difficulty]?b.difficulty:'medium';
+  let modes=(b.modes||[]).filter(m=>MODES.some(x=>x[0]===m));if(!modes.length)modes=['know','bell','tf','auction'];
+  modes=modes.filter(m=>m!=='golden');if((b.modes||[]).includes('golden'))modes.push('golden');
+  const st={host:u.id,players:[u.id,BOT_ID],modes,phase:'lobby',scores:{[u.id]:0,[BOT_ID]:0},modeIndex:0,round:0,solo:true,difficulty};
+  await run('INSERT INTO rooms VALUES(?,?,?,?)',code,u.id,JSON.stringify(st),now());return json(200,{code,difficulty})},
  async joinroom(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});
+  if(r.state.solo)return json(400,{error:'هذه غرفة فردية ضد الكمبيوتر'});
   if(!r.state.players.includes(u.id)){if(r.state.players.length>=4)return json(400,{error:'الغرفة ممتلئة (4 لاعبين)'});if(r.state.phase!=='lobby')return json(400,{error:'المباراة بدأت'});r.state.players.push(u.id);r.state.scores[u.id]=0;await saveRoom(r)}
   return json(200,{code:b.code})},
  async room(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});await tick(r.state);await saveRoom(r);
-  const st={...r.state};if(st.question&&st.phase!=='reveal'){const q={...st.question};delete q.answer;delete q.good;delete q.correct;st.question=q}
+  const st={...r.state};delete st.seen;if(st.question&&st.phase!=='reveal'){const q={...st.question};delete q.answer;delete q.good;delete q.correct;delete q.key;st.question=q}
   return json(200,{code:r.code,state:st,players:await playersOf(r.state),serverNow:now()})},
  async setmodes(b,u){const r=await getRoom(b.code);if(!r||r.state.host!==u.id)return json(403,{error:'المضيف فقط'});
   let modes=(b.modes||[]).filter(m=>MODES.some(x=>x[0]===m));if(!modes.length)modes=['know'];
@@ -169,7 +226,7 @@ const api={
   r.state.modes=modes;await saveRoom(r);return json(200,{ok:true})},
  async start(b,u){const r=await getRoom(b.code);if(!r||r.state.host!==u.id)return json(403,{error:'المضيف فقط'});
   if(r.state.players.length<2)return json(400,{error:'تحتاج لاعبين على الأقل'});
-  r.state.scores={};r.state.players.forEach(id=>r.state.scores[id]=0);r.state.modeIndex=0;r.state.round=0;r.state.category=null;startRound(r.state);await saveRoom(r);return json(200,{ok:true})},
+  r.state.scores={};r.state.players.forEach(id=>r.state.scores[id]=0);r.state.modeIndex=0;r.state.round=0;r.state.category=null;await loadSeen(r.state);await startRound(r.state);await saveRoom(r);return json(200,{ok:true})},
  async answer(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;await tick(st);
   if(st.phase==='question'&&st.mode==='know'){
     if(st.knowTurn!==u.id){await saveRoom(r);return json(400,{error:'مو دورك، انتظر سؤالك'})}
@@ -181,16 +238,16 @@ const api={
     else if(st.mode!=='auction'){st.answers[u.id]={choice:b.choice,at:now()}}
   }
   await tick(st);await saveRoom(r);return json(200,{ok:true})},
- async buzz(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;
+ async buzz(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;await tick(st);
   if(st.phase==='question'&&st.mode==='bell'&&!st.buzz){st.buzz=u.id;st.deadline=Math.min(st.deadline,now()+10000)}await saveRoom(r);return json(200,{ok:true,buzz:st.buzz})},
- async bid(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;
+ async bid(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;await tick(st);
   if(st.phase==='question'&&st.mode==='auction'&&!st.auctionPicking){
-    if(b.pass){st.passed[u.id]=true;if(st.players.every(id=>st.passed[id]||id===st.bidder)&&st.bidder){st.auctionPicking=true;st.deadline=now()+30000}else if(st.players.every(id=>st.passed[id]))reveal(st)}
-    else if(!st.passed[u.id]&&st.bidder!==u.id&&b.amount>st.currentBid&&b.amount<=Math.min(10,(st.question.options||[]).length||10)){st.currentBid=b.amount;st.bidder=u.id;st.deadline=now()+12000}
+    if(b.pass){st.passed[u.id]=true;if(st.players.every(id=>st.passed[id]||id===st.bidder)&&st.bidder){st.auctionPicking=true;st.deadline=now()+30000;scheduleBot(st)}else if(st.players.every(id=>st.passed[id]))reveal(st)}
+    else if(!st.passed[u.id]&&st.bidder!==u.id&&b.amount>st.currentBid&&b.amount<=Math.min(10,(st.question.options||[]).length||10)){st.currentBid=b.amount;st.bidder=u.id;st.deadline=now()+12000;if(st.solo)st.botAt=now()+randIn(diffOf(st).delay)}
   }await saveRoom(r);return json(200,{ok:true,currentBid:st.currentBid,bidder:st.bidder,passed:st.passed,auctionPicking:st.auctionPicking,deadline:st.deadline,serverNow:now()})},
- async picks(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;
+ async picks(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;await tick(st);
   if(st.mode==='auction'&&st.bidder===u.id){st.picks=b.picks||[];if(b.done)reveal(st)}await saveRoom(r);return json(200,{ok:true})},
- async leave(b,u){const r=await getRoom(b.code);if(r){r.state.players=r.state.players.filter(id=>id!==u.id);await saveRoom(r)}return json(200,{ok:true})},
+ async leave(b,u){const r=await getRoom(b.code);if(r){if(r.state.solo)r.state.phase='finished';r.state.players=r.state.players.filter(id=>id!==u.id);await saveRoom(r)}return json(200,{ok:true})},
 };
 export default{
  async fetch(req,env){
