@@ -40,9 +40,12 @@ const owned=async uid=>(await all('SELECT item FROM purchases WHERE user_id=?',u
 async function auth(req){const t=(req.headers.get('authorization')||'').replace('Bearer ','');if(!t)return null;const s=await one('SELECT user_id FROM sessions WHERE token=?',t);if(!s)return null;return one('SELECT * FROM users WHERE id=?',s.user_id)}
 async function getRoom(code){const r=await one('SELECT * FROM rooms WHERE code=?',code);if(!r)return null;r.state=JSON.parse(r.state);return r}
 const saveRoom=r=>run('UPDATE rooms SET state=? WHERE code=?',JSON.stringify(r.state),r.code);
-async function playersOf(st){const out=[];for(const id of st.players){
-  if(id===BOT_ID){out.push({id:BOT_ID,username:'computer',name:'الكمبيوتر 🤖 '+(diffOf(st).name),country:'',stars:0,points:0,games:0,wins:0,avatar:'robot',frame:'frame-ice',title:'خصمك',dev:false,level:5,score:st.scores[id]||0,ready:true,bot:true});continue}
-  const u=await one('SELECT * FROM users WHERE id=?',id);if(u)out.push({...pubUser(u),score:st.scores[id]||0,ready:!!st.ready?.[id]})}return out}
+async function playersOf(st){const humans=st.players.filter(id=>id!==BOT_ID);
+  const rows=humans.length?await all(`SELECT * FROM users WHERE id IN (${humans.map(()=>'?').join(',')})`,...humans):[];
+  const byId={};rows.forEach(u=>byId[u.id]=u);
+  return st.players.map(id=>id===BOT_ID
+    ?{id:BOT_ID,username:'computer',name:'الكمبيوتر 🤖 '+(diffOf(st).name),country:'',stars:0,points:0,games:0,wins:0,avatar:'robot',frame:'frame-ice',title:'خصمك',dev:false,level:5,score:st.scores[id]||0,ready:true,bot:true}
+    :(byId[id]?{...pubUser(byId[id]),score:st.scores[id]||0,ready:!!st.ready?.[id]}:null)).filter(Boolean)}
 let seenReady=false;
 async function ensureSeen(){if(seenReady)return;await run('CREATE TABLE IF NOT EXISTS seen_questions(user_id INTEGER,qkey TEXT,seen_at INTEGER,PRIMARY KEY(user_id,qkey))');seenReady=true}
 const humansOf=st=>st.players.filter(id=>id>0);
@@ -217,7 +220,7 @@ const api={
   if(r.state.solo)return json(400,{error:'هذه غرفة فردية ضد الكمبيوتر'});
   if(!r.state.players.includes(u.id)){if(r.state.players.length>=4)return json(400,{error:'الغرفة ممتلئة (4 لاعبين)'});if(r.state.phase!=='lobby')return json(400,{error:'المباراة بدأت'});r.state.players.push(u.id);r.state.scores[u.id]=0;await saveRoom(r)}
   return json(200,{code:b.code})},
- async room(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});await tick(r.state);await saveRoom(r);
+ async room(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const before=JSON.stringify(r.state);await tick(r.state);if(JSON.stringify(r.state)!==before)await saveRoom(r);
   const st={...r.state};delete st.seen;if(st.question&&st.phase!=='reveal'){const q={...st.question};delete q.answer;delete q.good;delete q.correct;delete q.key;st.question=q}
   return json(200,{code:r.code,state:st,players:await playersOf(r.state),serverNow:now()})},
  async setmodes(b,u){const r=await getRoom(b.code);if(!r||r.state.host!==u.id)return json(403,{error:'المضيف فقط'});
