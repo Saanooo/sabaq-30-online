@@ -1,0 +1,19 @@
+{
+  "name": "sabaq-30-cloudflare",
+  "version": "1.0.0",
+  "description": "",
+  "main": "questions.js",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply sabaq-30-db --local",
+    "db:remote": "wrangler d1 migrations apply sabaq-30-db --remote"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "private": true
+}
