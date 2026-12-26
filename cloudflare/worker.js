@@ -20,7 +20,7 @@ const ITEMS=[
 {id:'pack-5500',type:'pack',name:'حزمة 5500 نجمة',icon:'🌟',rarity:'حزمة',eur:5,stars:5500},
 ];
 const MODES=[['know','ماذا تعرف؟'],['auction','المزاد'],['bell','الجرس'],['picture','الصورة والكلمة'],['tf','صح أم خطأ'],['order','رتّبها'],['quote','من القائل؟'],['proverb','أكمل المثل'],['category','تحدي الفئة'],['golden','الجولة الذهبية']];
-const ROUNDS={know:5,auction:3,bell:5,picture:4,tf:5,order:3,quote:4,proverb:4,category:4,golden:3};
+const ROUNDS={know:1,auction:3,bell:5,picture:4,tf:5,order:3,quote:4,proverb:4,category:4,golden:3};
 
 const now=()=>Date.now();
 async function hash(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sabaq30:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -48,10 +48,28 @@ function newQuestion(mode,cat){
 }
 function startRound(st){
   const mode=st.modes[st.modeIndex];
-  st.mode=mode;st.phase='question';st.answers={};st.buzz=null;st.bids={};st.passed={};st.currentBid=0;st.bidder=null;st.picks=[];st.reveal=null;st.auctionPicking=false;
+  st.mode=mode;st.phase='question';st.answers={};st.buzz=null;st.bids={};st.passed={};st.currentBid=0;st.bidder=null;st.picks=[];st.reveal=null;st.auctionPicking=false;st.knowFlash=null;st.knowWinner=null;
   st.question=newQuestion(mode,st.category);
-  st.deadline=now()+(mode==='auction'?20000:30000);
+  st.deadline=now()+(mode==='auction'?20000:mode==='know'?KNOW_TIME:30000);
+  if(mode==='know'){st.knowErrors={};st.players.forEach(id=>st.knowErrors[id]=0);st.knowTurn=st.players[0]}
   if(mode==='category'&&st.round===0&&!st.category){st.phase='pickcat';st.deadline=now()+15000;st.catPicks={}}
+}
+
+const KNOW_TIME=10000,KNOW_MAX_ERRORS=3,KNOW_WIN_POINTS=30;
+function knowAlive(st){return st.players.filter(id=>(st.knowErrors?.[id]||0)<KNOW_MAX_ERRORS)}
+function knowNext(st){
+  const alive=knowAlive(st);
+  if(alive.length<=1){const w=alive[0]||null;if(w)st.scores[w]=(st.scores[w]||0)+KNOW_WIN_POINTS;st.knowWinner=w;st.phase='reveal';st.reveal={correctText:'نقطة الجولة للفائز',answer:null,knowWinner:w};st.deadline=now()+3000;return}
+  let i=st.players.indexOf(st.knowTurn);
+  do{i=(i+1)%st.players.length}while((st.knowErrors[st.players[i]]||0)>=KNOW_MAX_ERRORS);
+  st.knowTurn=st.players[i];st.question=newQuestion('know');st.answers={};st.knowFlash=null;st.phase='question';st.deadline=now()+KNOW_TIME;
+}
+function knowJudge(st,choice){
+  const pid=st.knowTurn,correct=choice!==null&&choice!==undefined&&choice===st.question.answer;
+  if(!correct)st.knowErrors[pid]=(st.knowErrors[pid]||0)+1;
+  st.knowFlash={player:pid,choice:choice??null,correct,answer:st.question.answer,correctText:st.question.options[st.question.answer],timeout:choice===null||choice===undefined,errors:st.knowErrors[pid]};
+  st.phase='knowflash';st.deadline=now()+800;
+  return st.knowFlash;
 }
 async function finishMatch(st){
   st.phase='finished';
@@ -85,12 +103,14 @@ function reveal(st){
 async function tick(st){
   if(!st||st.phase==='lobby'||st.phase==='finished')return;
   if(now()<st.deadline){
-    if(st.phase==='question'&&st.mode!=='auction'&&st.mode!=='bell'){
+    if(st.phase==='question'&&st.mode!=='auction'&&st.mode!=='bell'&&st.mode!=='know'){
       const answered=st.players.filter(id=>st.answers[id]).length;
       if(answered>=st.players.length)reveal(st);
     }
     return;
   }
+  if(st.phase==='knowflash'){knowNext(st);return}
+  if(st.phase==='question'&&st.mode==='know'){knowJudge(st,null);return}
   if(st.phase==='pickcat'){const picks=Object.values(st.catPicks||{});st.category=picks[0]||'جغرافيا';st.question=Q.genQuestion(st.category);st.phase='question';st.deadline=now()+30000;return}
   if(st.phase==='question'){
     if(st.mode==='auction'&&st.bidder&&!st.auctionPicking){st.auctionPicking=true;st.deadline=now()+30000;return}
@@ -151,7 +171,10 @@ const api={
   if(r.state.players.length<2)return json(400,{error:'تحتاج لاعبين على الأقل'});
   r.state.scores={};r.state.players.forEach(id=>r.state.scores[id]=0);r.state.modeIndex=0;r.state.round=0;r.state.category=null;startRound(r.state);await saveRoom(r);return json(200,{ok:true})},
  async answer(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;await tick(st);
-  if(st.phase==='pickcat'){st.catPicks[u.id]=b.choice}
+  if(st.phase==='question'&&st.mode==='know'){
+    if(st.knowTurn!==u.id){await saveRoom(r);return json(400,{error:'مو دورك، انتظر سؤالك'})}
+    const flash=knowJudge(st,b.choice);await saveRoom(r);return json(200,{ok:true,flash})}
+  else if(st.phase==='pickcat'){st.catPicks[u.id]=b.choice}
   else if(st.phase==='question'){
     if(st.mode==='bell'){if(st.buzz&&st.buzz!==u.id)return json(400,{error:'سبقك لاعب آخر'});st.buzz=u.id;st.answers[u.id]={choice:b.choice,at:now()};reveal(st)}
     else if(st.mode==='order'){st.answers[u.id]=b.choice}
@@ -163,8 +186,8 @@ const api={
  async bid(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;
   if(st.phase==='question'&&st.mode==='auction'&&!st.auctionPicking){
     if(b.pass){st.passed[u.id]=true;if(st.players.every(id=>st.passed[id]||id===st.bidder)&&st.bidder){st.auctionPicking=true;st.deadline=now()+30000}else if(st.players.every(id=>st.passed[id]))reveal(st)}
-    else if(b.amount>st.currentBid&&b.amount<=10){st.currentBid=b.amount;st.bidder=u.id;st.deadline=now()+15000}
-  }await saveRoom(r);return json(200,{ok:true})},
+    else if(!st.passed[u.id]&&st.bidder!==u.id&&b.amount>st.currentBid&&b.amount<=Math.min(10,(st.question.options||[]).length||10)){st.currentBid=b.amount;st.bidder=u.id;st.deadline=now()+12000}
+  }await saveRoom(r);return json(200,{ok:true,currentBid:st.currentBid,bidder:st.bidder,passed:st.passed,auctionPicking:st.auctionPicking,deadline:st.deadline,serverNow:now()})},
  async picks(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;
   if(st.mode==='auction'&&st.bidder===u.id){st.picks=b.picks||[];if(b.done)reveal(st)}await saveRoom(r);return json(200,{ok:true})},
  async leave(b,u){const r=await getRoom(b.code);if(r){r.state.players=r.state.players.filter(id=>id!==u.id);await saveRoom(r)}return json(200,{ok:true})},
