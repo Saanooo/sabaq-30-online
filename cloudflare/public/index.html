@@ -1,0 +1,122 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سباق الثلاثين ثانية – أونلاين</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}body{margin:0;background:linear-gradient(160deg,#141033,#3b1163 55%,#7a1e5e);color:#fff;min-height:100vh}
+.wrap{max-width:520px;margin:auto;padding:16px}h1{text-align:center;font-size:28px;margin:10px 0}.card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(6px)}
+input,select{width:100%;padding:13px;border-radius:12px;border:0;margin:6px 0;font-size:16px}button{background:linear-gradient(90deg,#ffb300,#ff5e7a);color:#fff;border:0;border-radius:14px;padding:14px 18px;font-size:17px;font-weight:700;cursor:pointer;width:100%;margin:6px 0}
+button.alt{background:rgba(255,255,255,.15)}button:disabled{opacity:.45}.row{display:flex;gap:8px}.row>*{flex:1}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{width:auto;flex:1;padding:10px 6px;font-size:14px}
+.opt{background:#fff;color:#241047;text-align:right}.opt.sel{outline:4px solid #ffb300}.score{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 12px;margin:6px 0}
+.avatar{width:64px;height:64px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:36px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ff7a3d 60%,#b3123f);position:relative;overflow:hidden}
+.avatar.small{width:42px;height:42px;font-size:24px}.avatar .wing{position:absolute;font-size:30px;animation:flap .7s ease-in-out infinite alternate}
+@keyframes flap{from{transform:rotate(-14deg) translateY(2px)}to{transform:rotate(16deg) translateY(-4px)}}
+@keyframes glow{from{filter:drop-shadow(0 0 4px #ffb300)}to{filter:drop-shadow(0 0 16px #ff5e7a)}}
+.avatar{animation:glow 1.2s ease-in-out infinite alternate}
+.frame-gold{box-shadow:0 0 0 4px #ffd54d,0 0 22px #ffb300}.frame-fire{box-shadow:0 0 0 4px #ff5722,0 0 26px #ff1744}.frame-ice{box-shadow:0 0 0 4px #81d4fa,0 0 22px #29b6f6}
+.timer{height:14px;background:rgba(255,255,255,.2);border-radius:8px;overflow:hidden}.timer>div{height:100%;background:linear-gradient(90deg,#00e676,#ffb300,#ff1744);transition:width .3s linear}
+.badge{background:#ffd54d;color:#5d3800;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:800}.muted{opacity:.8;font-size:14px}.big{font-size:22px;font-weight:800;text-align:center}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{background:rgba(0,0,0,.25);border-radius:14px;padding:12px;text-align:center}
+.mode{display:inline-block;background:rgba(255,255,255,.14);border-radius:20px;padding:8px 12px;margin:4px;cursor:pointer}.mode.on{background:#ffb300;color:#3a2200;font-weight:800}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+let token=localStorage.getItem('s30token')||'',me=null,items=[],owned=[],countries=[],modesList=[],roomCode=localStorage.getItem('s30room')||'',room=null,poll=null,orderSel=[],pickSel=[];
+const $=id=>document.getElementById(id);
+const AV={phoenix:'🔥',dragon:'🐉',lion:'🦁',wolf:'🐺',falcon:'🦅',knight:'⚔️',astronaut:'👨‍🚀',emperor:'👑',gold:'🖼️',fire:'🔥',ice:'❄️'};
+function avatarHTML(u,small){const a=u.avatar||'phoenix';const inner=a==='phoenix'?'<span class="wing">🪽</span>🔥':(AV[a]||'⭐');return `<span class="avatar ${small?'small':''} frame-${u.frame==='frame-fire'?'fire':u.frame==='frame-ice'?'ice':'gold'}">${inner}</span>`}
+async function api(name,data,method){const r=await fetch('/api/'+name,{method:method||(data?'POST':'GET'),headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:data?JSON.stringify(data):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'خطأ');return j}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function boot(){if(token){try{await loadMe();return home()}catch{token='';localStorage.removeItem('s30token')}}loginView()}
+async function loadMe(){const j=await api('me');me=j.user;items=j.items;owned=j.owned;countries=j.countries;modesList=j.modes}
+function loginView(){$('app').innerHTML=`<h1>⏱️ سباق الثلاثين ثانية</h1><div class="card"><div class="big">معلومات متنوعة بلا رياضة</div>
+<input id="username" placeholder="اسم المستخدم"><input id="password" type="password" placeholder="كلمة السر">
+<input id="name" placeholder="اسم العرض (عند إنشاء حساب)">
+<select id="country"><option value="SY">سوريا</option><option value="EG">مصر</option><option value="JO">الأردن</option><option value="LB">لبنان</option><option value="IQ">العراق</option><option value="MA">المغرب</option><option value="DZ">الجزائر</option><option value="TN">تونس</option><option value="SA">السعودية</option><option value="AE">الإمارات</option><option value="QA">قطر</option><option value="KW">الكويت</option><option value="DE">ألمانيا</option><option value="EU">أوروبا</option><option value="US">أمريكا</option><option value="TR">تركيا</option></select>
+<button onclick="doLogin()">تسجيل الدخول</button><button class="alt" onclick="doRegister()">إنشاء حساب جديد</button>
+<p class="muted">كل من يفتح هذا الرابط يلعب على نفس الخادم وقاعدة البيانات.</p></div>`}
+async function doLogin(){try{const j=await api('login',{username:$('username').value.trim(),password:$('password').value});token=j.token;localStorage.setItem('s30token',token);await loadMe();home()}catch(e){alert(e.message)}}
+async function doRegister(){try{const j=await api('register',{username:$('username').value.trim(),password:$('password').value,name:$('name').value.trim(),country:$('country').value});token=j.token;localStorage.setItem('s30token',token);await loadMe();home()}catch(e){alert(e.message)}}
+function header(){return `<h1>⏱️ سباق الثلاثين ثانية</h1><div class="card" style="text-align:center">${avatarHTML(me)}<div class="big">${esc(me.name)} ${me.dev?'<span class="badge">المطوّر</span>':''}</div>
+<div>${esc(me.title)} • مستوى ${me.level}</div><div>⭐ ${me.stars} نجمة • 🏆 ${me.points} نقطة • فوز ${me.wins}/${me.games}</div></div>
+<div class="tabs"><button onclick="home()">اللعب</button><button onclick="friendsView()">الأصدقاء</button><button onclick="shopView()">المتجر</button><button onclick="profileView()">ملفي</button><button onclick="boardView()">الصدارة</button></div>`}
+function home(){clearInterval(poll);$('app').innerHTML=header()+`<div class="card"><button onclick="createRoom()">إنشاء غرفة جديدة</button>
+<div class="row"><input id="code" placeholder="رمز الغرفة" inputmode="numeric"><button onclick="joinRoom()">انضمام</button></div>
+${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">العودة لغرفتي ${roomCode}</button>`:''}
+<p class="muted">من لاعبين إلى 4، كل واحد من جواله أينما كان.</p></div>`}
+async function createRoom(){const j=await api('createroom',{});enterRoom(j.code)}
+async function joinRoom(){try{const j=await api('joinroom',{code:$('code').value.trim()});enterRoom(j.code)}catch(e){alert(e.message)}}
+function enterRoom(code){roomCode=code;localStorage.setItem('s30room',code);clearInterval(poll);poll=setInterval(loadRoom,800);loadRoom()}
+async function loadRoom(){try{room=await api('room?code='+roomCode);renderRoom()}catch(e){clearInterval(poll);alert(e.message);home()}}
+function modeName(m){const x=modesList.find(v=>v[0]===m);return x?x[1]:m}
+function renderRoom(){const st=room.state,ps=room.players;const left=Math.max(0,Math.ceil((st.deadline-room.serverNow)/1000));
+ let h=header()+`<div class="card"><div class="big">غرفة ${room.code}</div>`+ps.map(p=>`<div class="score"><span>${avatarHTML(p,1)} ${esc(p.name)} ${p.id===st.host?'👑':''}</span><b>${p.score}</b></div>`).join('');
+ if(st.phase==='lobby'){
+   h+=`<p>شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
+   if(st.host===me.id){h+='<div>'+modesList.map(([m,n])=>`<span class="mode ${st.modes.includes(m)?'on':''}" onclick="toggleMode('${m}')">${n}</span>`).join('')+'</div>';
+   h+=`<button ${ps.length<2?'disabled':''} onclick="startMatch()">ابدأ المباراة (${ps.length}/4)</button>`}
+   else h+='<p class="muted">بانتظار المضيف ليبدأ…</p>';
+ }else if(st.phase==='finished'){
+   const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">🏆 الفائز: ${esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حساباتكم.</p>`;
+   if(st.host===me.id)h+='<button onclick="startMatch()">العب مجددًا</button>';
+ }else{
+   h+=`<div class="big">${modeName(st.mode)} • جولة ${st.round+1}</div><div class="timer"><div style="width:${Math.min(100,left/30*100)}%"></div></div><p style="text-align:center">⏳ ${left} ثانية</p>`;
+   const q=st.question||{};
+   if(st.phase==='pickcat'){h+='<p>اختر فئتك لنقاط مضاعفة:</p>'+['جغرافيا','علوم','تاريخ','طبيعة','فن وأدب'].map(c=>`<button class="opt" onclick="answer('${c}')">${c}</button>`).join('')}
+   else if(st.phase==='reveal'){h+=`<div class="big">الإجابة: ${esc(st.reveal?.correctText||'')}</div>`}
+   else if(st.mode==='auction'){
+     h+=`<div class="big">${esc(q.q)}</div><p>المزايدة الحالية: <b>${st.currentBid}</b>${st.bidder?' من '+esc((ps.find(p=>p.id===st.bidder)||{}).name||''):''}</p>`;
+     if(!st.auctionPicking){h+=`<div class="row"><button onclick="bid(${st.currentBid+1})">زايد ${st.currentBid+1}</button><button class="alt" onclick="bid(0)">انسحاب</button></div>`}
+     else if(st.bidder===me.id){h+='<p>اختر إجاباتك:</p>'+q.options.map(o=>`<button class="opt ${pickSel.includes(o)?'sel':''}" onclick="togglePick('${esc(o)}')">${esc(o)}</button>`).join('')+`<button onclick="submitPicks()">تأكيد (${pickSel.length}/${st.currentBid})</button>`}
+     else h+='<p class="muted">الفائز بالمزاد يختار إجاباته…</p>';
+   }else if(st.mode==='order'){
+     h+=`<div class="big">${esc(q.q)}</div><p>اضغط بالترتيب الصحيح:</p>`+q.items.map(o=>`<button class="opt ${orderSel.includes(o)?'sel':''}" onclick="toggleOrder('${esc(o)}')">${orderSel.includes(o)?(orderSel.indexOf(o)+1)+'. ':''}${esc(o)}</button>`).join('');
+     if(orderSel.length===q.items.length)h+='<button onclick="submitOrder()">تأكيد الترتيب</button>';
+   }else if(st.mode==='bell'){
+     h+=`<div class="big">${esc(q.q)}</div>`;
+     if(!st.buzz)h+='<button style="font-size:26px;padding:24px" onclick="buzz()">🔔 الجرس</button>';
+     else if(st.buzz===me.id)h+=q.options.map((o,i)=>`<button class="opt" onclick="answer(${i})">${esc(o)}</button>`).join('');
+     else h+='<p class="muted">سبقك لاعب آخر إلى الجرس…</p>';
+   }else{
+     h+=`<div class="muted">${esc(q.cat||'')}</div><div class="big">${esc(q.q)}</div>`;
+     if(st.answers&&st.answers[me.id])h+='<p style="text-align:center">✅ أجبت، بانتظار البقية…</p>';
+     else h+=(q.options||[]).map((o,i)=>`<button class="opt" onclick="answer(${i})">${esc(o)}</button>`).join('');
+   }
+ }
+ h+='<button class="alt" onclick="leaveRoom()">مغادرة الغرفة</button></div>';
+ $('app').innerHTML=h;
+}
+async function toggleMode(m){let modes=[...room.state.modes];modes=modes.includes(m)?modes.filter(x=>x!==m):[...modes,m];await api('setmodes',{code:roomCode,modes});loadRoom()}
+async function startMatch(){orderSel=[];pickSel=[];try{await api('start',{code:roomCode});loadRoom()}catch(e){alert(e.message)}}
+async function answer(choice){await api('answer',{code:roomCode,choice});loadRoom()}
+async function buzz(){await api('buzz',{code:roomCode});loadRoom()}
+async function bid(n){await api('bid',{code:roomCode,amount:n,pass:n===0});loadRoom()}
+function togglePick(o){pickSel=pickSel.includes(o)?pickSel.filter(x=>x!==o):[...pickSel,o];renderRoom()}
+async function submitPicks(){await api('picks',{code:roomCode,picks:pickSel,done:true});pickSel=[];loadRoom()}
+function toggleOrder(o){orderSel=orderSel.includes(o)?orderSel.filter(x=>x!==o):[...orderSel,o];renderRoom()}
+async function submitOrder(){await api('answer',{code:roomCode,choice:orderSel});orderSel=[];loadRoom()}
+async function leaveRoom(){await api('leave',{code:roomCode});roomCode='';localStorage.removeItem('s30room');home()}
+async function friendsView(){clearInterval(poll);const j=await api('friends');
+ $('app').innerHTML=header()+`<div class="card"><div class="row"><input id="fq" placeholder="ابحث باسم المستخدم"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
+ <h3>أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span>${avatarHTML(f.user,1)} ${esc(f.user.name)} (@${esc(f.user.username)})</span><span>${f.status==='accepted'?'صديق ✅':f.incoming?`<button style="width:auto;padding:8px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<p class="muted">لا أصدقاء بعد</p>'}</div>`}
+async function searchFriends(){const j=await api('search',{q:$('fq').value});$('fres').innerHTML=j.users.map(u=>`<div class="score"><span>${avatarHTML(u,1)} ${esc(u.name)} (@${esc(u.username)})</span><button style="width:auto;padding:8px" onclick="friendAct('request',${u.id})">إضافة</button></div>`).join('')||'لا نتائج'}
+async function friendAct(action,id){await api('friend',{action,id});friendsView()}
+function shopView(){clearInterval(poll);const c=countries.find(x=>x.code===me.country);
+ $('app').innerHTML=header()+`<div class="card"><p>بلد التسعير: <b>${c?c.name:me.country}</b> • كل 1000 نجمة = 1 يورو • الأسعار تناسب مستوى المعيشة في بلدك.</p>
+ <div class="shop">${items.map(i=>{const has=owned.includes(i.id)||me.dev;return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id,frame:me.frame}):'<span style="font-size:40px">'+i.icon+'</span>'}</div>
+ <b>${i.name}</b><div class="muted">${i.rarity}</div><div>⭐ ${i.price.stars} أو ${i.price.amount} ${i.price.currency}</div>
+ ${i.type!=='pack'&&has?`<button onclick="equip('${i.id}')">تجهيز</button>`:`<button onclick="buy('${i.id}')">شراء بالنجوم</button>`}
+ <button class="alt" onclick="checkout('${i.id}')">شراء بالمال 💳</button></div>`}).join('')}</div>
+ <p class="muted">الدفع: Visa • Mastercard • PayPal • Google Pay • Apple Pay — يُفعّل عند ربط حساب التاجر، ولا يُخصم شيء الآن.</p></div>`}
+async function buy(id){try{await api('buy',{item:id});await loadMe();shopView()}catch(e){alert(e.message)}}
+async function equip(id){try{await api('equip',{item:id});await loadMe();shopView()}catch(e){alert(e.message)}}
+async function checkout(id){const m=prompt('طريقة الدفع: Visa / Mastercard / PayPal / Google Pay / Apple Pay','PayPal');if(!m)return;const j=await api('checkout',{item:id,method:m});alert(j.message)}
+function profileView(){clearInterval(poll);$('app').innerHTML=header()+`<div class="card" style="text-align:center">${avatarHTML(me)}<div class="big">${esc(me.name)}</div>
+ <div>${esc(me.title)} • مستوى ${me.level}</div><p>⭐ ${me.stars} • 🏆 ${me.points} • مباريات ${me.games} • فوز ${me.wins}</p>
+ <label>بلد التسعير</label><select id="pcountry">${countries.map(c=>`<option value="${c.code}" ${c.code===me.country?'selected':''}>${c.name}</option>`).join('')}</select>
+ <button onclick="setCountry()">حفظ البلد</button>
+ <h3>وضع المطوّر</h3>${me.dev?'<p>مفعّل ✅ كل شيء مفتوح لك</p>':'<input id="devcode" placeholder="كود المطوّر"><button onclick="devMode()">تفعيل</button>'}
+ <button class="alt" onclick="logout()">تسجيل الخروج</button></div>`}
+async function setCountry(){await api('setcountry',{country:$('pcountry').value});await loadMe();profileView()}
+async function devMode(){try{await api('developer',{code:$('devcode').value.trim()});await loadMe();profileView();alert('تم تفعيل وضع المطوّر، كل شيء مفتوح')}catch(e){alert(e.message)}}
+function logout(){token='';localStorage.removeItem('s30token');loginView()}
+async function boardView(){clearInterval(poll);const j=await api('leaderboard');$('app').innerHTML=header()+'<div class="card"><h3>🏆 لوحة الصدارة</h3>'+j.users.map((u,i)=>`<div class="score"><span>${i+1}. ${avatarHTML(u,1)} ${esc(u.name)}</span><b>${u.points}</b></div>`).join('')+'</div>'}
+boot();
+</script></body></html>
