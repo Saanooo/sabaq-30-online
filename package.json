@@ -1,0 +1,1 @@
+{"engines":{"node":">=22"},"name":"sabaq-30-online","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
