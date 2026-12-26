@@ -109,6 +109,7 @@ button:disabled{opacity:.45;box-shadow:none}.row{display:flex;gap:8px}.row>*{fle
 @media(min-width:700px){.wrap{padding-top:24px}.shop{grid-template-columns:repeat(3,1fr)}.modes{grid-template-columns:repeat(3,1fr)}}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
+let soloDiff=localStorage.getItem('s30diff')||'medium';
 let token=localStorage.getItem('s30token')||'',me=null,items=[],owned=[],countries=[],modesList=[],roomCode=localStorage.getItem('s30room')||'',room=null,poll=null,orderSel=[],pickSel=[],section='play';
 const $=id=>document.getElementById(id);
 const AV={phoenix:'🔥',dragon:'🐉',lion:'🦁',wolf:'🐺',falcon:'🦅',knight:'⚔️',astronaut:'👨‍🚀',emperor:'👑',gold:'🖼️',fire:'🔥',ice:'❄️'};
@@ -162,7 +163,8 @@ dice:'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-
 hand:'M12 2a2 2 0 0 1 2 2v6h1V4a2 2 0 1 1 4 0v7h1V6a2 2 0 1 1 4 0v8a9 9 0 0 1-9 9h-1.6A7 7 0 0 1 8 19.7L3.4 14a2 2 0 0 1 3-2.6L8 13V4a2 2 0 0 1 2-2h2z',
 hourglass:'M6 2h12v4l-4 4 4 4v8H6v-8l4-4-4-4zm2 14.2V20h8v-3.8L12 12zM8 4v3.8L12 12l4-4.2V4z',
 back:'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z',refresh:'M17.7 6.3A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h7V4z',
-send:'M3 20v-6l8-2-8-2V4l19 8z',wave:'M7 11.5V20a1 1 0 0 0 2 0v-6h2v6a1 1 0 0 0 2 0v-7h2v6a1 1 0 0 0 2 0v-8a1 1 0 0 0-2 0V8a1 1 0 0 0-2 0V4a1 1 0 0 0-2 0v7H9V6a1 1 0 0 0-2 0v5.5z'};
+send:'M3 20v-6l8-2-8-2V4l19 8z',wave:'M7 11.5V20a1 1 0 0 0 2 0v-6h2v6a1 1 0 0 0 2 0v-7h2v6a1 1 0 0 0 2 0v-8a1 1 0 0 0-2 0V8a1 1 0 0 0-2 0V4a1 1 0 0 0-2 0v7H9V6a1 1 0 0 0-2 0v5.5z',
+robot:'M12 2a1.5 1.5 0 0 1 1.5 1.5V5h5A2.5 2.5 0 0 1 21 7.5v9A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9A2.5 2.5 0 0 1 5.5 5h5V3.5A1.5 1.5 0 0 1 12 2zM8 10a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 8 10zm8 0a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 16 10zM8 16.5h8V15H8z'};
 const ICON_COLORS={play:'#22c55e',users:'#1877f2',cart:'#ff7a45',trophy:'#f5b301',gear:'#9aa3b2',star:'#ffc531',bell:'#f5b301',bulb:'#f5b301',gavel:'#a06a3b',image:'#2f8cff',check:'#22c55e',list:'#8b5cf6',quote:'#ec4899',scroll:'#d97706',target:'#ef4444',sparkles:'#f59e0b',door:'#22c55e',key:'#f5b301',crown:'#ffc531',medal:'#f5b301',globe:'#2f8cff',music:'#ec4899',sound:'#2f8cff',palette:'#8b5cf6',gamepad:'#22c55e',flag:'#ef4444',clock:'#f5b301',flask:'#06b6d4',bank:'#d97706',leaf:'#22c55e',brush:'#ec4899',dice:'#8b5cf6'};
 function ic(name,color){return `<svg class="icn" viewBox="0 0 24 24" fill="${color||ICON_COLORS[name]||'#fff'}" aria-hidden="true"><path d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg>`}
 function icWrap(name,bg){return `<span class="icwrap" style="background:${bg||'linear-gradient(145deg,#3b82f6,#1877f2)'}"><svg viewBox="0 0 24 24" fill="#fff"><path d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg></span>`}
@@ -170,7 +172,7 @@ const MODE_STYLE={know:['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'],auctio
 function modeIcon(m){const s=MODE_STYLE[m]||['dice','linear-gradient(145deg,#a78bfa,#7c3aed)'];return icWrap(s[0],s[1])}
 const CAT_STYLE={'جغرافيا':['globe','linear-gradient(145deg,#38bdf8,#1877f2)'],'علوم':['flask','linear-gradient(145deg,#22d3ee,#0891b2)'],'تاريخ':['bank','linear-gradient(145deg,#fbbf24,#d97706)'],'طبيعة':['leaf','linear-gradient(145deg,#4ade80,#16a34a)'],'فن وأدب':['brush','linear-gradient(145deg,#f472b6,#db2777)']};
 function catIcon(c){const s=CAT_STYLE[c]||['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'];return icWrap(s[0],s[1])}
-const AV_ICON={phoenix:['flame','#ff8a3d'],dragon:['flame','#4ade80'],lion:['crown','#ffc531'],wolf:['paw','#a8b6c8'],falcon:['wing','#7dd3fc'],knight:['shield','#c0c8d8'],astronaut:['helmet','#e8eef7'],emperor:['crown','#ffd54d'],gold:['frame','#ffc531'],fire:['flame','#ff5722'],ice:['snow','#7dd3fc']};
+const AV_ICON={phoenix:['flame','#ff8a3d'],dragon:['flame','#4ade80'],lion:['crown','#ffc531'],wolf:['paw','#a8b6c8'],falcon:['wing','#7dd3fc'],knight:['shield','#c0c8d8'],astronaut:['helmet','#e8eef7'],emperor:['crown','#ffd54d'],robot:['robot','#7dd3fc'],gold:['frame','#ffc531'],fire:['flame','#ff5722'],ice:['snow','#7dd3fc']};
 const MODE_IC={know:'🧠',auction:'🔨',bell:'🔔',picture:'🖼️',tf:'✔️',order:'🔢',quote:'💬',proverb:'📜',category:'🎯',golden:'🌟'};
 const CAT_IC={'جغرافيا':'🌍','علوم':'🔬','تاريخ':'🏛️','طبيعة':'🌿','فن وأدب':'🎨'};
 /* الإعدادات: صوت الخلفية والمؤثرات والخلفية، محفوظة على الجهاز */
@@ -236,8 +238,14 @@ function home(){clearInterval(poll);setSection('play');$('app').innerHTML=header
 <button class="gold" onclick="createRoom()">${ic('plus','#3a2700')} إنشاء غرفة جديدة</button>
 <div class="row"><input id="code" placeholder="رمز الغرفة" inputmode="numeric"><button class="blue" onclick="joinRoom()">${ic('door','#fff')} انضمام</button></div>
 ${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')} العودة لغرفتي ${roomCode}</button>`:''}</div>
+<div class="card"><h3>${ic('robot')} العب لحالك ضد الكمبيوتر 🤖</h3>
+<p class="muted">مباراة فردية كاملة ضد خصم كمبيوتر، اختر الصعوبة وكلما صعّبتها كبرت مكافأة الفوز. الأسئلة لا تتكرر عليك حتى تستنفد البنك كله.</p>
+<div class="modes">${[['easy','سهل 🌱','مكافأة +10'],['medium','متوسط ⚡','مكافأة +25'],['hard','صعب 🔥','مكافأة +50'],['pro','محترف 👑','مكافأة +100']].map(([d,n,b])=>`<div class="mode ${soloDiff===d?'on':''}" onclick="setDiff('${d}')">${n}<br><small class="muted">${b}</small></div>`).join('')}</div>
+<button class="gold" onclick="soloRoom()">${ic('robot','#3a2700')} العب لحالك ضد الكمبيوتر 🤖</button></div>
 <div class="card"><h3>${ic('flag')} أطوار اللعب</h3><div class="modes">${modesList.map(([m,n])=>`<div class="mode">${modeIcon(m)}${n}</div>`).join('')}</div></div>`}
 async function createRoom(){const j=await api('createroom',{});enterRoom(j.code)}
+function setDiff(d){soloDiff=d;localStorage.setItem('s30diff',d);home()}
+async function soloRoom(){try{const j=await api('solo',{difficulty:soloDiff});enterRoom(j.code)}catch(e){alert(e.message)}}
 async function joinRoom(){try{const j=await api('joinroom',{code:$('code').value.trim()});enterRoom(j.code)}catch(e){alert(e.message)}}
 function enterRoom(code){roomCode=code;localStorage.setItem('s30room',code);setSection('play');clearInterval(poll);poll=setInterval(loadRoom,350);loadRoom()}
 async function loadRoom(){try{room=await api('room?code='+roomCode);renderRoom()}catch(e){clearInterval(poll);alert(e.message);home()}}
@@ -245,12 +253,12 @@ function modeName(m){const x=modesList.find(v=>v[0]===m);return x?x[1]:m}
 function renderRoom(){const st=room.state,ps=room.players;const left=Math.max(0,Math.ceil((st.deadline-room.serverNow)/1000));
  let h=header()+`<div class="card"><div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score ${st.mode==='know'&&st.knowTurn===p.id&&st.phase!=='reveal'?'turn':''}"><span class="who">${avatarHTML(p,1)}<span class="nm">${esc(p.name)}</span> ${p.id===st.host?ic('crown'):''} ${st.mode==='know'&&st.knowErrors?`<span class="hearts">${'❤️'.repeat(Math.max(0,3-(st.knowErrors[p.id]||0)))}${'🖤'.repeat(Math.min(3,st.knowErrors[p.id]||0))}</span>`:''} ${st.mode==='auction'&&st.passed&&st.passed[p.id]?'<span class="passbadge">انسحب</span>':''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join('');
  if(st.phase==='lobby'){
-   h+=`<p class="muted">شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
+   h+=st.solo?`<p class="muted">🤖 مباراة فردية ضد الكمبيوتر • الصعوبة: <b>${{easy:'سهل 🌱',medium:'متوسط ⚡',hard:'صعب 🔥',pro:'محترف 👑'}[st.difficulty]||st.difficulty}</b> • اختر الأطوار وابدأ متى شئت.</p>`:`<p class="muted">شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
    if(st.host===me.id){h+='<h3>'+ic('dice')+' اختر الأطوار</h3><div class="modes">'+modesList.map(([m,n])=>`<div class="mode ${st.modes.includes(m)?'on':''}" onclick="toggleMode('${m}')">${modeIcon(m)}${n}</div>`).join('')+'</div>';
-   h+=`<button class="gold" ${ps.length<2?'disabled':''} onclick="startMatch()">${ic('play','#3a2700')} ابدأ المباراة (${ps.length}/4)</button>`}
+   h+=`<button class="gold" ${ps.length<2?'disabled':''} onclick="startMatch()">${ic('play','#3a2700')} ${st.solo?'ابدأ ضد الكمبيوتر 🤖':'ابدأ المباراة ('+ps.length+'/4)'}</button>`}
    else h+='<p class="muted">'+ic('hourglass')+' بانتظار المضيف ليبدأ…</p>';
  }else if(st.phase==='finished'){
-   const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} الفائز: ${esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حساباتكم.</p>`;
+   const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} الفائز: ${esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حسابك.${st.soloBonus?' مكافأة الصعوبة +'+st.soloBonus+' ⭐':''}</p>`;
    if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">'+ic('refresh','#3a2700')+' العب مجددًا</button>';
  }else{
    if(st.mode==='know'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)}</div><div class="thintimer ${left<=3?'low':''}"><div style="width:${Math.min(100,left/10*100)}%"></div></div><div style="text-align:center" class="muted">${left} ثوانٍ • 3 أخطاء وتخرج</div>`}
@@ -278,7 +286,7 @@ function renderRoom(){const st=room.state,ps=room.players;const left=Math.max(0,
      h+=`<div class="big">${esc(q.q)}</div>`;
      if(!st.buzz)h+='<button class="bellbtn" onclick="buzz()">'+ic('bell','#3a2700')+' الجرس</button>';
      else if(st.buzz===me.id)h+=q.options.map((o,i)=>`<button class="opt" onclick="answer(${i})"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
-     else h+='<p class="muted">سبقك لاعب آخر إلى الجرس…</p>';
+     else h+='<p class="muted">'+(st.solo?'🤖 الكمبيوتر كبس الجرس قبلك…':'سبقك لاعب آخر إلى الجرس…')+'</p>';
    }else{
      h+=`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div><div class="big">${esc(q.q)}</div>`;
      if(st.answers&&st.answers[me.id])h+='<p style="text-align:center"><b>أجبت، بانتظار البقية…</b></p>';
