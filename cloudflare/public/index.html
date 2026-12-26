@@ -97,6 +97,15 @@ button:disabled{opacity:.45;box-shadow:none}.row{display:flex;gap:8px}.row>*{fle
 .bgsw{height:64px;border-radius:16px;border:3px solid transparent;cursor:pointer;position:relative;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:flex-end;padding:7px 9px;text-shadow:0 1px 4px rgba(0,0,0,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .bgsw.on{border-color:var(--gold)}
 .medal{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;flex:none;color:#3a2700}
+
+.thintimer{height:5px;background:#11141a;border-radius:99px;overflow:hidden;margin:8px 0}.thintimer>div{height:100%;background:linear-gradient(90deg,#22c55e,#a3e635);border-radius:99px;transition:width .35s linear}.thintimer.low>div{background:var(--danger)}
+.hearts{font-size:15px;letter-spacing:2px}.score.turn{border-color:var(--gold);background:#33301c;box-shadow:0 0 0 1px var(--gold)}
+.turnbanner{text-align:center;font-weight:900;font-size:18px;margin:8px 0}.flashok{text-align:center;font-weight:900;font-size:20px;color:#4ade80;margin:8px 0}.flashbad{text-align:center;font-weight:900;font-size:20px;color:#ff4d5e;margin:8px 0}
+.opt.correct{border-color:#22c55e;background:#14352a}.opt.wrong{border-color:#ff4d5e;background:#3d1620}
+.bidhero{text-align:center;margin:10px 0}.bidnum{font-size:64px;font-weight:900;color:var(--gold);line-height:1;display:inline-block;animation:bidpop .35s ease}.bidwho{font-weight:900;font-size:17px;margin-top:4px}
+@keyframes bidpop{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+.bidbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.bidbtns button{font-size:20px;padding:18px 6px}.bidbtns button:active{transform:scale(.94)}
+.passbadge{background:#3d1620;color:#ff8b96;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:900}
 @media(min-width:700px){.wrap{padding-top:24px}.shop{grid-template-columns:repeat(3,1fr)}.modes{grid-template-columns:repeat(3,1fr)}}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
@@ -230,11 +239,11 @@ ${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')}
 <div class="card"><h3>${ic('flag')} أطوار اللعب</h3><div class="modes">${modesList.map(([m,n])=>`<div class="mode">${modeIcon(m)}${n}</div>`).join('')}</div></div>`}
 async function createRoom(){const j=await api('createroom',{});enterRoom(j.code)}
 async function joinRoom(){try{const j=await api('joinroom',{code:$('code').value.trim()});enterRoom(j.code)}catch(e){alert(e.message)}}
-function enterRoom(code){roomCode=code;localStorage.setItem('s30room',code);setSection('play');clearInterval(poll);poll=setInterval(loadRoom,800);loadRoom()}
+function enterRoom(code){roomCode=code;localStorage.setItem('s30room',code);setSection('play');clearInterval(poll);poll=setInterval(loadRoom,350);loadRoom()}
 async function loadRoom(){try{room=await api('room?code='+roomCode);renderRoom()}catch(e){clearInterval(poll);alert(e.message);home()}}
 function modeName(m){const x=modesList.find(v=>v[0]===m);return x?x[1]:m}
 function renderRoom(){const st=room.state,ps=room.players;const left=Math.max(0,Math.ceil((st.deadline-room.serverNow)/1000));
- let h=header()+`<div class="card"><div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score"><span class="who">${avatarHTML(p,1)}<span class="nm">${esc(p.name)}</span> ${p.id===st.host?ic('crown'):''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join('');
+ let h=header()+`<div class="card"><div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score ${st.mode==='know'&&st.knowTurn===p.id&&st.phase!=='reveal'?'turn':''}"><span class="who">${avatarHTML(p,1)}<span class="nm">${esc(p.name)}</span> ${p.id===st.host?ic('crown'):''} ${st.mode==='know'&&st.knowErrors?`<span class="hearts">${'❤️'.repeat(Math.max(0,3-(st.knowErrors[p.id]||0)))}${'🖤'.repeat(Math.min(3,st.knowErrors[p.id]||0))}</span>`:''} ${st.mode==='auction'&&st.passed&&st.passed[p.id]?'<span class="passbadge">انسحب</span>':''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join('');
  if(st.phase==='lobby'){
    h+=`<p class="muted">شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
    if(st.host===me.id){h+='<h3>'+ic('dice')+' اختر الأطوار</h3><div class="modes">'+modesList.map(([m,n])=>`<div class="mode ${st.modes.includes(m)?'on':''}" onclick="toggleMode('${m}')">${modeIcon(m)}${n}</div>`).join('')+'</div>';
@@ -244,15 +253,24 @@ function renderRoom(){const st=room.state,ps=room.players;const left=Math.max(0,
    const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} الفائز: ${esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حساباتكم.</p>`;
    if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">'+ic('refresh','#3a2700')+' العب مجددًا</button>';
  }else{
-   h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div><div class="tnum">${ic('clock',left<=5?'#ff4d5e':'#ffc531')} ${left}</div><div class="timer ${left<=5?'low':''}"><div style="width:${Math.min(100,left/30*100)}%"></div></div>`;
+   if(st.mode==='know'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)}</div><div class="thintimer ${left<=3?'low':''}"><div style="width:${Math.min(100,left/10*100)}%"></div></div><div style="text-align:center" class="muted">${left} ثوانٍ • 3 أخطاء وتخرج</div>`}
+   else h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div><div class="tnum">${ic('clock',left<=5?'#ff4d5e':'#ffc531')} ${left}</div><div class="timer ${left<=5?'low':''}"><div style="width:${Math.min(100,left/(st.mode==='auction'&&!st.auctionPicking?12:30)*100)}%"></div></div>`;
    const q=st.question||{};
    if(st.phase==='pickcat'){h+='<p><b>اختر فئتك لنقاط مضاعفة:</b></p>'+['جغرافيا','علوم','تاريخ','طبيعة','فن وأدب'].map(c=>`<button class="opt catbtn" onclick="answer('${c}')">${catIcon(c)}${c}</button>`).join('')}
-   else if(st.phase==='reveal'){h+=`<div class="big">${ic('check','#4ade80')} الإجابة: ${esc(st.reveal?.correctText||'')}</div>`}
+   else if(st.phase==='reveal'){if(st.mode==='know'&&st.reveal?.knowWinner){const kw=ps.find(p=>p.id===st.reveal.knowWinner);h+=`<div class="big">${ic('trophy')} الفائز: ${esc(kw?kw.name:'')}</div><p style="text-align:center"><b>+30 نقطة</b> راحت للفائز 🏆</p>`}else h+=`<div class="big">${ic('check','#4ade80')} الإجابة: ${esc(st.reveal?.correctText||'')}</div>`}
    else if(st.mode==='auction'){
-     h+=`<div class="big">${esc(q.q)}</div><p>المزايدة الحالية: <b>${st.currentBid}</b>${st.bidder?' من '+esc((ps.find(p=>p.id===st.bidder)||{}).name||''):''}</p>`;
-     if(!st.auctionPicking){h+=`<div class="row"><button onclick="bid(${st.currentBid+1})">${ic('hand','#fff')} زايد ${st.currentBid+1}</button><button class="alt" onclick="bid(0)">انسحاب</button></div>`}
+     const maxBid=Math.min(10,(q.options||[]).length||10),mine=st.bidder===me.id,passedMe=st.passed&&st.passed[me.id];
+     h+=`<div class="big">${esc(q.q)}</div><div class="bidhero"><span class="bidnum" key="${st.currentBid}">${st.currentBid}</span><div class="bidwho">${st.bidder?(mine?'🔥 أنت الأعلى!':'الأعلى: '+esc((ps.find(p=>p.id===st.bidder)||{}).name||'')):'ابدأ المزايدة!'}</div></div>`;
+     if(!st.auctionPicking){h+=`<div class="bidbtns">${[1,2,5].map(d=>`<button class="${d===1?'gold':d===2?'blue':''}" ${mine||passedMe||st.currentBid+d>maxBid?'disabled':''} onclick="bid(${st.currentBid+d})">+${d}<br><small>زايد ${st.currentBid+d}</small></button>`).join('')}</div><button class="alt" ${passedMe?'disabled':''} onclick="bidPass()">${passedMe?'انسحبت':'🏳️ انسحاب'}</button>`}
      else if(st.bidder===me.id){h+='<p><b>اختر إجاباتك:</b></p>'+q.options.map(o=>`<button class="opt ${pickSel.includes(o)?'sel':''}" onclick="togglePick('${esc(o)}')">${pickSel.includes(o)?ic('check','#4ade80'):''}${esc(o)}</button>`).join('')+`<button onclick="submitPicks()">${ic('check','#fff')} تأكيد (${pickSel.length}/${st.currentBid})</button>`}
      else h+='<p class="muted">'+ic('hourglass')+' الفائز بالمزاد يختار إجاباته…</p>';
+   }else if(st.mode==='know'){
+     const turnP=ps.find(p=>p.id===st.knowTurn),myTurn=st.knowTurn===me.id,fl=st.phase==='knowflash'?st.knowFlash:null;
+     h+=`<div class="turnbanner">${fl?(fl.correct?'✅ صح!':'❌ خطأ'):(myTurn?'🎯 دورك! جاوب بسرعة':'⏳ دور '+esc(turnP?turnP.name:''))}</div>`;
+     if(fl)h+=`<div class="${fl.correct?'flashok':'flashbad'}">${fl.timeout?'انتهى الوقت! ':''}الإجابة الصحيحة: ${esc(fl.correctText)}${!fl.correct?' • أخطاء: '+fl.errors+'/3':''}</div>`;
+     h+=`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div><div class="big">${esc(q.q)}</div>`;
+     h+=(q.options||[]).map((o,i)=>`<button class="opt ${fl&&i===fl.answer?'correct':fl&&i===fl.choice&&!fl.correct?'wrong':''}" ${!myTurn||fl?'disabled':''} onclick="answer(${i})"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
+     if(!myTurn&&!fl)h+='<p class="muted" style="text-align:center">سؤالك بيجي بعد ما يجاوب، خليك جاهز 👀</p>';
    }else if(st.mode==='order'){
      h+=`<div class="big">${esc(q.q)}</div><p><b>اضغط بالترتيب الصحيح:</b></p>`+q.items.map(o=>`<button class="opt ${orderSel.includes(o)?'sel':''}" onclick="toggleOrder('${esc(o)}')">${orderSel.includes(o)?'<span class="letter" style="background:#f59e0b">'+(orderSel.indexOf(o)+1)+'</span>':''}${esc(o)}</button>`).join('');
      if(orderSel.length===q.items.length)h+='<button onclick="submitOrder()">'+ic('check','#fff')+' تأكيد الترتيب</button>';
@@ -272,9 +290,10 @@ function renderRoom(){const st=room.state,ps=room.players;const left=Math.max(0,
 }
 async function toggleMode(m){let modes=[...room.state.modes];modes=modes.includes(m)?modes.filter(x=>x!==m):[...modes,m];await api('setmodes',{code:roomCode,modes});loadRoom()}
 async function startMatch(){orderSel=[];pickSel=[];try{await api('start',{code:roomCode});loadRoom()}catch(e){alert(e.message)}}
-async function answer(choice){sfx('good');await api('answer',{code:roomCode,choice});loadRoom()}
+async function answer(choice){try{const j=await api('answer',{code:roomCode,choice});if(j.flash){sfx(j.flash.correct?'good':'buzz');if(navigator.vibrate)navigator.vibrate(j.flash.correct?40:[60,40,60])}else sfx('good')}catch(e){alert(e.message)}loadRoom()}
 async function buzz(){sfx('buzz');await api('buzz',{code:roomCode});loadRoom()}
-async function bid(n){await api('bid',{code:roomCode,amount:n,pass:n===0});loadRoom()}
+async function bid(n){if(room&&room.state){room.state.currentBid=n;room.state.bidder=me.id;room.state.deadline=room.serverNow+12000;renderRoom()}sfx('buzz');if(navigator.vibrate)navigator.vibrate(30);try{const j=await api('bid',{code:roomCode,amount:n});if(room&&room.state){room.state.currentBid=j.currentBid;room.state.bidder=j.bidder;room.state.passed=j.passed;room.state.auctionPicking=j.auctionPicking;room.state.deadline=j.deadline;room.serverNow=j.serverNow;renderRoom()}}catch(e){}loadRoom()}
+async function bidPass(){sfx('click');try{await api('bid',{code:roomCode,pass:true})}catch(e){}loadRoom()}
 function togglePick(o){pickSel=pickSel.includes(o)?pickSel.filter(x=>x!==o):[...pickSel,o];renderRoom()}
 async function submitPicks(){await api('picks',{code:roomCode,picks:pickSel,done:true});pickSel=[];loadRoom()}
 function toggleOrder(o){orderSel=orderSel.includes(o)?orderSel.filter(x=>x!==o):[...orderSel,o];renderRoom()}
