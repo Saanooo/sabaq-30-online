@@ -1,93 +1,180 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سباق الثلاثين ثانية – أونلاين</title>
 <style>
-:root{--bg:#0c2b26;--bg2:#0a3d33;--card:#ffffff;--ink:#12312b;--muted:#6b7f7a;--accent:#0e9f6e;--accent2:#f5b301;--soft:#e8f5f0;--line:#e2ece8;--danger:#e5484d}
+:root{--bg:#101216;--card:#1d2027;--card2:#262a33;--ink:#f5f7fa;--muted:#9aa3b2;--accent:#22c55e;--accent2:#f5b301;--gold:#ffc531;--line:#323743;--danger:#ff4d5e;--blue:#2f8cff}
 *{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
 body{margin:0;color:var(--ink);min-height:100vh;background:var(--bg);transition:background 1.2s ease}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(600px 300px at 85% -5%,rgba(255,255,255,.14),transparent 60%),radial-gradient(500px 260px at 5% 110%,rgba(255,255,255,.10),transparent 60%);pointer-events:none;transition:opacity 1.2s}
-.wrap{max-width:640px;margin:auto;padding:14px 14px 110px;position:relative}
-.topbar{position:sticky;top:10px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;margin:0 0 14px;background:rgba(10,25,22,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:8px 10px;box-shadow:0 10px 26px rgba(0,0,0,.22)}
-.profilepill{display:flex;align-items:center;gap:10px;background:transparent;box-shadow:none;width:auto;margin:0;padding:2px 4px;text-align:right;min-width:0;flex:1}
-.profilepill .avatar{width:46px;height:46px;font-size:26px}
-.profilepill .who{min-width:0}
-.profilepill .nm{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
-.profilepill .sub{font-size:12px;opacity:.88;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
-.gearbtn{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);box-shadow:none;font-size:22px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center}
-.starchip{flex:none}
-@media(max-width:420px){.profilepill .nm,.profilepill .sub{max-width:120px}.logo{display:none}}
-.logo{font-size:22px;font-weight:900;display:flex;align-items:center;gap:8px}.logo .lg{width:42px;height:42px;border-radius:14px;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:23px}
-.chip{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
-.card{background:var(--card);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 10px 28px rgba(0,0,0,.16)}
-.card h3{margin:4px 0 12px;font-size:18px}
-.hero{color:#fff;text-align:center;padding:8px 6px 2px}.hero .big{font-size:30px;font-weight:900;line-height:1.35}.hero p{opacity:.88;margin:6px 0 0}
-input,select{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);margin:6px 0;font-size:16px;background:#fbfdfc;color:var(--ink);outline:none}
-input:focus,select:focus{border-color:var(--accent)}
-button{background:var(--accent);color:#fff;border:0;border-radius:16px;padding:15px 18px;font-size:17px;font-weight:800;cursor:pointer;width:100%;margin:6px 0;box-shadow:0 6px 16px rgba(14,159,110,.28);transition:transform .12s,filter .12s}
-button:active{transform:scale(.98)}button.alt{background:var(--soft);color:var(--ink);box-shadow:none}button.gold{background:var(--accent2);color:#4a3200;box-shadow:0 6px 16px rgba(245,179,1,.35)}
-button:disabled{opacity:.45;box-shadow:none}.row{display:flex;gap:8px}.row>*{flex:1}
-.nav{position:fixed;bottom:12px;inset-inline:12px;max-width:616px;margin:auto;background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.28);display:flex;padding:8px;z-index:50}
-.nav button{flex:1;background:transparent;color:var(--muted);box-shadow:none;margin:0;padding:7px 2px;border-radius:16px;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px}
-.nav button .ic{font-size:22px;line-height:1}.nav button.on{background:var(--soft);color:var(--accent)}
-.nav .navava{width:26px;height:26px;font-size:15px;border-radius:50%}
-.profilecard{display:flex;align-items:center;gap:14px}
-.avatar{width:72px;height:72px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:40px;background:#fff3d6;position:relative;flex:none}
-.avatar.small{width:44px;height:44px;font-size:25px}.avatar.big{width:118px;height:118px;font-size:66px}
-.avatar .wing{position:absolute;font-size:34px;animation:flap .7s ease-in-out infinite alternate}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(620px 320px at 85% -5%,rgba(255,197,49,.13),transparent 60%),radial-gradient(520px 280px at 5% 110%,rgba(47,140,255,.12),transparent 60%);pointer-events:none}
+.wrap{max-width:640px;margin:auto;padding:12px 12px 112px;position:relative}
+svg.icn{width:1.15em;height:1.15em;vertical-align:-.22em;flex:none}
+.icwrap{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;color:#fff;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.35)}
+.icwrap svg{width:24px;height:24px}
+.topbar{position:sticky;top:8px;z-index:60;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.gearbtn{width:42px;height:42px;flex:none;border-radius:50%;background:var(--card2);border:1px solid var(--line);box-shadow:none;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;color:#cfd6e2}
+.gearbtn svg{width:23px;height:23px}
+.profilepill{display:flex;align-items:center;gap:9px;background:linear-gradient(180deg,#2b2f39,#1d2027);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35);width:auto;margin:0;padding:4px 6px 4px 12px;text-align:right;min-width:0;flex:1 1 210px;color:var(--ink)}
+.profilepill .avatar{width:44px;height:44px}
+.profilepill .who{min-width:0;flex:1}
+.profilepill .nm{display:block;font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profilepill .lvlrow{display:flex;align-items:center;gap:6px;margin-top:3px}
+.profilepill .lvlnum{background:var(--gold);color:#3a2700;font-size:11px;font-weight:900;border-radius:99px;padding:0 7px;flex:none}
+.profilepill .lvlbar{flex:1;height:9px;margin:0;background:#11141a;position:relative}
+.profilepill .lvlbar>div{background:linear-gradient(90deg,#f59e0b,var(--gold))}
+.profilepill .lvlpct{font-size:11px;font-weight:900;color:var(--gold);flex:none}
+.plusbtn{width:34px;height:34px;flex:none;border-radius:50%;background:#11141a;border:1px solid var(--line);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.plusbtn svg{width:18px;height:18px}
+.curchips{display:flex;gap:8px;flex:none}
+.curchip{display:flex;align-items:center;gap:6px;background:linear-gradient(180deg,#2b2f39,#1d2027);border:1px solid var(--line);color:#fff;border-radius:999px;padding:5px 6px 5px 12px;font-weight:900;font-size:14px;width:auto;margin:0;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.curchip .plusmini{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.curchip .plusmini svg{width:13px;height:13px}
+@media(max-width:520px){.curchips{order:3;width:100%}.curchip{flex:1;justify-content:center}}
+.card{background:linear-gradient(180deg,#22262f,var(--card));border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.card h3{margin:4px 0 12px;font-size:18px;display:flex;align-items:center;gap:8px}
+.banner{position:relative;overflow:hidden;border-radius:24px;padding:22px 18px;margin:12px 0;border:1px solid rgba(255,197,49,.35);background:linear-gradient(120deg,#123a6e,#0e6e5c 55%,#b7791f);box-shadow:0 14px 32px rgba(0,0,0,.4)}
+.banner::after{content:'';position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.25),transparent 65%)}
+.banner h2{margin:0 0 4px;font-size:26px;font-weight:900;position:relative;z-index:1}
+.banner p{margin:0 0 14px;opacity:.92;font-weight:700;position:relative;z-index:1}
+.banner .row{position:relative;z-index:1}
+.hero{color:#fff;text-align:center;padding:18px 6px 2px}.hero .big{font-size:30px;font-weight:900;line-height:1.35}.hero p{opacity:.85;margin:6px 0 0}
+.hero .herologo{width:84px;height:84px;margin:auto;border-radius:26px;background:linear-gradient(145deg,#f5b301,#ff7a45);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(245,179,1,.35)}
+.hero .herologo svg{width:48px;height:48px;color:#fff}
+input,select{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);margin:6px 0;font-size:16px;background:#14171d;color:var(--ink);outline:none}
+input::placeholder{color:#6f7889}input:focus,select:focus{border-color:var(--blue)}
+button{background:var(--accent);color:#fff;border:0;border-radius:16px;padding:15px 18px;font-size:17px;font-weight:800;cursor:pointer;width:100%;margin:6px 0;box-shadow:0 6px 16px rgba(34,197,94,.3);transition:transform .12s,filter .12s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:active{transform:scale(.98)}button.alt{background:var(--card2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}button.gold{background:linear-gradient(180deg,#ffc531,#f59e0b);color:#3a2700;box-shadow:0 6px 16px rgba(245,179,1,.35)}
+button.blue{background:linear-gradient(180deg,#3b9bff,#1877f2);box-shadow:0 6px 16px rgba(24,119,242,.35)}
+button:disabled{opacity:.45;box-shadow:none}.row{display:flex;gap:8px}.row>*{flex:1}.row input{margin:6px 0}
+.nav{position:fixed;bottom:0;inset-inline:0;background:rgba(18,20,26,.97);border-top:1px solid var(--line);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:50}
+.nav button{flex:1;background:transparent;color:#8b93a5;box-shadow:none;margin:0;padding:6px 2px;border-radius:16px;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button svg{width:26px;height:26px}.nav button.on{color:#fff}
+.nav button.on .navic{background:linear-gradient(145deg,#f5b301,#ff7a45);color:#fff;box-shadow:0 8px 18px rgba(245,179,1,.4)}
+.nav .navic{width:46px;height:34px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.nav .navava{width:30px;height:30px;border-radius:50%}
+.avatar{width:72px;height:72px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#3a2c10,#241a08);position:relative;flex:none;color:#ffb347}
+.avatar svg{width:62%;height:62%}
+.avatar.small{width:44px;height:44px}.avatar.big{width:118px;height:118px}
+.avatar .wing{position:absolute;inset-inline-start:-6px;top:8px;width:42%;color:#e8eef7;animation:flap .7s ease-in-out infinite alternate}
+.avatar .wing svg{width:100%;height:auto}
 @keyframes flap{from{transform:rotate(-14deg) translateY(2px)}to{transform:rotate(16deg) translateY(-4px)}}
-.frame-gold{box-shadow:0 0 0 4px #ffd54d}.frame-fire{box-shadow:0 0 0 4px #ff5722}.frame-ice{box-shadow:0 0 0 4px #4fc3f7}
+.frame-gold{box-shadow:0 0 0 3px var(--gold)}.frame-fire{box-shadow:0 0 0 3px #ff5722}.frame-ice{box-shadow:0 0 0 3px #4fc3f7}
 .pname{font-size:21px;font-weight:900;overflow-wrap:anywhere;line-height:1.35}.ptitle{color:var(--muted);font-weight:700;margin-top:2px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-.stat{background:var(--soft);border-radius:16px;padding:10px 4px;text-align:center}.stat .v{font-size:18px;font-weight:900}.stat .k{font-size:12px;color:var(--muted);font-weight:700}
-.badge{background:var(--accent2);color:#4a3200;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900;vertical-align:middle}
-.lvlbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}.lvlbar>div{height:100%;background:var(--accent);border-radius:99px;transition:width .5s}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center}.stat .v{font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:5px}.stat .k{font-size:12px;color:var(--muted);font-weight:700}
+.badge{background:var(--gold);color:#3a2700;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900;vertical-align:middle}
+.lvlbar{height:10px;background:#11141a;border-radius:99px;overflow:hidden;margin-top:8px}.lvlbar>div{height:100%;background:linear-gradient(90deg,#f59e0b,var(--gold));border-radius:99px;transition:width .5s}
 .muted{color:var(--muted);font-size:14px}.big{font-size:23px;font-weight:900;text-align:center;line-height:1.5}
-.score{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:16px;padding:9px 12px;margin:7px 0;font-weight:800}
-.score .who{display:flex;align-items:center;gap:9px}.score .pts{background:#fff;border-radius:999px;padding:3px 12px}
-.opt{background:#fff;color:var(--ink);border:2px solid var(--line);text-align:right;box-shadow:none;font-size:17px}
-.opt.sel{border-color:var(--accent2);background:#fff8e1}
-.timer{height:14px;background:var(--line);border-radius:99px;overflow:hidden}.timer>div{height:100%;background:var(--accent);border-radius:99px;transition:width .3s linear}
+.score{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:9px 12px;margin:7px 0;font-weight:800}
+.score .who{display:flex;align-items:center;gap:9px;min-width:0}.score .who .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score .pts{background:#11141a;border:1px solid var(--line);border-radius:999px;padding:3px 12px;display:inline-flex;gap:5px;align-items:center;flex:none}
+.opt{background:var(--card2);color:var(--ink);border:2px solid var(--line);text-align:right;box-shadow:none;font-size:17px;justify-content:flex-start}
+.opt.sel{border-color:var(--gold);background:#33301c}
+.letter{width:32px;height:32px;border-radius:10px;color:#fff;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:15px}
+.timer{height:14px;background:#11141a;border-radius:99px;overflow:hidden}.timer>div{height:100%;background:linear-gradient(90deg,#22c55e,#a3e635);border-radius:99px;transition:width .3s linear}
 .timer.low>div{background:var(--danger)}
-.tnum{text-align:center;font-size:34px;font-weight:900;margin:4px 0}
+.tnum{text-align:center;font-size:34px;font-weight:900;margin:4px 0;display:flex;align-items:center;justify-content:center;gap:8px}
 .shop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{background:#fbfdfc;border:2px solid var(--line);border-radius:20px;padding:14px 10px;text-align:center}
-.item .icon{font-size:46px;line-height:1.2}.item b{display:block;margin:4px 0 2px}
-.rarity{display:inline-block;background:var(--soft);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:900}
-.price{font-weight:900;margin:7px 0;white-space:nowrap;font-size:15px}.item button{padding:11px;font-size:15px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
-.mode{display:flex;align-items:center;gap:9px;background:#fbfdfc;border:2px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;font-weight:800}
-.mode .ic{font-size:24px}.mode.on{border-color:var(--accent);background:var(--soft);color:var(--accent)}
-.roomcode{text-align:center;font-size:15px;color:var(--muted);font-weight:800}.roomcode b{display:block;font-size:44px;letter-spacing:6px;color:var(--ink)}
-.bellbtn{font-size:30px;padding:30px;border-radius:24px;background:var(--accent2);color:#4a3200}
-.catbtn{display:flex;align-items:center;gap:10px}.catbtn .ic{font-size:26px}
+.item{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:14px 10px;text-align:center}
+.item .icon{display:inline-flex}.item .icon .icwrap{width:72px;height:72px}.item .icon .icwrap svg{width:38px;height:38px}
+.item b{display:block;margin:6px 0 2px}
+.rarity{display:inline-block;background:#14352a;color:#4ade80;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:900}
+.price{font-weight:900;margin:7px 0;white-space:nowrap;font-size:15px;display:flex;align-items:center;justify-content:center;gap:5px}.item button{padding:11px;font-size:15px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.mode{display:flex;align-items:center;gap:10px;background:var(--card2);border:2px solid var(--line);border-radius:18px;padding:10px 12px;cursor:pointer;font-weight:800}
+.mode.on{border-color:var(--gold);background:#33301c}
+.roomcode{text-align:center;font-size:15px;color:var(--muted);font-weight:800}.roomcode b{display:block;font-size:44px;letter-spacing:6px;color:var(--gold)}
+.bellbtn{font-size:30px;padding:30px;border-radius:24px;background:linear-gradient(180deg,#ffc531,#f59e0b);color:#3a2700}
+.bellbtn svg{width:40px;height:40px}
+.catbtn{display:flex;align-items:center;gap:10px}
 .payrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-.pay{background:var(--soft);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
-.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fbfdfc;border:2px solid var(--line);border-radius:16px;padding:13px 14px;margin:9px 0}
-.setrow b{display:block}.setrow .muted{font-size:13px}
-.switch{width:56px;height:32px;flex:none;border-radius:999px;background:var(--line);box-shadow:none;margin:0;padding:3px;display:flex;justify-content:flex-start;transition:background .2s}
+.pay{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.pay i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:9px 0}
+.setrow b{display:flex;align-items:center;gap:8px}.setrow .muted{font-size:13px}
+.switch{width:56px;height:32px;flex:none;border-radius:999px;background:#3a4050;box-shadow:none;margin:0;padding:3px;display:flex;justify-content:flex-start;transition:background .2s}
 .switch i{width:26px;height:26px;border-radius:50%;background:#fff;display:block;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s}
 .switch.on{background:var(--accent);justify-content:flex-end}
 .bgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
 .bgsw{height:64px;border-radius:16px;border:3px solid transparent;cursor:pointer;position:relative;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:flex-end;padding:7px 9px;text-shadow:0 1px 4px rgba(0,0,0,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.bgsw.on{border-color:var(--accent2)}
-@media(min-width:700px){.wrap{padding-top:28px}.shop{grid-template-columns:repeat(3,1fr)}.modes{grid-template-columns:repeat(3,1fr)}}
+.bgsw.on{border-color:var(--gold)}
+.medal{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;flex:none;color:#3a2700}
+@media(min-width:700px){.wrap{padding-top:24px}.shop{grid-template-columns:repeat(3,1fr)}.modes{grid-template-columns:repeat(3,1fr)}}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
 let token=localStorage.getItem('s30token')||'',me=null,items=[],owned=[],countries=[],modesList=[],roomCode=localStorage.getItem('s30room')||'',room=null,poll=null,orderSel=[],pickSel=[],section='play';
 const $=id=>document.getElementById(id);
 const AV={phoenix:'🔥',dragon:'🐉',lion:'🦁',wolf:'🐺',falcon:'🦅',knight:'⚔️',astronaut:'👨‍🚀',emperor:'👑',gold:'🖼️',fire:'🔥',ice:'❄️'};
+
+/* أيقونات SVG فلات ملونة مرسومة داخل الصفحة */
+const ICON_PATHS={
+play:'M8 5v14l11-7z',users:'M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm-8 0c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.7 0-1 .1 1.2.8 2 1.9 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z',
+cart:'M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.2 14h9.5c.8 0 1.4-.4 1.7-1L21 6H5.2L4.3 3H1v2h2l3.6 7.6L5.3 15c-.4.7-.2 1.6.5 2H19v-2H7.4l.8-1z',
+trophy:'M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1c0 2.6 1.9 4.7 4.4 5A6 6 0 0 0 11 15.9V18H7v2h10v-2h-4v-2.1a6 6 0 0 0 3.6-2.9C19.1 12.7 21 10.6 21 8V7a2 2 0 0 0-2-2zM5 8V7h2v3.8C5.8 10.3 5 9.2 5 8zm14 0c0 1.2-.8 2.3-2 2.8V7h2v1z',
+gear:'M19.1 12.9a7.5 7.5 0 0 0 0-1.8l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.6-.9L14.7 3h-4l-.4 2.6a7.6 7.6 0 0 0-1.6.9l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 1.8l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.6.9l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.6-.9l2.4 1 2-3.4-2-1.6zM12.7 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z',
+star:'M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z',
+bell:'M12 22c1.2 0 2.2-1 2.2-2.2H9.8C9.8 21 10.8 22 12 22zm6-6v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2z',
+plus:'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z',check:'M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z',
+bulb:'M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9zm3-19a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2z',
+gavel:'M14.5 12.8l-7.8 7.8a2.1 2.1 0 0 1-3-3l7.8-7.8zM12.7 4.6l6.7 6.7 1.8-1.8-6.7-6.7zM9.8 7.5l6.7 6.7 1.8-1.8-6.7-6.7zM3 21h8v2H3z',
+image:'M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5L19 18H5zM8.5 11A1.5 1.5 0 1 0 8.5 8a1.5 1.5 0 0 0 0 3z',
+list:'M3 13h2v-2H3zm0 4h2v-2H3zm0-8h2V7H3zm4 4h14v-2H7zm0 4h14v-2H7zM7 7v2h14V7z',
+quote:'M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z',
+scroll:'M6 3h13a1 1 0 0 1 1 1v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v11a1 1 0 0 0 2 0V6a1 1 0 0 0-1-1zm4 3h6v2h-6zm0 4h6v2h-6z',
+target:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+sparkles:'M12 2l1.8 5.6L19 9l-5.2 1.4L12 16l-1.8-5.6L5 9l5.2-1.4zM19 14l.9 2.6L22 17.5l-2.1.9L19 21l-.9-2.6L16 17.5l2.1-.9zM5 15l.7 2L7.5 17.7l-1.8.7L5 20.5l-.7-2.1L2.5 17.7l1.8-.7z',
+door:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H6V5h8zm2-7.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM18 3h2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-2z',
+key:'M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L19 3m-3.5 3.5L18 9',
+crown:'M3 18h18l-1.5-9L14 13l-2-7-2 7-5.5-4zM4 20h16v2H4z',
+medal:'M12 15a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm-3.2 1.2L7 22l5-2.6L17 22l-1.8-5.8a8 8 0 0 1-6.4 0z',
+globe:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.7a15.6 15.6 0 0 0-1.3-3.3A8 8 0 0 1 18.9 8zM12 4c.9 1.2 1.7 2.6 2.2 4H9.8C10.3 6.6 11.1 5.2 12 4zM4.3 14a8.2 8.2 0 0 1 0-4h3.6a16.5 16.5 0 0 0 0 4zm.8 2h2.7c.3 1.2.8 2.3 1.3 3.3A8 8 0 0 1 5.1 16zm2.7-8H5.1a8 8 0 0 1 4-3.3A15.6 15.6 0 0 0 7.8 8zM12 20c-.9-1.2-1.7-2.6-2.2-4h4.4c-.5 1.4-1.3 2.8-2.2 4zm2.4-6H9.6a14.4 14.4 0 0 1 0-4h4.8a14.4 14.4 0 0 1 0 4zm.5 5.3c.5-1 1-2.1 1.3-3.3h2.7a8 8 0 0 1-4 3.3zm1.3-5.3a16.5 16.5 0 0 0 0-4h3.5a8.2 8.2 0 0 1 0 4z',
+music:'M12 3v10.6A4 4 0 1 0 14 17V7h4V3z',sound:'M3 9v6h4l5 5V4L7 9zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z',
+palette:'M12 3a9 9 0 1 0 0 18c1.2 0 2-.9 2-2 0-.6-.2-1-.6-1.4-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2H17a4 4 0 0 0 4-4c0-4-4-7.3-9-7.3zM6.5 12A1.5 1.5 0 1 1 8 10.5 1.5 1.5 0 0 1 6.5 12zm3-4A1.5 1.5 0 1 1 11 6.5 1.5 1.5 0 0 1 9.5 8zm5 0A1.5 1.5 0 1 1 16 6.5 1.5 1.5 0 0 1 14.5 8zm3 4A1.5 1.5 0 1 1 19 10.5 1.5 1.5 0 0 1 17.5 12z',
+lock:'M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0z',
+user:'M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z',
+search:'M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z',
+flag:'M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z',clock:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7z',
+gamepad:'M21.6 16.1l-1.4-7A4 4 0 0 0 16.3 6H7.7a4 4 0 0 0-3.9 3.1l-1.4 7A3 3 0 0 0 5.3 20c.8 0 1.6-.3 2.1-.9L9 17.5h6l1.6 1.6c.5.6 1.3.9 2.1.9a3 3 0 0 0 2.9-3.9zM11 11H9v2H7v-2H5V9h2V7h2v2h2zm4-1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm2 3a1 1 0 1 1 0-2 1 1 0 0 1 0 2z',
+flask:'M19 3H5v2h2v5.3L3.6 17A2 2 0 0 0 5.4 20h13.2a2 2 0 0 0 1.8-3L17 10.3V5h2zm-9.6 8.7L8 9.5V5h8v4.5l-1.4 2.2a3.5 3.5 0 0 1-5.2 0z',
+bank:'M12 2L2 7v2h20V7zm-8 9v7H2v2h20v-2h-2v-7h-3v7h-3v-7h-4v7H7v-7z',
+leaf:'M17 8C8 10 5.9 16.2 3.8 21.3l1.9.7 1-2.3A13 13 0 0 0 20 13V4h-3zM7 17c0-4 2.7-7.6 8-9-1.4 4.7-4 8.2-8 9z',
+brush:'M18.6 2.4a2.1 2.1 0 0 0-3 0L7 11v4h4l8.6-8.6a2.1 2.1 0 0 0 0-3zM5 15c-1.7 0-3 2.2-3 7 4.8 0 7-1.3 7-3a4 4 0 0 0-4-4z',
+card:'M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4H4V6h16zM4 18v-6h16v6z',
+tools:'M22.7 19l-9.1-9.1a5.6 5.6 0 0 0-7.1-7.1L9 5.3 6.5 7.8 4 5.3a5.6 5.6 0 0 0 7.1 7.1L20.2 21.5a1.8 1.8 0 0 0 2.5-2.5z',
+save:'M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10z',
+flame:'M13.5.7s.8 2.6.8 4.8c0 2-1.3 3.7-3.2 3.7S7.9 7.6 7.9 5.6l.1-.9C5.3 7 4 9.7 4 13a8 8 0 0 0 16 0C20 7.5 16.6 3.6 13.5.7z',
+wing:'M21 4c-6 0-12.5 2.4-16 8l-2 4 4.5-1C9 11.5 13.5 9.5 18 9l-6 5 3.5.5L21 10zM3 20l4-1.5L5.5 21z',
+shield:'M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z',
+snow:'M11 2h2v7.6l3.5-3.5 1.4 1.4L13 12.4V22h-2v-9.6l-4.9 4.9-1.4-1.4L8 12.4zM2 11h20v2H2z',
+sword:'M20.7 3.3a1 1 0 0 0-1.4 0L6 16.6V21h4.4L23.7 7.7a1 1 0 0 0 0-1.4zM4 20l-1.7 1.7 1.4 1.4L5.4 21.4z',
+helmet:'M12 2a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9zm0 3a6 6 0 0 1 6 6v1H6v-1a6 6 0 0 1 6-6z',
+paw:'M12 13c3 0 6 2.2 6 5 0 1.7-1.3 3-3 3-1 0-1.8-.5-3-.5s-2 .5-3 .5a3 3 0 0 1-3-3c0-2.8 3-5 6-5zM6.5 8A2 2.5 0 1 1 6.5 13 2 2.5 0 0 1 6.5 8zm11 0a2 2.5 0 1 1 0 5 2 2.5 0 0 1 0-5zM9.5 4a2 2.8 0 1 1 0 5.6 2 2.8 0 0 1 0-5.6zm5 0a2 2.8 0 1 1 0 5.6 2 2.8 0 0 1 0-5.6z',
+mask:'M12 3c-4 0-9 1-9 1v5c0 3 2.7 6 6 6 1.2 0 2.2-.8 3-2 .8 1.2 1.8 2 3 2 3.3 0 6-3 6-6V4s-5-1-9-1zM7.5 11A1.8 1.8 0 1 1 7.5 7.4 1.8 1.8 0 0 1 7.5 11zm9 0a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z',
+frame:'M21 3H3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-2 16H5V5h14zM8.5 13.5l2.5 3 3.5-4.5L19 18H5z',
+dice:'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-8 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm-4-8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm8 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z',
+hand:'M12 2a2 2 0 0 1 2 2v6h1V4a2 2 0 1 1 4 0v7h1V6a2 2 0 1 1 4 0v8a9 9 0 0 1-9 9h-1.6A7 7 0 0 1 8 19.7L3.4 14a2 2 0 0 1 3-2.6L8 13V4a2 2 0 0 1 2-2h2z',
+hourglass:'M6 2h12v4l-4 4 4 4v8H6v-8l4-4-4-4zm2 14.2V20h8v-3.8L12 12zM8 4v3.8L12 12l4-4.2V4z',
+back:'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z',refresh:'M17.7 6.3A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h7V4z',
+send:'M3 20v-6l8-2-8-2V4l19 8z',wave:'M7 11.5V20a1 1 0 0 0 2 0v-6h2v6a1 1 0 0 0 2 0v-7h2v6a1 1 0 0 0 2 0v-8a1 1 0 0 0-2 0V8a1 1 0 0 0-2 0V4a1 1 0 0 0-2 0v7H9V6a1 1 0 0 0-2 0v5.5z'};
+const ICON_COLORS={play:'#22c55e',users:'#1877f2',cart:'#ff7a45',trophy:'#f5b301',gear:'#9aa3b2',star:'#ffc531',bell:'#f5b301',bulb:'#f5b301',gavel:'#a06a3b',image:'#2f8cff',check:'#22c55e',list:'#8b5cf6',quote:'#ec4899',scroll:'#d97706',target:'#ef4444',sparkles:'#f59e0b',door:'#22c55e',key:'#f5b301',crown:'#ffc531',medal:'#f5b301',globe:'#2f8cff',music:'#ec4899',sound:'#2f8cff',palette:'#8b5cf6',gamepad:'#22c55e',flag:'#ef4444',clock:'#f5b301',flask:'#06b6d4',bank:'#d97706',leaf:'#22c55e',brush:'#ec4899',dice:'#8b5cf6'};
+function ic(name,color){return `<svg class="icn" viewBox="0 0 24 24" fill="${color||ICON_COLORS[name]||'#fff'}" aria-hidden="true"><path d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg>`}
+function icWrap(name,bg){return `<span class="icwrap" style="background:${bg||'linear-gradient(145deg,#3b82f6,#1877f2)'}"><svg viewBox="0 0 24 24" fill="#fff"><path d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg></span>`}
+const MODE_STYLE={know:['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'],auction:['gavel','linear-gradient(145deg,#c47b4a,#8a4b2a)'],bell:['bell','linear-gradient(145deg,#ffc531,#ff7a45)'],picture:['image','linear-gradient(145deg,#38bdf8,#1877f2)'],tf:['check','linear-gradient(145deg,#4ade80,#16a34a)'],order:['list','linear-gradient(145deg,#a78bfa,#7c3aed)'],quote:['quote','linear-gradient(145deg,#f472b6,#db2777)'],proverb:['scroll','linear-gradient(145deg,#fbbf24,#d97706)'],category:['target','linear-gradient(145deg,#f87171,#dc2626)'],golden:['sparkles','linear-gradient(145deg,#fde047,#f59e0b)']};
+function modeIcon(m){const s=MODE_STYLE[m]||['dice','linear-gradient(145deg,#a78bfa,#7c3aed)'];return icWrap(s[0],s[1])}
+const CAT_STYLE={'جغرافيا':['globe','linear-gradient(145deg,#38bdf8,#1877f2)'],'علوم':['flask','linear-gradient(145deg,#22d3ee,#0891b2)'],'تاريخ':['bank','linear-gradient(145deg,#fbbf24,#d97706)'],'طبيعة':['leaf','linear-gradient(145deg,#4ade80,#16a34a)'],'فن وأدب':['brush','linear-gradient(145deg,#f472b6,#db2777)']};
+function catIcon(c){const s=CAT_STYLE[c]||['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'];return icWrap(s[0],s[1])}
+const AV_ICON={phoenix:['flame','#ff8a3d'],dragon:['flame','#4ade80'],lion:['crown','#ffc531'],wolf:['paw','#a8b6c8'],falcon:['wing','#7dd3fc'],knight:['shield','#c0c8d8'],astronaut:['helmet','#e8eef7'],emperor:['crown','#ffd54d'],gold:['frame','#ffc531'],fire:['flame','#ff5722'],ice:['snow','#7dd3fc']};
 const MODE_IC={know:'🧠',auction:'🔨',bell:'🔔',picture:'🖼️',tf:'✔️',order:'🔢',quote:'💬',proverb:'📜',category:'🎯',golden:'🌟'};
 const CAT_IC={'جغرافيا':'🌍','علوم':'🔬','تاريخ':'🏛️','طبيعة':'🌿','فن وأدب':'🎨'};
 /* الإعدادات: صوت الخلفية والمؤثرات والخلفية، محفوظة على الجهاز */
 const BGS=[
- {id:'emerald',name:'🌿 زمردي',css:'linear-gradient(160deg,#0c2b26,#0e4d3a)'},
- {id:'ocean',name:'🌊 محيط',css:'linear-gradient(160deg,#0b2a4a,#12557a)'},
- {id:'violet',name:'🌌 بنفسجي',css:'linear-gradient(160deg,#241445,#4a2a7a)'},
- {id:'sunset',name:'🌅 غروب',css:'linear-gradient(160deg,#4a2410,#8a4a1e)'},
- {id:'rose',name:'🌸 وردي',css:'linear-gradient(160deg,#4a1430,#7a2a4d)'},
- {id:'night',name:'🌙 ليلي',css:'linear-gradient(160deg,#0a0f1e,#1d2a4a)'},
- {id:'sand',name:'🏜️ رملي',css:'linear-gradient(160deg,#4a3a1e,#7a5c2a)'},
- {id:'forest',name:'🌲 غابة',css:'linear-gradient(160deg,#122b12,#2a5c2a)'},
- {id:'berry',name:'🍇 توتي',css:'linear-gradient(160deg,#33102e,#5c1e4d)'}];
+ {id:'emerald',name:'زمردي',css:'linear-gradient(160deg,#0a1712,#0d2b21)'},
+ {id:'ocean',name:'محيط',css:'linear-gradient(160deg,#081426,#0d2f4d)'},
+ {id:'violet',name:'بنفسجي',css:'linear-gradient(160deg,#150d2b,#2b1a52)'},
+ {id:'sunset',name:'غروب',css:'linear-gradient(160deg,#241108,#4d2a10)'},
+ {id:'rose',name:'وردي',css:'linear-gradient(160deg,#260a1a,#47142e)'},
+ {id:'night',name:'ليلي',css:'linear-gradient(160deg,#070a14,#131e38)'},
+ {id:'sand',name:'رملي',css:'linear-gradient(160deg,#211806,#3d2c10)'},
+ {id:'forest',name:'غابة',css:'linear-gradient(160deg,#0a1a0a,#173d17)'},
+ {id:'berry',name:'توتي',css:'linear-gradient(160deg,#1c0819,#38102f)'}];
 let settings={music:true,sfx:true,autoBg:true,bg:'emerald'};
 try{Object.assign(settings,JSON.parse(localStorage.getItem('s30settings')||'{}'))}catch(e){}
 function saveSettings(){localStorage.setItem('s30settings',JSON.stringify(settings))}
@@ -111,76 +198,76 @@ document.addEventListener('pointerdown',()=>{if(settings.music)startMusic()},{on
 function sfx(kind){if(!settings.sfx)return;if(kind==='good'){tone(659,.18,'sine',.06);tone(880,.25,'sine',.06,.09)}
  else if(kind==='buzz'){tone(880,.3,'square',.035)}else tone(520,.09,'triangle',.04)}
 document.addEventListener('click',e=>{if(e.target.closest('button'))sfx('click')});
-function avatarHTML(u,small,big){const a=u.avatar||'phoenix';const inner=a==='phoenix'?'<span class="wing">🪽</span>🔥':(AV[a]||'⭐');return `<span class="avatar ${big?'big':small?'small':''} frame-${u.frame==='frame-fire'?'fire':u.frame==='frame-ice'?'ice':'gold'}">${inner}</span>`}
+function avatarHTML(u,small,big){const a=u.avatar||'phoenix';const av=AV_ICON[a]||AV_ICON.phoenix;const inner=(a==='phoenix'?`<span class="wing"><svg viewBox="0 0 24 24" fill="currentColor"><path d="${ICON_PATHS.wing}"/></svg></span>`:'')+`<svg viewBox="0 0 24 24" fill="${av[1]}"><path d="${ICON_PATHS[av[0]]}"/></svg>`;return `<span class="avatar ${big?'big':small?'small':''} frame-${u.frame==='frame-fire'?'fire':u.frame==='frame-ice'?'ice':'gold'}">${inner}</span>`}
 async function api(name,data,method){const r=await fetch('/api/'+name,{method:method||(data?'POST':'GET'),headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:data?JSON.stringify(data):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'خطأ');return j}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 async function boot(){applyTheme();if(token){try{await loadMe();return home()}catch{token='';localStorage.removeItem('s30token')}}loginView()}
 async function loadMe(){const j=await api('me');me=j.user;items=j.items;owned=j.owned;countries=j.countries;modesList=j.modes}
-function loginView(){setSection('login');$('app').innerHTML=`<div class="hero"><div class="big">⏱️ سباق الثلاثين ثانية</div><p>🧠 معلومات متنوعة بلا رياضة • 👥 العب مع أصدقائك أونلاين</p></div>
-<div class="card"><h3>👋 أهلًا بك</h3>
-<input id="username" placeholder="👤 اسم المستخدم"><input id="password" type="password" placeholder="🔒 كلمة السر">
-<input id="name" placeholder="✏️ اسم العرض (عند إنشاء حساب)">
+function loginView(){setSection('login');$('app').innerHTML=`<div class="hero"><div class="herologo">${ic('clock','#fff')}</div><div class="big">سباق الثلاثين ثانية</div><p>معلومات متنوعة بلا رياضة • العب مع أصدقائك أونلاين</p></div>
+<div class="card"><h3>${ic('wave')} أهلًا بك</h3>
+<input id="username" placeholder="اسم المستخدم"><input id="password" type="password" placeholder="كلمة السر">
+<input id="name" placeholder="اسم العرض (عند إنشاء حساب)">
 <select id="country"><option value="SY">🇸🇾 سوريا</option><option value="EG">🇪🇬 مصر</option><option value="JO">🇯🇴 الأردن</option><option value="LB">🇱🇧 لبنان</option><option value="IQ">🇮🇶 العراق</option><option value="MA">🇲🇦 المغرب</option><option value="DZ">🇩🇿 الجزائر</option><option value="TN">🇹🇳 تونس</option><option value="SA">🇸🇦 السعودية</option><option value="AE">🇦🇪 الإمارات</option><option value="QA">🇶🇦 قطر</option><option value="KW">🇰🇼 الكويت</option><option value="DE">🇩🇪 ألمانيا</option><option value="EU">🇪🇺 أوروبا</option><option value="US">🇺🇸 أمريكا</option><option value="TR">🇹🇷 تركيا</option></select>
-<button onclick="doLogin()">🚀 تسجيل الدخول</button><button class="alt" onclick="doRegister()">✨ إنشاء حساب جديد</button>
-<p class="muted">🌐 كل من يفتح هذا الرابط يلعب على نفس الخادم وقاعدة البيانات.</p></div>`}
+<button onclick="doLogin()">${ic('play','#fff')} تسجيل الدخول</button><button class="alt" onclick="doRegister()">${ic('sparkles')} إنشاء حساب جديد</button>
+<p class="muted">كل من يفتح هذا الرابط يلعب على نفس الخادم وقاعدة البيانات.</p></div>`}
 async function doLogin(){try{const j=await api('login',{username:$('username').value.trim(),password:$('password').value});token=j.token;localStorage.setItem('s30token',token);await loadMe();home()}catch(e){alert(e.message)}}
 async function doRegister(){try{const j=await api('register',{username:$('username').value.trim(),password:$('password').value,name:$('name').value.trim(),country:$('country').value});token=j.token;localStorage.setItem('s30token',token);await loadMe();home()}catch(e){alert(e.message)}}
-function header(){return `<div class="topbar">
-<button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1)}<span class="who"><span class="nm">${esc(me.name)} ${me.dev?'🛠️':''}</span><br><span class="sub">🏅 ${esc(me.title)} • مستوى ${me.level}</span></span></button>
-<div class="chip starchip">⭐ ${me.stars}</div>
-<button class="gearbtn" onclick="settingsView()" title="الإعدادات">⚙️</button></div>
+function header(){const prog=Math.min(100,Math.round((me.points%500)/5));return `<div class="topbar">
+<button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button>
+<button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1)}<span class="who"><span class="nm">${esc(me.name)}${me.dev?' • المطوّر':''}</span><span class="lvlrow"><span class="lvlnum">${me.level}</span><span class="lvlbar"><div style="width:${prog}%"></div></span><span class="lvlpct">${prog}%</span></span></span><span class="plusbtn" onclick="event.stopPropagation();shopView()">${ic('plus','#fff')}</span></button>
+<div class="curchips"><button class="curchip" onclick="shopView()">${ic('star')} ${me.stars} <span class="plusmini">${ic('plus','#fff')}</span></button>
+<button class="curchip" onclick="boardView()">${ic('trophy')} ${me.points} <span class="plusmini">${ic('plus','#fff')}</span></button></div></div>
 <div class="nav">
-<button class="${section==='play'?'on':''}" onclick="home()"><span class="ic">🎮</span>اللعب</button>
-<button class="${section==='friends'?'on':''}" onclick="friendsView()"><span class="ic">👥</span>الأصدقاء</button>
-<button class="${section==='shop'?'on':''}" onclick="shopView()"><span class="ic">🛒</span>المتجر</button>
+<button class="${section==='play'?'on':''}" onclick="home()"><span class="navic">${ic('gamepad',section==='play'?'#fff':'#8b93a5')}</span>اللعب</button>
+<button class="${section==='friends'?'on':''}" onclick="friendsView()"><span class="navic">${ic('users',section==='friends'?'#fff':'#8b93a5')}</span>الأصدقاء</button>
+<button class="${section==='shop'?'on':''}" onclick="shopView()"><span class="navic">${ic('cart',section==='shop'?'#fff':'#8b93a5')}</span>المتجر</button>
 <button class="${section==='profile'?'on':''}" onclick="profileView()">${avatarHTML(me,1).replace('avatar small','avatar navava')}ملفي</button>
-<button class="${section==='board'?'on':''}" onclick="boardView()"><span class="ic">🏆</span>الصدارة</button></div>`}
-function home(){clearInterval(poll);setSection('play');$('app').innerHTML=header()+`<div class="card"><h3>🎮 العب الآن</h3>
-<button class="gold" onclick="createRoom()">➕ إنشاء غرفة جديدة</button>
-<div class="row"><input id="code" placeholder="🔑 رمز الغرفة" inputmode="numeric"><button onclick="joinRoom()">🚪 انضمام</button></div>
-${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">↩️ العودة لغرفتي ${roomCode}</button>`:''}
-<p class="muted">👥 من لاعبين إلى 4، كل واحد من جواله أينما كان.</p></div>
-<div class="card"><h3>🏁 أطوار اللعب</h3><div class="modes">${modesList.map(([m,n])=>`<div class="mode"><span class="ic">${MODE_IC[m]||'🎲'}</span>${n}</div>`).join('')}</div></div>`}
+<button class="${section==='board'?'on':''}" onclick="boardView()"><span class="navic">${ic('trophy',section==='board'?'#fff':'#8b93a5')}</span>الصدارة</button></div>`}
+function home(){clearInterval(poll);setSection('play');$('app').innerHTML=header()+`<div class="banner"><h2>${ic('clock','#fff')} سباق الثلاثين ثانية</h2><p>معلومات متنوعة بلا رياضة، العب مع أصدقائك أونلاين من لاعبين إلى 4</p>
+<button class="gold" onclick="createRoom()">${ic('plus','#3a2700')} إنشاء غرفة جديدة</button>
+<div class="row"><input id="code" placeholder="رمز الغرفة" inputmode="numeric"><button class="blue" onclick="joinRoom()">${ic('door','#fff')} انضمام</button></div>
+${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')} العودة لغرفتي ${roomCode}</button>`:''}</div>
+<div class="card"><h3>${ic('flag')} أطوار اللعب</h3><div class="modes">${modesList.map(([m,n])=>`<div class="mode">${modeIcon(m)}${n}</div>`).join('')}</div></div>`}
 async function createRoom(){const j=await api('createroom',{});enterRoom(j.code)}
 async function joinRoom(){try{const j=await api('joinroom',{code:$('code').value.trim()});enterRoom(j.code)}catch(e){alert(e.message)}}
 function enterRoom(code){roomCode=code;localStorage.setItem('s30room',code);setSection('play');clearInterval(poll);poll=setInterval(loadRoom,800);loadRoom()}
 async function loadRoom(){try{room=await api('room?code='+roomCode);renderRoom()}catch(e){clearInterval(poll);alert(e.message);home()}}
 function modeName(m){const x=modesList.find(v=>v[0]===m);return x?x[1]:m}
 function renderRoom(){const st=room.state,ps=room.players;const left=Math.max(0,Math.ceil((st.deadline-room.serverNow)/1000));
- let h=header()+`<div class="card"><div class="roomcode">🚪 غرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score"><span class="who">${avatarHTML(p,1)} ${esc(p.name)} ${p.id===st.host?'👑':''}</span><span class="pts">🏆 ${p.score}</span></div>`).join('');
+ let h=header()+`<div class="card"><div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score"><span class="who">${avatarHTML(p,1)}<span class="nm">${esc(p.name)}</span> ${p.id===st.host?ic('crown'):''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join('');
  if(st.phase==='lobby'){
-   h+=`<p class="muted">📤 شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
-   if(st.host===me.id){h+='<h3>🎲 اختر الأطوار</h3><div class="modes">'+modesList.map(([m,n])=>`<div class="mode ${st.modes.includes(m)?'on':''}" onclick="toggleMode('${m}')"><span class="ic">${MODE_IC[m]||'🎲'}</span>${n}</div>`).join('')+'</div>';
-   h+=`<button class="gold" ${ps.length<2?'disabled':''} onclick="startMatch()">▶️ ابدأ المباراة (${ps.length}/4)</button>`}
-   else h+='<p class="muted">⏳ بانتظار المضيف ليبدأ…</p>';
+   h+=`<p class="muted">شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
+   if(st.host===me.id){h+='<h3>'+ic('dice')+' اختر الأطوار</h3><div class="modes">'+modesList.map(([m,n])=>`<div class="mode ${st.modes.includes(m)?'on':''}" onclick="toggleMode('${m}')">${modeIcon(m)}${n}</div>`).join('')+'</div>';
+   h+=`<button class="gold" ${ps.length<2?'disabled':''} onclick="startMatch()">${ic('play','#3a2700')} ابدأ المباراة (${ps.length}/4)</button>`}
+   else h+='<p class="muted">'+ic('hourglass')+' بانتظار المضيف ليبدأ…</p>';
  }else if(st.phase==='finished'){
-   const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">🏆 الفائز: ${esc(w?w.name:'')}</div><p style="text-align:center">🎉 أُضيفت النقاط والنجوم إلى حساباتكم.</p>`;
-   if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">🔁 العب مجددًا</button>';
+   const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} الفائز: ${esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حساباتكم.</p>`;
+   if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">'+ic('refresh','#3a2700')+' العب مجددًا</button>';
  }else{
-   h+=`<div class="big">${MODE_IC[st.mode]||'🎲'} ${modeName(st.mode)} • جولة ${st.round+1}</div><div class="tnum">${left<=5?'🚨':'⏳'} ${left}</div><div class="timer ${left<=5?'low':''}"><div style="width:${Math.min(100,left/30*100)}%"></div></div>`;
+   h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div><div class="tnum">${ic('clock',left<=5?'#ff4d5e':'#ffc531')} ${left}</div><div class="timer ${left<=5?'low':''}"><div style="width:${Math.min(100,left/30*100)}%"></div></div>`;
    const q=st.question||{};
-   if(st.phase==='pickcat'){h+='<p><b>🎯 اختر فئتك لنقاط مضاعفة:</b></p>'+['جغرافيا','علوم','تاريخ','طبيعة','فن وأدب'].map(c=>`<button class="opt catbtn" onclick="answer('${c}')"><span class="ic">${CAT_IC[c]||'❓'}</span>${c}</button>`).join('')}
-   else if(st.phase==='reveal'){h+=`<div class="big">✅ الإجابة: ${esc(st.reveal?.correctText||'')}</div>`}
+   if(st.phase==='pickcat'){h+='<p><b>اختر فئتك لنقاط مضاعفة:</b></p>'+['جغرافيا','علوم','تاريخ','طبيعة','فن وأدب'].map(c=>`<button class="opt catbtn" onclick="answer('${c}')">${catIcon(c)}${c}</button>`).join('')}
+   else if(st.phase==='reveal'){h+=`<div class="big">${ic('check','#4ade80')} الإجابة: ${esc(st.reveal?.correctText||'')}</div>`}
    else if(st.mode==='auction'){
-     h+=`<div class="big">${esc(q.q)}</div><p>🔨 المزايدة الحالية: <b>${st.currentBid}</b>${st.bidder?' من '+esc((ps.find(p=>p.id===st.bidder)||{}).name||''):''}</p>`;
-     if(!st.auctionPicking){h+=`<div class="row"><button onclick="bid(${st.currentBid+1})">🙋 زايد ${st.currentBid+1}</button><button class="alt" onclick="bid(0)">🚶 انسحاب</button></div>`}
-     else if(st.bidder===me.id){h+='<p><b>👆 اختر إجاباتك:</b></p>'+q.options.map(o=>`<button class="opt ${pickSel.includes(o)?'sel':''}" onclick="togglePick('${esc(o)}')">${pickSel.includes(o)?'✅ ':'⬜ '}${esc(o)}</button>`).join('')+`<button onclick="submitPicks()">✔️ تأكيد (${pickSel.length}/${st.currentBid})</button>`}
-     else h+='<p class="muted">⏳ الفائز بالمزاد يختار إجاباته…</p>';
+     h+=`<div class="big">${esc(q.q)}</div><p>المزايدة الحالية: <b>${st.currentBid}</b>${st.bidder?' من '+esc((ps.find(p=>p.id===st.bidder)||{}).name||''):''}</p>`;
+     if(!st.auctionPicking){h+=`<div class="row"><button onclick="bid(${st.currentBid+1})">${ic('hand','#fff')} زايد ${st.currentBid+1}</button><button class="alt" onclick="bid(0)">انسحاب</button></div>`}
+     else if(st.bidder===me.id){h+='<p><b>اختر إجاباتك:</b></p>'+q.options.map(o=>`<button class="opt ${pickSel.includes(o)?'sel':''}" onclick="togglePick('${esc(o)}')">${pickSel.includes(o)?ic('check','#4ade80'):''}${esc(o)}</button>`).join('')+`<button onclick="submitPicks()">${ic('check','#fff')} تأكيد (${pickSel.length}/${st.currentBid})</button>`}
+     else h+='<p class="muted">'+ic('hourglass')+' الفائز بالمزاد يختار إجاباته…</p>';
    }else if(st.mode==='order'){
-     h+=`<div class="big">${esc(q.q)}</div><p><b>🔢 اضغط بالترتيب الصحيح:</b></p>`+q.items.map(o=>`<button class="opt ${orderSel.includes(o)?'sel':''}" onclick="toggleOrder('${esc(o)}')">${orderSel.includes(o)?(orderSel.indexOf(o)+1)+'. ':'⬜ '}${esc(o)}</button>`).join('');
-     if(orderSel.length===q.items.length)h+='<button onclick="submitOrder()">✔️ تأكيد الترتيب</button>';
+     h+=`<div class="big">${esc(q.q)}</div><p><b>اضغط بالترتيب الصحيح:</b></p>`+q.items.map(o=>`<button class="opt ${orderSel.includes(o)?'sel':''}" onclick="toggleOrder('${esc(o)}')">${orderSel.includes(o)?'<span class="letter" style="background:#f59e0b">'+(orderSel.indexOf(o)+1)+'</span>':''}${esc(o)}</button>`).join('');
+     if(orderSel.length===q.items.length)h+='<button onclick="submitOrder()">'+ic('check','#fff')+' تأكيد الترتيب</button>';
    }else if(st.mode==='bell'){
      h+=`<div class="big">${esc(q.q)}</div>`;
-     if(!st.buzz)h+='<button class="bellbtn" onclick="buzz()">🔔 الجرس</button>';
-     else if(st.buzz===me.id)h+=q.options.map((o,i)=>`<button class="opt" onclick="answer(${i})">${'🅰️🅱️🅲🅳'[i]||'•'} ${esc(o)}</button>`).join('');
-     else h+='<p class="muted">🔔 سبقك لاعب آخر إلى الجرس…</p>';
+     if(!st.buzz)h+='<button class="bellbtn" onclick="buzz()">'+ic('bell','#3a2700')+' الجرس</button>';
+     else if(st.buzz===me.id)h+=q.options.map((o,i)=>`<button class="opt" onclick="answer(${i})"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
+     else h+='<p class="muted">سبقك لاعب آخر إلى الجرس…</p>';
    }else{
-     h+=`<div class="muted" style="text-align:center">${CAT_IC[q.cat]||'❓'} ${esc(q.cat||'')}</div><div class="big">${esc(q.q)}</div>`;
-     if(st.answers&&st.answers[me.id])h+='<p style="text-align:center"><b>✅ أجبت، بانتظار البقية…</b></p>';
-     else h+=(q.options||[]).map((o,i)=>`<button class="opt" onclick="answer(${i})">${['🅰️','🅱️','🅲','🅳'][i]||'•'} ${esc(o)}</button>`).join('');
+     h+=`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div><div class="big">${esc(q.q)}</div>`;
+     if(st.answers&&st.answers[me.id])h+='<p style="text-align:center"><b>أجبت، بانتظار البقية…</b></p>';
+     else h+=(q.options||[]).map((o,i)=>`<button class="opt" onclick="answer(${i})"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
    }
  }
- h+='<button class="alt" onclick="leaveRoom()">🚪 مغادرة الغرفة</button></div>';
+ h+='<button class="alt" onclick="leaveRoom()">'+ic('door')+' مغادرة الغرفة</button></div>';
  $('app').innerHTML=h;
 }
 async function toggleMode(m){let modes=[...room.state.modes];modes=modes.includes(m)?modes.filter(x=>x!==m):[...modes,m];await api('setmodes',{code:roomCode,modes});loadRoom()}
@@ -194,37 +281,37 @@ function toggleOrder(o){orderSel=orderSel.includes(o)?orderSel.filter(x=>x!==o):
 async function submitOrder(){await api('answer',{code:roomCode,choice:orderSel});orderSel=[];loadRoom()}
 async function leaveRoom(){await api('leave',{code:roomCode});roomCode='';localStorage.removeItem('s30room');home()}
 async function friendsView(){clearInterval(poll);setSection('friends');const j=await api('friends');
- $('app').innerHTML=header()+`<div class="card"><h3>👥 الأصدقاء</h3><div class="row"><input id="fq" placeholder="🔍 ابحث باسم المستخدم"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
- <h3>🤝 أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)} ${esc(f.user.name)} <span class="muted">@${esc(f.user.username)}</span></span><span>${f.status==='accepted'?'صديق ✅':f.incoming?`<button style="width:auto;padding:8px 14px" onclick="friendAct('accept',${f.user.id})">✔️ قبول</button>`:'⏳ بانتظار القبول'}</span></div>`).join('')||'<p class="muted">🫂 لا أصدقاء بعد، ابحث عن صديقك وأضفه</p>'}</div>`}
-async function searchFriends(){const j=await api('search',{q:$('fq').value});$('fres').innerHTML=j.users.map(u=>`<div class="score"><span class="who">${avatarHTML(u,1)} ${esc(u.name)} <span class="muted">@${esc(u.username)}</span></span><button style="width:auto;padding:8px 14px" onclick="friendAct('request',${u.id})">➕ إضافة</button></div>`).join('')||'<p class="muted">🔍 لا نتائج</p>'}
+ $('app').innerHTML=header()+`<div class="card"><h3>${ic('users')} الأصدقاء</h3><div class="row"><input id="fq" placeholder="ابحث باسم المستخدم"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
+ <h3>${ic('users')} أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)}<span class="nm">${esc(f.user.name)}</span> <span class="muted">@${esc(f.user.username)}</span></span><span>${f.status==='accepted'?'صديق '+ic('check','#4ade80'):f.incoming?`<button style="width:auto;padding:8px 14px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<p class="muted">لا أصدقاء بعد، ابحث عن صديقك وأضفه</p>'}</div>`}
+async function searchFriends(){const j=await api('search',{q:$('fq').value});$('fres').innerHTML=j.users.map(u=>`<div class="score"><span class="who">${avatarHTML(u,1)}<span class="nm">${esc(u.name)}</span> <span class="muted">@${esc(u.username)}</span></span><button style="width:auto;padding:8px 14px" onclick="friendAct('request',${u.id})">${ic('plus','#fff')} إضافة</button></div>`).join('')||'<p class="muted">لا نتائج</p>'}
 async function friendAct(action,id){await api('friend',{action,id});friendsView()}
 function shopView(){clearInterval(poll);setSection('shop');const c=countries.find(x=>x.code===me.country);
- const TYPE_IC={avatar:'🎭 أفاتار',frame:'🖼️ إطار',title:'🏅 لقب',pack:'⭐ نجوم'};
- $('app').innerHTML=header()+`<div class="card"><h3>🛒 المتجر</h3><p class="muted">🌍 بلد التسعير: <b>${c?c.name:me.country}</b> • ⭐ كل 1000 نجمة = 1 يورو • الأسعار تناسب مستوى المعيشة في بلدك.</p>
- <div class="shop">${items.map(i=>{const has=owned.includes(i.id)||me.dev;return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id,frame:me.frame}):'<span class="icon">'+(AV[i.icon]||i.icon)+'</span>'}</div>
- <b>${i.name}</b><span class="rarity">${TYPE_IC[i.type]||''} • ${i.rarity}</span><div class="price">⭐ ${i.price.stars} <span class="muted">أو</span> ${i.price.amount} ${i.price.currency}</div>
- ${i.type!=='pack'&&has?`<button onclick="equip('${i.id}')">✔️ تجهيز</button>`:`<button onclick="buy('${i.id}')">⭐ شراء بالنجوم</button>`}
- <button class="alt" onclick="checkout('${i.id}')">💳 شراء بالمال</button></div>`}).join('')}</div>
- <div class="payrow"><span class="pay">💳 Visa</span><span class="pay">💳 Mastercard</span><span class="pay">🅿️ PayPal</span><span class="pay">📱 Google Pay</span><span class="pay">🍎 Apple Pay</span></div>
+ const TYPE_IC={avatar:'أفاتار',frame:'إطار',title:'لقب',pack:'حزمة نجوم'};
+ $('app').innerHTML=header()+`<div class="card"><h3>${ic('cart')} المتجر</h3><p class="muted">${ic('globe')} بلد التسعير: <b>${c?c.name:me.country}</b> • كل 1000 نجمة = 1 يورو • الأسعار تناسب مستوى المعيشة في بلدك.</p>
+ <div class="shop">${items.map(i=>{const has=owned.includes(i.id)||me.dev;return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id,frame:me.frame}):'<span class="icon">'+icWrap(i.type==='frame'?'frame':i.type==='title'?'medal':'star',i.type==='frame'?'linear-gradient(145deg,#38bdf8,#1877f2)':i.type==='title'?'linear-gradient(145deg,#fbbf24,#d97706)':'linear-gradient(145deg,#fde047,#f59e0b)')+'</span>'}</div>
+ <b>${i.name}</b><span class="rarity">${TYPE_IC[i.type]||''} • ${i.rarity}</span><div class="price">${ic('star')} ${i.price.stars} <span class="muted">أو</span> ${i.price.amount} ${i.price.currency}</div>
+ ${i.type!=='pack'&&has?`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`:`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`}
+ <button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button></div>`}).join('')}</div>
+ <div class="payrow"><span class="pay"><i style="background:#1a1f71"></i>Visa</span><span class="pay"><i style="background:#eb001b"></i>Mastercard</span><span class="pay"><i style="background:#0070ba"></i>PayPal</span><span class="pay"><i style="background:#4285f4"></i>Google Pay</span><span class="pay"><i style="background:#e8eef7"></i>Apple Pay</span></div>
  <p class="muted" style="text-align:center">الدفع الحقيقي يُفعّل عند ربط حساب التاجر، ولا يُخصم شيء الآن.</p></div>`}
 async function buy(id){try{await api('buy',{item:id});await loadMe();shopView()}catch(e){alert(e.message)}}
 async function equip(id){try{await api('equip',{item:id});await loadMe();shopView()}catch(e){alert(e.message)}}
 async function checkout(id){const m=prompt('طريقة الدفع: Visa / Mastercard / PayPal / Google Pay / Apple Pay','PayPal');if(!m)return;const j=await api('checkout',{item:id,method:m});alert(j.message)}
 function profileView(){clearInterval(poll);setSection('profile');const prog=Math.min(100,(me.points%500)/5);
- $('app').innerHTML=header()+`<div class="card" style="text-align:center"><h3>👤 ملفي</h3>${avatarHTML(me,0,1)}
- <div class="pname" style="margin-top:10px">${esc(me.name)} ${me.dev?'<span class="badge">🛠️ المطوّر</span>':''}</div>
- <div class="ptitle">🏅 ${esc(me.title)} • ⭐ مستوى ${me.level}</div>
- <div class="lvlbar"><div style="width:${prog}%"></div></div><div class="muted">📈 ${me.points%500}/500 نقطة للمستوى التالي</div>
- <div class="stats"><div class="stat"><div class="v">⭐ ${me.stars}</div><div class="k">نجمة</div></div>
- <div class="stat"><div class="v">🏆 ${me.points}</div><div class="k">نقطة</div></div>
- <div class="stat"><div class="v">🎮 ${me.games}</div><div class="k">مباراة</div></div>
- <div class="stat"><div class="v">🥇 ${me.wins}</div><div class="k">فوز</div></div></div></div>
- <button class="alt" onclick="settingsView()">⚙️ الإعدادات: الصوت والخلفية وبلد التسعير</button>`}
+ $('app').innerHTML=header()+`<div class="card" style="text-align:center"><h3 style="justify-content:center">${ic('user')} ملفي</h3>${avatarHTML(me,0,1)}
+ <div class="pname" style="margin-top:10px">${esc(me.name)} ${me.dev?'<span class="badge">المطوّر</span>':''}</div>
+ <div class="ptitle">${ic('medal')} ${esc(me.title)} • مستوى ${me.level}</div>
+ <div class="lvlbar"><div style="width:${prog}%"></div></div><div class="muted">${me.points%500}/500 نقطة للمستوى التالي</div>
+ <div class="stats"><div class="stat"><div class="v">${ic('star')} ${me.stars}</div><div class="k">نجمة</div></div>
+ <div class="stat"><div class="v">${ic('trophy')} ${me.points}</div><div class="k">نقطة</div></div>
+ <div class="stat"><div class="v">${ic('gamepad')} ${me.games}</div><div class="k">مباراة</div></div>
+ <div class="stat"><div class="v">${ic('medal')} ${me.wins}</div><div class="k">فوز</div></div></div></div>
+ <button class="alt" onclick="settingsView()">${ic('gear')} الإعدادات: الصوت والخلفية وبلد التسعير</button>`}
 async function setCountry(){await api('setcountry',{country:$('pcountry').value});await loadMe();section==='settings'?settingsView():profileView()}
 async function devMode(){try{await api('developer',{code:$('devcode').value.trim()});await loadMe();section==='settings'?settingsView():profileView();alert('تم تفعيل وضع المطوّر، كل شيء مفتوح')}catch(e){alert(e.message)}}
 function logout(){token='';localStorage.removeItem('s30token');loginView()}
-async function boardView(){clearInterval(poll);setSection('board');const j=await api('leaderboard');const medal=['🥇','🥈','🥉'];
- $('app').innerHTML=header()+'<div class="card"><h3>🏆 لوحة الصدارة</h3>'+j.users.map((u,i)=>`<div class="score"><span class="who">${medal[i]||(i+1)+'.'} ${avatarHTML(u,1)} ${esc(u.name)}</span><span class="pts">🏆 ${u.points}</span></div>`).join('')+'</div>'}
+async function boardView(){clearInterval(poll);setSection('board');const j=await api('leaderboard');const medal=['#ffc531','#c0c8d8','#d98a4a'];
+ $('app').innerHTML=header()+'<div class="card"><h3>'+ic('trophy')+' لوحة الصدارة</h3>'+j.users.map((u,i)=>`<div class="score"><span class="who">${medal[i]?'<span class="medal" style="background:'+medal[i]+'">'+(i+1)+'</span>':(i+1)+'.'} ${avatarHTML(u,1)}<span class="nm">${esc(u.name)}</span></span><span class="pts">${ic('trophy')} ${u.points}</span></div>`).join('')+'</div>'}
 function switchHTML(key){return `<button class="switch ${settings[key]?'on':''}" onclick="toggleSetting('${key}')" aria-label="تبديل"><i></i></button>`}
 function toggleSetting(key){settings[key]=!settings[key];saveSettings();
  if(key==='music'){settings[key]?startMusic():stopMusic()}
@@ -232,14 +319,14 @@ function toggleSetting(key){settings[key]=!settings[key];saveSettings();
  settingsView()}
 function pickBg(id){settings.bg=id;themeIdx=0;saveSettings();applyTheme();settingsView()}
 function settingsView(){clearInterval(poll);setSection('settings');
- $('app').innerHTML=header()+`<div class="card"><h3>⚙️ الإعدادات</h3>
- <div class="setrow"><div><b>🎵 صوت الخلفية</b><span class="muted">موسيقى هادئة داخل اللعبة، ألغِها متى شئت</span></div>${switchHTML('music')}</div>
- <div class="setrow"><div><b>🔔 المؤثرات الصوتية</b><span class="muted">أصوات الأزرار والإجابات والجرس</span></div>${switchHTML('sfx')}</div>
- <div class="setrow"><div><b>🌈 خلفية متغيرة تلقائيًا</b><span class="muted">تتبدل الخلفية بهدوء كل فترة</span></div>${switchHTML('autoBg')}</div>
- <h3>🖼️ صورة الخلفية</h3><div class="bgs">${BGS.map(b=>`<div class="bgsw ${settings.bg===b.id?'on':''}" style="background:${b.css}" onclick="pickBg('${b.id}')">${b.name}</div>`).join('')}</div>
- <label class="muted">🌍 بلد التسعير</label><select id="pcountry">${countries.map(c=>`<option value="${c.code}" ${c.code===me.country?'selected':''}>${c.name}</option>`).join('')}</select>
- <button onclick="setCountry()">💾 حفظ البلد</button>
- <h3>🛠️ وضع المطوّر</h3>${me.dev?'<p>✅ مفعّل، كل شيء مفتوح لك مجانًا</p>':'<input id="devcode" placeholder="🔑 كود المطوّر"><button class="gold" onclick="devMode()">🔓 تفعيل</button>'}
- <button class="alt" onclick="logout()">🚪 تسجيل الخروج</button></div>`}
+ $('app').innerHTML=header()+`<div class="card"><h3>${ic('gear')} الإعدادات</h3>
+ <div class="setrow"><div><b>${ic('music')} صوت الخلفية</b><span class="muted">موسيقى هادئة داخل اللعبة، ألغِها متى شئت</span></div>${switchHTML('music')}</div>
+ <div class="setrow"><div><b>${ic('sound')} المؤثرات الصوتية</b><span class="muted">أصوات الأزرار والإجابات والجرس</span></div>${switchHTML('sfx')}</div>
+ <div class="setrow"><div><b>${ic('palette')} خلفية متغيرة تلقائيًا</b><span class="muted">تتبدل الخلفية بهدوء كل فترة</span></div>${switchHTML('autoBg')}</div>
+ <h3>${ic('image')} صورة الخلفية</h3><div class="bgs">${BGS.map(b=>`<div class="bgsw ${settings.bg===b.id?'on':''}" style="background:${b.css}" onclick="pickBg('${b.id}')">${b.name}</div>`).join('')}</div>
+ <label class="muted">${ic('globe')} بلد التسعير</label><select id="pcountry">${countries.map(c=>`<option value="${c.code}" ${c.code===me.country?'selected':''}>${c.name}</option>`).join('')}</select>
+ <button onclick="setCountry()">${ic('save','#fff')} حفظ البلد</button>
+ <h3>${ic('tools')} وضع المطوّر</h3>${me.dev?'<p>مفعّل، كل شيء مفتوح لك مجانًا</p>':'<input id="devcode" placeholder="كود المطوّر"><button class="gold" onclick="devMode()">'+ic('key','#3a2700')+' تفعيل</button>'}
+ <button class="alt" onclick="logout()">${ic('door')} تسجيل الخروج</button></div>`}
 boot();
 </script></body></html>
