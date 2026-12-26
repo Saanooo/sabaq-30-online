@@ -10,5 +10,5 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "sabaq-30-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "ff9cc27d-c666-4ef3-9d96-0f866246e9df"
 migrations_dir = "migrations"
