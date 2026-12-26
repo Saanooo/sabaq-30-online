@@ -69,9 +69,6 @@ button:disabled{opacity:.45;box-shadow:none}.row{display:flex;gap:8px}.row>*{fle
 .opt{background:var(--card2);color:var(--ink);border:2px solid var(--line);text-align:right;box-shadow:none;font-size:17px;justify-content:flex-start;min-height:60px;padding:16px 14px}.opt:disabled{opacity:.8}.opt.sel:disabled{opacity:1}
 .opt.sel{border-color:var(--gold);background:#33301c}
 .letter{width:32px;height:32px;border-radius:10px;color:#fff;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:15px}
-.timer{height:14px;background:#11141a;border-radius:99px;overflow:hidden}.timer>div{height:100%;background:linear-gradient(90deg,#22c55e,#a3e635);border-radius:99px;transition:width .3s linear}
-.timer.low>div{background:var(--danger)}
-.tnum{text-align:center;font-size:34px;font-weight:900;margin:4px 0;display:flex;align-items:center;justify-content:center;gap:8px}
 .shop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .item{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:14px 10px;text-align:center}
 .item .icon{display:inline-flex}.item .icon .icwrap{width:72px;height:72px}.item .icon .icwrap svg{width:38px;height:38px}
@@ -114,8 +111,7 @@ let token=localStorage.getItem('s30token')||'',me=null,items=[],owned=[],countri
 let lastRoomSig='',roomSeq=0,serverOffset=0,pendingAns=null,pendingBuzz=false,pendingPicks=false,optimisticBid=null;
 function qKey(st){if(!st)return'';const q=st.question||{};return [st.mode,st.modeIndex,st.round,st.deadline,q.q||'',st.phase==='pickcat'?'pickcat':''].join('|')}
 function updateTimers(){if(!room||!room.state||!room.state.deadline)return;const left=Math.max(0,Math.ceil((room.state.deadline-(Date.now()+serverOffset))/1000));
- document.querySelectorAll('[data-tnum]').forEach(e=>{if(e.textContent!=String(left))e.textContent=left});
- document.querySelectorAll('[data-ttext]').forEach(e=>{e.textContent=left+' ثوانٍ • 3 أخطاء وتخرج'});
+ document.querySelectorAll('[data-ttext]').forEach(e=>{e.textContent=left+' ثوانٍ'+(e.dataset.ttext==='know'?' • 3 أخطاء وتخرج':'')});
  document.querySelectorAll('[data-tbar]').forEach(e=>{const total=+e.dataset.tbar||30;e.style.width=Math.min(100,left/total*100)+'%';const par=e.parentElement;if(par)par.classList.toggle('low',left<=(total<=10?3:5))})}
 setInterval(updateTimers,100);
 const $=id=>document.getElementById(id);
@@ -276,8 +272,9 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
    const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} الفائز: ${esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حسابك.${st.soloBonus?' مكافأة الصعوبة +'+st.soloBonus+' ⭐':''}</p>`;
    if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">'+ic('refresh','#3a2700')+' العب مجددًا</button>';
  }else{
-   if(st.mode==='know'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)}</div><div class="thintimer ${left<=3?'low':''}"><div data-tbar="10" style="width:${Math.min(100,left/10*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext>${left} ثوانٍ • 3 أخطاء وتخرج</div>`}
-   else h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div><div class="tnum">${ic('clock',left<=5?'#ff4d5e':'#ffc531')} <span data-tnum>${left}</span></div><div class="timer ${left<=5?'low':''}"><div data-tbar="${st.mode==='auction'&&!st.auctionPicking?12:30}" style="width:${Math.min(100,left/(st.mode==='auction'&&!st.auctionPicking?12:30)*100)}%"></div></div>`;
+   if(st.mode==='know'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)}</div><div class="thintimer ${left<=3?'low':''}"><div data-tbar="10" style="width:${Math.min(100,left/10*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext="know">${left} ثوانٍ • 3 أخطاء وتخرج</div>`}
+   else if(st.mode==='bell'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div>`}
+   else{const total=st.mode==='auction'&&!st.auctionPicking?12:30;h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div><div class="thintimer ${left<=5?'low':''}"><div data-tbar="${total}" style="width:${Math.min(100,left/total*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext>${left} ثوانٍ</div>`}
    const q=st.question||{};
    if(st.phase==='pickcat'){h+='<p><b>اختر فئتك لنقاط مضاعفة:</b></p>'+['جغرافيا','علوم','تاريخ','طبيعة','فن وأدب'].map(c=>`<button class="opt catbtn ${pendingAns&&pendingAns.choice===c?'sel':''}" ${pendingAns?'disabled':''} onclick="answer('${c}',this)">${catIcon(c)}${c}</button>`).join('')+(pendingAns?'<p style="text-align:center"><b>تم تسجيل اختيارك ✓</b></p>':'')}
    else if(st.phase==='reveal'){if(st.mode==='know'&&st.reveal?.knowWinner){const kw=ps.find(p=>p.id===st.reveal.knowWinner);h+=`<div class="big">${ic('trophy')} الفائز: ${esc(kw?kw.name:'')}</div><p style="text-align:center"><b>+30 نقطة</b> راحت للفائز 🏆</p>`}else h+=`<div class="big">${ic('check','#4ade80')} الإجابة: ${esc(st.reveal?.correctText||'')}</div>`}
