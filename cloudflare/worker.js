@@ -39,10 +39,11 @@ const ITEMS=[
 {id:'title-bell',type:'title',name:'ملك الجرس',icon:'bell',rarity:'أسطوري',eur:1.92,excl:'eur'},
 {id:'title-comet',type:'title',name:'المذنّب الذهبي',icon:'comet',rarity:'أسطوري',eur:1.98,excl:'stars'},
 {id:'title-sage',type:'title',name:'حكيم الثلاثين',icon:'owl',rarity:'أسطوري',eur:2.00,excl:'stars'},
-{id:'pack-5500',type:'pack',name:'حزمة 5500 نجمة',icon:'star',rarity:'بونص +10%',eur:5,stars:5500,excl:'eur'},
-{id:'pack-11500',type:'pack',name:'حزمة 11500 نجمة',icon:'sparkles',rarity:'بونص +15%',eur:10,stars:11500,excl:'eur'},
-{id:'pack-24000',type:'pack',name:'حزمة 24000 نجمة',icon:'sparkles',rarity:'بونص +20%',eur:20,stars:24000,excl:'eur'},
-{id:'pack-65000',type:'pack',name:'حزمة 65000 نجمة',icon:'star',rarity:'بونص +30%',eur:50,stars:65000,excl:'eur'},
+{id:'pack-990',type:'pack',name:'حزمة 990 نجمة',icon:'bolt',rarity:'حزمة البداية',eur:0.99,stars:990,excl:'eur'},
+{id:'pack-5500',type:'pack',name:'حزمة 5490 نجمة',icon:'star',rarity:'بونص +10%',eur:4.99,stars:5490,excl:'eur'},
+{id:'pack-11500',type:'pack',name:'حزمة 11490 نجمة',icon:'sparkles',rarity:'بونص +15%',eur:9.99,stars:11490,excl:'eur'},
+{id:'pack-24000',type:'pack',name:'حزمة 23990 نجمة',icon:'sparkles',rarity:'بونص +20%',eur:19.99,stars:23990,excl:'eur'},
+{id:'pack-65000',type:'pack',name:'حزمة 64990 نجمة',icon:'star',rarity:'بونص +30%',eur:49.99,stars:64990,excl:'eur'},
 ];
 const MODES=[['know','ماذا تعرف؟'],['auction','المزاد'],['bell','الجرس'],['picture','الصورة والكلمة'],['tf','صح أم خطأ'],['order','رتّبها'],['quote','من القائل؟'],['proverb','أكمل المثل'],['category','تحدي الفئة'],['flags','أعلام ومعالم'],['deen','دين وقرآن'],['golden','الجولة الذهبية']];
 const ROUNDS={know:1,auction:3,bell:5,picture:4,tf:5,order:3,quote:4,proverb:4,category:4,flags:5,deen:5,golden:3};
