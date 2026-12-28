@@ -1149,6 +1149,52 @@ button.equippedbtn{background:#22c55e!important;color:#fff!important;box-shadow:
 @media(prefers-reduced-motion:reduce){.chsq.check .chpiece{animation:none}}
 .chesscard .row button{flex:1 1 29%;border-radius:16px;min-height:50px;padding:8px 6px;font-size:14px}
 
+
+/* شطرنج: رقعة أكبر + أزرار يسار طولية + أحجار فلات بإفكتات للطرفين */
+.chesscard{max-width:none;width:100%;margin-inline:auto;padding:14px}
+@media(min-width:900px){#app>.card.chesscard{grid-column:1/-1}.chesscard{padding:20px 22px}}
+.chesslayout{display:flex;direction:ltr;gap:10px;align-items:stretch}
+.chessside{order:1;flex:0 0 88px;display:flex;flex-direction:column;gap:8px;direction:rtl}
+.chessmain{order:2;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center}
+.chessboardwrap{width:100%;max-width:min(880px,calc(100vh - 190px));margin-inline:auto}
+.chessboard{width:100%;aspect-ratio:1;container-type:inline-size;border:3px solid #5b3413;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.chsq{box-shadow:none}
+.chsq.light{background:#f0d9b5}
+.chsq.dark{background:#b58863}
+.chsq.sel{box-shadow:inset 0 0 0 4px #22c55e}
+.chsq.last{box-shadow:inset 0 0 0 4px rgba(250,204,21,.95)}
+.chsq.check{background:#f87171;box-shadow:inset 0 0 0 4px #dc2626}
+.chpiece{font-size:clamp(30px,9vw,72px);font-size:10.5cqw;transform:none;background:none!important;-webkit-background-clip:border-box;background-clip:border-box;paint-order:stroke fill}
+.chpiece::before,.chpiece::after{content:none!important;display:none!important}
+.chpiece.white{color:#ffffff;-webkit-text-fill-color:#ffffff;-webkit-text-stroke:1.6px #1f2937;filter:none}
+.chpiece.black{color:#111827;-webkit-text-fill-color:#111827;-webkit-text-stroke:1.2px #f8fafc;filter:none}
+.chsq.sel .chpiece{transform:scale(1.1);filter:drop-shadow(0 0 9px rgba(34,197,94,.95))}
+.chpiece.moving{filter:drop-shadow(0 0 13px rgba(250,204,21,.95))}
+@keyframes chCheckPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px rgba(220,38,38,.85))}50%{transform:scale(1.12);filter:drop-shadow(0 0 18px rgba(220,38,38,1))}}
+.chcap{background:none!important;-webkit-background-clip:border-box;background-clip:border-box}
+.chcap.white{color:#fff;-webkit-text-fill-color:#fff;-webkit-text-stroke:.8px #1f2937}
+.chcap.black{color:#111827;-webkit-text-fill-color:#111827;-webkit-text-stroke:.8px #f8fafc}
+.chessside .turnbanner{margin:0;max-width:none;border-radius:16px;font-size:15px;line-height:1.5;padding:10px 6px}
+.chessside .chesslast{margin:0;text-align:center;font-size:12.5px;line-height:1.6}
+.chessside button{width:100%;flex:none;border-radius:16px;min-height:52px;padding:8px 4px;font-size:13.5px;line-height:1.35}
+.chessnames{width:100%}
+@media(min-width:900px){
+ .chesslayout{gap:20px}
+ .chessside{flex-basis:200px;gap:12px}
+ .chessside .turnbanner{font-size:18px;padding:14px 10px}
+ .chessside .chesslast{font-size:14px}
+ .chessside button{min-height:58px;font-size:16px;padding:10px 8px}
+}
+@media(max-width:899px){
+ .chesscard{width:calc(100vw - 10px);position:relative;left:50%;transform:translateX(-50%);padding:10px}
+ .chesslayout{gap:6px}
+ .chessside{flex-basis:68px;gap:6px}
+ .chessside .turnbanner{font-size:13px;padding:8px 3px}
+ .chessside button{min-height:48px;font-size:12px;padding:6px 2px;border-radius:13px}
+ .chessboardwrap{max-width:none}
+ .chessnames{margin:4px 2px;min-height:22px}
+}
+
 /* أزرق البطاقة العلوية على كل البطاقات + تدرّجات من الإعدادات */
 .card,.homebanner,.profhead:not(.profbg-galaxy):not(.profbg-sunset),.modalcard,.topbar,.nav{background:var(--boxbg,linear-gradient(125deg,#124a8a,#0f7fc0 55%,#0e9e7a))}
 .card .muted,.homebanner p{color:rgba(235,245,255,.82)}
@@ -2615,7 +2661,7 @@ function chessFx(board,x,y,kind,n,spread,delay){for(let i=0;i<n;i++){const d=doc
 function chessSlide(el,fr,tr,dur){if(!el)return;const dx=fr.left-tr.left,dy=fr.top-tr.top;el.classList.add('moving');
  el.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.96)'},
   {transform:'translate('+(dx*.5)+'px,'+(dy*.5-16)+'px) scale(1.15)',offset:.5},
-  {transform:'translate(0,-2px) scale(1)'}],{duration:dur,easing:'cubic-bezier(.25,.75,.25,1)'})
+  {transform:'translate(0,0) scale(1)'}],{duration:dur,easing:'cubic-bezier(.25,.75,.25,1)'})
   .onfinish=()=>el.classList.remove('moving')}
 function chessAnimate(a){if(!a||!chess)return 0;const board=document.querySelector('.chessboard');if(!board)return 0;
  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2663,6 +2709,14 @@ function chessRender(){if(!chess)return;const pos=chess.pos,st=chess.status&&che
  $('app').innerHTML=header(true)+`<div class="card chesscard">
  <div class="chesshead"><b>${flatIc('chessqueen','#a78bfa','flatic')} ${chess.mode==='cpu'?'شطرنج ضد الكمبيوتر ('+({easy:'سهل',medium:'متوسط',hard:'صعب',pro:'محترف'})[chess.level]+')':'غرفة شطرنج '+chess.code}</b>
  <span class="muted">أنت ${chess.color==='w'?'الأبيض':'الأسود'}</span></div>
+ <div class="chesslayout"><div class="chessside">
+ <div class="turnbanner">${statusText}</div>
+ ${chess.history.length?`<p class="muted chesslast">آخر نقلة: ${esc(chess.history[chess.history.length-1])}<br>النقلات: ${chess.history.length}</p>`:''}
+ ${chess.mode==='cpu'?`<button class="alt" onclick="chessUndo()">${ic('back')} تراجع</button><button class="alt" onclick="chessCpu('${chess.level}')">${ic('refresh')} مباراة جديدة</button>`:`<button class="alt" onclick="chessRematch()">${ic('refresh')} مباراة جديدة</button>`}
+ <button class="alt" onclick="chess.flip=!chess.flip;chessRender()">${ic('refresh')} اقلب الرقعة</button>
+ <button class="alt" onclick="chessResign()">${ic('flag')} استسلام</button>
+ <button class="alt" onclick="chessView()">${ic('door')} خروج</button></div>
+ <div class="chessmain"><div class="chessboardwrap">
  <div class="chessnames"><span>${flatText(chess.names[chess.flip?'w':'b']||'')} <span class="chcaps">${capHTML(chess.flip?capturedW:capturedB)}</span></span></div>
  <div class="chessboard">${order.map(sq=>{const pc=pos.b[sq];const r=Math.floor(sq/8),f=sq%8;
    const isTarget=targets.some(m=>m.to===sq),isCap=targets.some(m=>m.to===sq&&m.capture);
@@ -2671,13 +2725,7 @@ function chessRender(){if(!chess)return;const pos=chess.pos,st=chess.status&&che
    ${pc?`<span class="chpiece ${chCol(pc)==='w'?'white':'black'}" data-glyph="${CH_GLYPH[pc.toUpperCase()]}">${CH_GLYPH[pc.toUpperCase()]}</span>`:''}
    ${isTarget?`<span class="chdot${isCap?' cap':''}"></span>`:''}</button>`}).join('')}</div>
  <div class="chessnames"><span>${flatText(chess.names[chess.flip?'b':'w']||'')} <span class="chcaps">${capHTML(chess.flip?capturedB:capturedW)}</span></span></div>
- <div class="turnbanner">${statusText}</div>
- ${chess.history.length?`<p class="muted" style="text-align:center">آخر نقلة: ${esc(chess.history[chess.history.length-1])} • النقلات: ${chess.history.length}</p>`:''}
- <div class="row" style="flex-wrap:wrap">
- ${chess.mode==='cpu'?`<button class="alt" onclick="chessUndo()">${ic('back')} تراجع</button><button class="alt" onclick="chessCpu('${chess.level}')">${ic('refresh')} مباراة جديدة</button>`:`<button class="alt" onclick="chessRematch()">${ic('refresh')} مباراة جديدة</button>`}
- <button class="alt" onclick="chess.flip=!chess.flip;chessRender()">${ic('refresh')} اقلب الرقعة</button>
- <button class="alt" onclick="chessResign()">${ic('flag')} استسلام</button>
- <button class="alt" onclick="chessView()">${ic('door')} خروج</button></div></div>`}
+ </div></div></div></div>`}
 function chessTap(sq){if(!chessMyTurn())return;const pos=chess.pos,pc=pos.b[sq];
  if(chess.sel>=0){const cand=chLegal(pos).filter(m=>m.from===chess.sel&&m.to===sq);
   if(cand.length){if(cand[0].promo&&cand.length>1){chessPromo(cand);return}chessDoMove(cand[0]);return}}
@@ -2688,10 +2736,12 @@ function chessPromo(cand){closeModeInfo();const d=document.createElement('div');
 function chessPromoPick(i){const m=chess._promo[i];closeModeInfo();chessDoMove(m)}
 async function chessDoMove(m){const anim=chessAnimPrep(m);chess.history.push(chMoveName(m));chess.pos=chApply(chess.pos,m);chess.last={from:m.from,to:m.to};chess.sel=-1;sfx(m.capture?'good':'click');
  const st=chStatus(chess.pos);if(st.over)chess.status=st;
+ const cpuNext=chess.mode==='cpu'&&!st.over&&chess.pos.turn!==chess.color;
+ if(cpuNext)chess.thinking=true; /* قبل الرسم: بلا إعادة رسم تقتل إفكت نقلة اللاعب */
  chessRender();const animDur=chessAnimate(anim);
  if(chess.mode==='room'){try{const j=await api('chessmove',{code:chess.code,fen:chFen(chess.pos),move:chMoveName(m),from:m.from,to:m.to,status:st.over?st:null});
    chess.names=j.names;chess.status=j.status||chess.status}catch(e){alert(e.message);chessSync()}return}
- if(!st.over&&chess.pos.turn!==chess.color){chess.thinking=true;chessRender();
+ if(cpuNext){
   setTimeout(()=>{if(!chess||chess.mode!=='cpu')return;const bm=chBestMove(chess.pos,chess.level);
    chess.thinking=false;let anim=null;if(bm){anim=chessAnimPrep(bm);chess.history.push(chMoveName(bm));chess.pos=chApply(chess.pos,bm);chess.last={from:bm.from,to:bm.to};sfx(bm.capture?'bad':'click');
     const st2=chStatus(chess.pos);if(st2.over)chess.status=st2}chessRender();chessAnimate(anim)},Math.max(1000,animDur+300))}}
