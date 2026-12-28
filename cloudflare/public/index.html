@@ -687,6 +687,22 @@ button>*{pointer-events:none}
  .nav{left:50%;right:auto;inset-inline:auto;transform:translateX(-50%);bottom:16px}
  .wrap{padding-bottom:128px}
 }
+
+/* شاشة لعب نظيفة: السؤال دغري، بلا شريط حساب كبير ولا بطاقات لاعبين ضخمة */
+.topbar.mini{justify-content:flex-start;gap:8px;padding:6px 8px;margin:0 0 8px;border-radius:999px;width:fit-content}
+.miniava{width:auto;min-height:0;margin:0;padding:2px;background:transparent;border:0;box-shadow:none;border-radius:50%}
+.miniava .avatar{width:40px;height:40px}
+.topbar.mini .gearbtn{width:40px;height:40px;min-height:40px}
+.gamecard{padding:14px 16px!important;margin-top:0}
+.pstrip{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:2px 0 8px}
+.pchip{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.05);border:1px solid rgba(199,219,255,.12);border-radius:999px;padding:3px 10px 3px 4px;font-size:12.5px;font-weight:650;color:#dbe6f7}
+.pchip .avatar{width:32px;height:32px}
+.pchip.turn{border-color:rgba(246,196,83,.75);box-shadow:0 0 0 2px rgba(246,196,83,.35)}
+.pchip .hearts{font-size:10px;letter-spacing:-2px}
+.pchip .passbadge{font-size:10px}
+.pchip .teambadge{font-size:10px;padding:1px 6px}
+.roomtiny{text-align:center;font-size:11px;color:var(--muted);opacity:.75;margin:8px 0 2px;letter-spacing:1px}
+.teamscore.compact{font-size:12.5px;margin:0 0 8px}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
@@ -1117,7 +1133,7 @@ function renderNav(){const n=$('bottomnav');if(!n)return;if(!me||section==='logi
 <button class="${section==='friends'?'on':''}" onclick="friendsView()"><span class="navic">${ic('users',section==='friends'?'#fff':'#8b93a5')}</span>الأصدقاء</button>
 <button class="${section==='shop'?'on':''}" onclick="shopView()"><span class="navic">${ic('cart',section==='shop'?'#fff':'#8b93a5')}</span>المتجر</button>
 <button class="${section==='board'?'on':''}" onclick="boardView()"><span class="navic">${ic('trophy',section==='board'?'#fff':'#8b93a5')}</span>الصدارة</button></div>`}
-function header(){renderNav();const prog=Math.min(100,Math.round((me.points%500)/5));return `<div class="topbar">
+function header(compact){renderNav();if(compact)return `<div class="topbar mini"><button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button><button class="miniava" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}</button></div>`;const prog=Math.min(100,Math.round((me.points%500)/5));return `<div class="topbar">
 <button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button>
 <button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}<span class="who">${nameSpan(me,me.dev?' • المطوّر':'')}<span class="lvlrow"><span class="lvlnum">${me.level}</span><span class="lvlbar"><div style="width:${prog}%"></div></span><span class="lvlpct">${prog}%</span></span></span></button>
 <div class="curchips"><button class="curchip" onclick="shopView('pack')" title="شراء النجوم">${ic('star')} ${me.stars} <span class="plusmini">${ic('plus','#fff')}</span></button>
@@ -1157,8 +1173,11 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
  const stSig={...st};delete stSig.chat;delete stSig.signals;const sig=JSON.stringify([room.code,room.players,stSig,me&&me.stars,me&&me.points,pendingAns,pendingBuzz,pendingPicks,voiceOn]);
  if(!force&&sig===lastRoomSig&&$('app').firstChild){updateTimers();updateChatDOM();return}
  lastRoomSig=sig;
- let h=header()+`<div class="card ${st.mode==='kids'?'kidsmode kidscard':''}"><div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score ${st.mode==='know'&&st.knowTurn===p.id&&st.phase!=='reveal'?'turn':''}"><span class="who">${avatarHTML(p,1)}${nameSpan(p)} ${p.id===st.host?ic('crown'):''} ${st.teamMode?`<span class="teambadge team${st.teams?.[p.id]??0}">فريق ${(st.teams?.[p.id]??0)+1}</span>`:''} ${st.teamMode&&st.phase==='lobby'&&st.host===me.id?`<button style="width:auto;min-height:32px;padding:4px 10px;font-size:12px" onclick="switchTeam(${p.id})">بدّل فريق</button>`:''} ${st.mode==='know'&&st.knowErrors?`<span class="hearts">${'❤️'.repeat(Math.max(0,3-(st.knowErrors[p.id]||0)))}${'🖤'.repeat(Math.min(3,st.knowErrors[p.id]||0))}</span>`:''} ${st.mode==='auction'&&st.passed&&st.passed[p.id]?'<span class="passbadge">انسحب</span>':''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join('');
- if(st.teamMode)h+=`<div class="teamscore"><div class="t0">🔵 فريق 1: ${st.teamScores?st.teamScores[0]:0}</div><div class="t1">🔴 فريق 2: ${st.teamScores?st.teamScores[1]:0}</div></div>`;
+ const playing=st.phase!=='lobby';
+ let h=header(playing)+`<div class="card ${playing?'gamecard ':''}${st.mode==='kids'?'kidsmode kidscard':''}">`+(playing
+  ?`<div class="pstrip">`+ps.map(p=>`<span class="pchip ${st.mode==='know'&&st.knowTurn===p.id&&st.phase!=='reveal'?'turn':''}" title="${esc(p.name)}">${avatarHTML(p,1)}<b>${p.score}</b>${st.teamMode?`<span class="teambadge team${st.teams?.[p.id]??0}">فريق ${(st.teams?.[p.id]??0)+1}</span>`:''}${st.mode==='know'&&st.knowErrors?`<span class="hearts">${'❤️'.repeat(Math.max(0,3-(st.knowErrors[p.id]||0)))}${'🖤'.repeat(Math.min(3,st.knowErrors[p.id]||0))}</span>`:''}${st.mode==='auction'&&st.passed&&st.passed[p.id]?'<span class="passbadge">انسحب</span>':''}</span>`).join('')+`</div>`
+  :`<div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score"><span class="who">${avatarHTML(p,1)}${nameSpan(p)} ${p.id===st.host?ic('crown'):''} ${st.teamMode?`<span class="teambadge team${st.teams?.[p.id]??0}">فريق ${(st.teams?.[p.id]??0)+1}</span>`:''} ${st.teamMode&&st.host===me.id?`<button style="width:auto;min-height:32px;padding:4px 10px;font-size:12px" onclick="switchTeam(${p.id})">بدّل فريق</button>`:''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join(''));
+ if(st.teamMode)h+=`<div class="teamscore ${playing?'compact':''}"><div class="t0">🔵 فريق 1: ${st.teamScores?st.teamScores[0]:0}</div><div class="t1">🔴 فريق 2: ${st.teamScores?st.teamScores[1]:0}</div></div>`;
  if(st.phase==='lobby'){
    h+=st.solo?`<p class="muted">🤖 مباراة فردية ضد الكمبيوتر • الصعوبة: <b>${{easy:'سهل 🌱',medium:'متوسط ⚡',hard:'صعب 🔥',pro:'محترف 👑'}[st.difficulty]||st.difficulty}</b> • اختر الأطوار وابدأ متى شئت.</p>`:`<p class="muted">شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
    if(st.host===me.id){h+='<h3>'+ic('dice')+' اختر الأطوار</h3><div class="modes">'+modesList.map(([m,n])=>`<div class="mode ${st.modes.includes(m)?'on':''}" onclick="toggleMode('${m}')">${modeIcon(m)}${n}</div>`).join('')+'</div>';
@@ -1208,7 +1227,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
  }
  if(st.solo&&st.phase==='question'&&!['auction','order','kids'].includes(st.mode))h+=helpBarHTML('room');
  h+=chatHTML(st);
- h+='<button class="alt" onclick="leaveRoom()">'+ic('door')+' مغادرة الغرفة</button></div>';
+ h+='<button class="alt" onclick="leaveRoom()">'+ic('door')+' مغادرة الغرفة</button>'+(playing?`<div class="roomtiny">رمز الغرفة ${room.code}</div>`:'')+'</div>';
  const chatVal=$('chatinput')?$('chatinput').value:'';const chatFocus=document.activeElement&&document.activeElement.id==='chatinput';
  $('app').innerHTML=h;updateTimers();chatSig='';updateChatDOM(true);
  const qk=st.phase==='question'?room.code+'|'+st.modeIndex+'|'+st.mode+'|'+st.round:'';if(qk&&qk!==lastQScrollKey){lastQScrollKey=qk;window.scrollTo({top:0,left:0,behavior:'instant'})}if(st.phase==='lobby')lastQScrollKey='';
@@ -1347,7 +1366,7 @@ function eventsView(){clearInterval(poll);setSection('events');
 async function dailyView(){clearInterval(poll);setSection('events');
  $('app').innerHTML=header()+'<div class="card"><h3>📅 التحدي اليومي</h3><p class="muted">عم نجيب أسئلة اليوم…</p></div>';
  try{dailyState=await api('daily');renderDaily()}catch(e){alert(e.message);eventsView()}}
-function renderDaily(){const d=dailyState;let h=header()+'<div class="card"><h3>📅 التحدي اليومي</h3>';
+function renderDaily(){const d=dailyState;let h=header(!d.done&&!!d.question)+'<div class="card'+(!d.done&&d.question?' gamecard':'')+'"><h3>📅 التحدي اليومي</h3>';
  if(d.done){h+=`<div class="big">خلصت تحدي اليوم ✅</div><p style="text-align:center">نتيجتك <b>${d.score}</b> نقطة • صح ${d.correct}/${d.total}</p>`;
   if(d.standings&&d.standings.length)h+='<h3>🏅 أبطال اليوم</h3>'+d.standings.map((s,i)=>`<div class="score"><span class="who">${i+1}. ${avatarHTML(s,1)}${nameSpan(s)}</span><span class="pts">${s.score}</span></div>`).join('');
  }else if(d.question){h+=`<p class="muted">سؤال ${d.idx+1}/${d.total} • نقاطك ${d.score}</p>${d.question.visual&&(d.question.visual.kind==='flag'||d.question.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${esc(d.question.cat||'')}</div>`}${questionVisualHTML(d.question)}<div class="big">${esc(d.question.q)}</div>`;
