@@ -532,6 +532,12 @@ button:disabled svg{fill:#77839a!important}
 .frameonly:before{content:'';position:absolute;inset:2px;border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.13),rgba(13,20,44,.5) 58%,rgba(4,7,18,.78));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -16px 30px rgba(0,0,0,.5),0 14px 30px rgba(0,0,0,.4)}
 .frameonly .frsvg{position:absolute;left:50%;top:50%;width:148%;height:148%;transform:translate(-50%,-50%);pointer-events:none;overflow:visible;z-index:2}
 .avatar .frsvg,.frameonly .frsvg{animation:frglow 2.6s ease-in-out infinite alternate}
+.avatar.fr-legendary .frsvg{animation:frspin 10s linear infinite}
+.avatar.fr-epic .frsvg{animation:frsway 3.2s ease-in-out infinite alternate}
+.avatar.fr-common .frsvg{animation:none}
+@keyframes frspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes frsway{from{transform:translate(-50%,-50%) rotate(-4deg) scale(1)}to{transform:translate(-50%,-50%) rotate(4deg) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.avatar.fr-legendary .frsvg,.avatar.fr-epic .frsvg{animation:none}}
 @keyframes frglow{from{filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)) brightness(1)}to{filter:drop-shadow(0 7px 16px rgba(0,0,0,.55)) brightness(1.16)}}
 @media(prefers-reduced-motion:reduce){.avatar .frsvg,.frameonly .frsvg{animation:none}}
 /* تبويبات المتجر: أقسام منفصلة واضحة */
@@ -719,6 +725,58 @@ button>*{pointer-events:none}
 .chatbox.compact .micbtn{min-height:44px;padding:8px 12px;font-size:14px}
 .startbtn{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));z-index:55;min-height:60px;font-size:18px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 @media(min-width:900px){.startbtn{bottom:104px}}
+.frame-galaxy{--fc:#7c3aed}
+.frame-crystal{--fc:#a855f7}
+.frame-royalgold{--fc:#f59e0b}
+.frame-thunder{--fc:#facc15}
+.frame-aurora{--fc:#10b981}
+.frame-dragon{--fc:#16a34a}
+.frame-phoenix{--fc:#ea580c}
+.frame-eclipse{--fc:#f97316}
+.frame-sakura{--fc:#ec4899}
+.frame-desert{--fc:#f59e0b}
+.frame-forest{--fc:#22c55e}
+.frame-pearl{--fc:#f8fafc}
+.frame-neon{--fc:#06b6d4}
+.frame-autumn{--fc:#ea580c}
+.frame-coral{--fc:#fb7185}
+.frame-lavender{--fc:#8b5cf6}
+.frame-peacock{--fc:#0d9488}
+.frame-butterfly{--fc:#db2777}
+.frame-honey{--fc:#f59e0b}
+.frame-music{--fc:#6366f1}
+.frame-pirate{--fc:#b45309}
+.frame-fox{--fc:#f97316}
+.frame-owl{--fc:#b45309}
+.frame-comet{--fc:#38bdf8}
+.frame-spring{--fc:#ec4899}
+.frame-mint{--fc:#34d399}
+.frame-lemon{--fc:#eab308}
+.frame-strawberry{--fc:#e11d48}
+.frame-grape{--fc:#7c3aed}
+.frame-watermelon{--fc:#22c55e}
+.frame-pineapple{--fc:#f59e0b}
+.frame-cherry{--fc:#dc2626}
+.frame-sunflower{--fc:#f59e0b}
+.frame-tulip{--fc:#f472b6}
+.frame-daisy{--fc:#f8fafc}
+.frame-cactus{--fc:#16a34a}
+.frame-bamboo{--fc:#65a30d}
+.frame-mushroom{--fc:#dc2626}
+.frame-cat{--fc:#f59e0b}
+.frame-panda{--fc:#f8fafc}
+.frame-rabbit{--fc:#f9a8d4}
+.frame-frog{--fc:#22c55e}
+.frame-ladybug{--fc:#dc2626}
+.frame-ruby{--fc:#e11d48}
+.frame-sapphire{--fc:#2563eb}
+.frame-opal{--fc:#67e8f9}
+.frame-turquoise{--fc:#14b8a6}
+.frame-moon{--fc:#facc15}
+.frame-planet{--fc:#38bdf8}
+.frame-anchor{--fc:#d97706}
+.frame-guitar{--fc:#b45309}
+.frame-rain{--fc:#38bdf8}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
@@ -794,10 +852,60 @@ hand:'M12 2a2 2 0 0 1 2 2v6h1V4a2 2 0 1 1 4 0v7h1V6a2 2 0 1 1 4 0v8a9 9 0 0 1-9 
 hourglass:'M6 2h12v4l-4 4 4 4v8H6v-8l4-4-4-4zm2 14.2V20h8v-3.8L12 12zM8 4v3.8L12 12l4-4.2V4z',
 back:'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z',refresh:'M17.7 6.3A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h7V4z',
 send:'M3 20v-6l8-2-8-2V4l19 8z',balloon:'M12 2a6 7 0 0 1 6 7c0 4-3.4 7-5 8l1 2h-4l1-2C9.4 16 6 13 6 9a6 7 0 0 1 6-7zm0 17l-1.5 3h3z',wave:'M7 11.5V20a1 1 0 0 0 2 0v-6h2v6a1 1 0 0 0 2 0v-7h2v6a1 1 0 0 0 2 0v-8a1 1 0 0 0-2 0V8a1 1 0 0 0-2 0V4a1 1 0 0 0-2 0v7H9V6a1 1 0 0 0-2 0v5.5z',
-robot:'M12 2a1.5 1.5 0 0 1 1.5 1.5V5h5A2.5 2.5 0 0 1 21 7.5v9A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9A2.5 2.5 0 0 1 5.5 5h5V3.5A1.5 1.5 0 0 1 12 2zM8 10a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 8 10zm8 0a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 16 10zM8 16.5h8V15H8z'};
+robot:'M12 2a1.5 1.5 0 0 1 1.5 1.5V5h5A2.5 2.5 0 0 1 21 7.5v9A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9A2.5 2.5 0 0 1 5.5 5h5V3.5A1.5 1.5 0 0 1 12 2zM8 10a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 8 10zm8 0a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 16 10zM8 16.5h8V15H8z',phoenix:'M12 2c1 3-1 4-2 6C7 6 5 4 3 4c0 4 2 7 5 8-2 1-4 1-6 0 2 4 6 7 10 7s8-3 10-7c-2 1-4 1-6 0 3-1 5-4 5-8-2 0-4 2-7 4-1-2-3-3-2-6zM9 20l3 3 3-3-3 1z',
+sphinx:'M7 3h10l2.5 7.5V21h-4.5v-5.5H9V21H4.5V10.5zM12 5.5a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6zm-1.8 3.2a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm3.6 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM10.8 11.8h2.4v1.4h-2.4z',
+galaxy:'M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm9-5.5c1.5 3-.5 6.5-4.5 8 2.5-2.5 4-5 4.5-8zM3 21c-1.5-3 .5-6.5 4.5-8-2.5 2.5-4 5-4.5 8zM3.5 3.5c3-1 6 .8 7.5 4.5-3-1.8-5.5-3.3-7.5-4.5zm17 17c-3 1-6-.8-7.5-4.5 3 1.8 5.5 3.3 7.5 4.5zM21.5 12.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zM2.5 9a1.3 1.3 0 1 1 0 2.6A1.3 1.3 0 0 1 2.5 9z',
+throne:'M6 2.5h12V14h-3V6.5H9V14H6zM4 15.5h16V19H4zM5 21.5h4V19H5zm10 0h4V19h-4zM12 8l2 2.8-2 2.7-2-2.7z',
+infinity:'M7 7a5 5 0 1 0 0 10c4 0 6-10 10-10a5 5 0 1 1 0 10c-4 0-6-10-10-10zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm10 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',
+knighthelm:'M7 5C5 3 3 2 1 3c2 1 3 3 4 5zM12 3c3.5 0 6 2.5 6 6v7l-3 4H9L6 16V9c0-3.5 2.5-6 6-6zM8.5 10h7v2h-7zm1.5 4h4v4h-4z',
+crosshair:'M11 1h2v5h-2zm0 17h2v5h-2zM1 11h5v2H1zm17 0h5v2h-5zM12 5.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 3a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 2.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z',
+compass:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm4.5 3.5L14 14l-5.5 2.5L11 11z',
+potion:'M10 2h4v3l3 4a7 7 0 1 1-10 0l3-4zM8.5 14.5a3.5 3.5 0 0 0 7 0zM11 6h2v3h-2z',
+rocket:'M12 2c3 2 5 6 5 10l-5 3-5-3c0-4 2-8 5-10zm0 4a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7 13l-3.5 6.5L9 17zm10 0l3.5 6.5L15 17zM10 17.5h4L12 22z',
+mappin:'M12 22S5 15.5 5 9a7 7 0 1 1 14 0c0 6.5-7 13-7 13zm0-9.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+chest:'M4 10a8 5.5 0 0 1 16 0v2H4zM3 13h18v8H3zM12 14l2.2 2.2L12 19l-2.2-2.8z',
+eagle:'M12 8l1.8-3L15 8c2.8-3 6-4.5 8.5-4.5C22.5 7 20.5 9.5 18 10.5c1.8.2 3.2 1 4.2 2.3-2.8 1.2-6 .8-8.4-1L12 21.5l-1.8-9.7c-2.4 1.8-5.6 2.2-8.4 1C2.8 11.5 4.2 10.7 6 10.5 3.5 9.5 1.5 7 .5 3.5 3 3.5 6.2 5 9 8l1.2-3z',
+wolfhead:'M5 3l4 3h6l4-3-1 7 2 4-4 3-2 5h-4l-2-5-4-3 2-4zM9 11a1.4 1.4 0 1 0 0 2.8A1.4 1.4 0 0 0 9 11zm6 0a1.4 1.4 0 1 0 0 2.8A1.4 1.4 0 0 0 15 11zM12 15.5L10.5 18h3z',
+dragonhead:'M3 21.5c1-5.5 3.5-8.5 7-10L7 7l4.5 1.5L10 3.5l5.5 3.5c3 .5 5.5 2.5 6.5 5.5L17 14l3 3.5-5-.5-2 4.5zM15.5 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM19 12.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z',
+chessqueen:'M5 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 5 3zm7-2a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 1zm7 2a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 19 3zM3.5 8.5L8 11.5 12 6l4 5.5 4.5-3L18.5 18h-13zM5 20h14v3H5z',
+brain:'M9.5 3A4.8 4.8 0 0 1 16 4.8 4.8 4.8 0 0 1 19.8 12 4.8 4.8 0 0 1 15 20.5H9.5A4.8 4.8 0 0 1 4.8 16.5 4.8 4.8 0 0 1 4 8.5 4.8 4.8 0 0 1 9.5 3zM11 5.5h2v13h-2zM7.8 8.8a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zm8.4 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM8.5 14.8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z',
+maestro:'M3.5 20.5L16 6l2 2L8 20.5zM18.5 2.5a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6zM6 13.5a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4z',
+falcon:'M3 4.5c6-2 12.5.5 16.5 5.5l3-1-4.5 5c-1 4-4 7-8.5 8.5l2.5-5.5c-4 0-7.5-2-9.5-6l4.5 1C5.5 9.5 4.5 7 3 4.5zm13.5 5a1.4 1.4 0 1 0 0 2.8A1.4 1.4 0 0 0 16.5 9.5z',
+lionhead:'M12 1.5l2 3 3.5-2 1 4 4.5-1-1 4.5 3.5 2-3.5 2.5 1 4.5-4.5-1-1 4-3.5-2-2 3-2-3-3.5 2-1-4-4.5 1 1-4.5L1.5 12 5 10 4 5.5l4.5 1 1-4 3.5 2zM12 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zm-2.6 3.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm5.2 0a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM12 14l-1.4 1.8h2.8z',
+whale:'M14 3.5c0-2 2-3.5 4.5-2.5C17.5 2 17.5 3 18.5 4c-2 .3-4.5.3-4.5-.5zM2.5 15.5c0-5.5 5-9.5 11.5-9.5 4 0 7 2 7.5 5L18 10c1 3.5-1.5 7.5-6.5 7.5H6l-3.5 3.5zM8 12a1.4 1.4 0 1 0 0 2.8A1.4 1.4 0 0 0 8 12z',
+lighthouse:'M10 8.5h4L15.5 22h-7zM12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM3.5 4.5L9 6.5l-5.5 2zM20.5 4.5L15 6.5l5.5 2zM10 13h4l.3 3H9.7z',
+sunrise:'M12 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zM11 .5h2V5h-2zm0 14h2v4.5h-2zM.5 11H5v2H.5zm14 0h4.5v2H14.5zM3.5 2.5l3.2 3.2-1.4 1.4L2 4zM20.5 2.5L22 4l-3.3 3.1-1.4-1.4zM3.5 21.5L2 20l3.3-3.1 1.4 1.4zm17 0l-3.2-3.2 1.4-1.4L22 20z',
+crescentstar:'M19.5 15.5A9.5 9.5 0 1 1 8.5 4.5a7.5 7.5 0 1 0 11 11zM18 2.5l1.1 2.9 2.9 1.1-2.9 1.1L18 10.5l-1.1-2.9L14 6.5l2.9-1.1z',
+tulip:'M6.5 3c1.2 2 3.2 3 5.5 3s4.3-1 5.5-3c1.2 4.5 0 8.5-5.5 9.5S5.3 7.5 6.5 3zM11 13h2v9h-2zM11 17.5C8 17.5 6 15.5 6 12.5c3 0 5 2 5 5zm2 2c3 0 5-2 5-5-3 0-5 2-5 5z',
+butterfly:'M11 11C8 4.5 3 2.5 1.8 5.8 1 10 4.5 12 8.5 12c-4 1-6.5 4-4.5 7.2C6 21.5 10 19 11 15v6h2v-6c1 4 5 6.5 7 4.2 2-3.2-.5-6.2-4.5-7.2 4 0 7.5-2 6.7-6.2C21 2.5 16 4.5 13 11zM12 2a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 12 2z',
+bee:'M8.5 6C6.5 2.8 3 2.5 1.8 4.8 3 7.8 6 8.8 8.5 8zM15.5 6c2-3.2 5.5-3.5 6.7-1.2C21 7.8 18 8.8 15.5 8zM12 7a6 7.5 0 1 1 0 15 6 7.5 0 0 1 0-15zm-5.2 6h10.4v2.2H6.8zm1.2 5h8v2.2H8z',
+turtleicon:'M11 5a8 7 0 1 1 0 14 8 7 0 0 1 0-14zm0 3.2a4.8 4 0 1 0 0 8 4.8 4 0 0 0 0-8zM20 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM4.5 6L1 3.5 3 8zM4.5 18L1 20.5 3 16zM16 19.5l1.5 3.5L21 21zM16 4.5L17.5 1 21 3z',
+rabbit:'M5.8 8.5V4a2.6 3.8 0 0 1 5.2 0v4.5zM13 8.5V4a2.6 3.8 0 0 1 5.2 0v4.5zM12 8.5a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6zm-2.8 5.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5.6 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM12 16.5l-1.2 1.6h2.4z',
+panda:'M5.5 2.5a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6zm13 0a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6zM12 6a8.5 7.5 0 1 1 0 15 8.5 7.5 0 0 1 0-15zm-4.2 4.5a2.1 3 0 1 0 0 6 2.1 3 0 0 0 0-6zm8.4 0a2.1 3 0 1 0 0 6 2.1 3 0 0 0 0-6z',
+cat:'M4.5 3.5L8.5 6.5h7l4-3v7.5a7.5 7.5 0 1 1-15 0zM8.8 11.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm6.4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM12 15.8L10.7 17.5h2.6z',
+deer:'M5.5 1.5L8 6 4.5 4.8 8 8.5 5.5 9.8 9 12v7.5l3 3 3-3V12l3.5-2.2L16 8.5l3.5-3.7L16 6l2.5-4.5L14 7h-4zM10 13.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z',
+horse:'M6.5 22.5V12C4.5 10 3.8 6.8 5 3.8L8 1.5l2 3.2c4.2 0 7.5 3 8.5 7.3l3 4.2-2.2 2.3-4.3-2.3-1 6.3zM9 7.8a1.4 1.4 0 1 0 0 2.8A1.4 1.4 0 0 0 9 7.8z',
+ship:'M11.2 1.5h1.6V13h-1.6zM13 2.5l6.5 8H13zM11 4.5L5.5 11.5H11zM2.5 14.5h19L19 21H5.5zM8 17h8v1.8H8z',
+train:'M6 2.5h12A2.5 2.5 0 0 1 20.5 5v9a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 14V5A2.5 2.5 0 0 1 6 2.5zM6.5 5.5v5.5h11V5.5zM8 13.8a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zm8 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM7 20l-2.2 3.5h3.4L9.5 20zm10 0l1.3 3.5h3.4L19.5 20z',
+kite:'M12 1.5L19.5 9 12 18.5 4.5 9zM11.2 3.5h1.6v13.5h-1.6zM5.5 8.2h13v1.6h-13zM12 18.5l-2.2 4.5 3.2-1.2 1.2 2.2 1-4.5z',
+umbrella:'M12 2.5a9.5 9.5 0 0 1 9.5 9.5c-2.2-1.6-4.3-1.6-6.3 0-1-1-2-1.6-3.2-1.6S9.8 11 8.8 12c-2-1.6-4.1-1.6-6.3 0A9.5 9.5 0 0 1 12 2.5zm-1 10h2v6.5a3.2 3.2 0 1 1-6.4 0h2.1a1.1 1.1 0 1 0 2.3 0z',
+puzzle:'M10 2.5a2.8 2.8 0 1 1 4 0h6.5V10a2.8 2.8 0 1 0 0 4v7.5H13a2.8 2.8 0 1 1-4 0H2.5V14a2.8 2.8 0 1 0 0-4V2.5z',
+magnifier:'M10 2.5a7.5 7.5 0 1 0 4.7 13.3L21.5 22.5l-2.2 2.2-6.7-6.8A7.5 7.5 0 0 0 10 2.5zm0 3.2a4.3 4.3 0 1 1 0 8.6 4.3 4.3 0 0 1 0-8.6z',
+alarm:'M5 2.5L1.8 5.8 4 8l3.2-3.2zM19 2.5l3.2 3.3L20 8l-3.2-3.2zM12 6a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zm1 3h-2v5.5l4.3 2.2 1-1.8-3.3-1.7zM6 20.5L3.8 23.5h3.4l1.3-2.2zm12 0l1.5.8 1.3 2.2h3.4L22 20.5z',
+whistle:'M2.5 9.5H14l7.5-3.2v6.2a7.5 7.5 0 1 1-15 0zM8 12.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM14.5 7.8h4.5v3.2h-4.5z',
+rosette:'M12 1.5l2.2 3.2 3.8-1.2.6 3.8 3.8 1.2-2.2 3.2 2.2 3.2-3.8 1.2-.6 3.8-3.8-1.2L12 22.5l-2.2-3.8-3.8 1.2-.6-3.8-3.8-1.2 2.2-3.2L1.6 8.5l3.8-1.2.6-3.8 3.8 1.2zM12 7.8a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6zm0 2l1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z',
+candle:'M12 1.5c2.2 2.8 3.2 4.8 3.2 6.5a3.2 3.2 0 1 1-6.4 0C8.8 6.3 9.8 4.3 12 1.5zM6.5 13h11v9.5h-11zM9.8 16h4.4v2.2H9.8z',
+genielamp:'M12 6.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM1.5 13.5L8 10.8h7.5c2.8 0 5 1.8 6 4.5L18 14.8c-.8 3-3.8 5-7.8 5S3.8 17.5 3.2 15L1 15.8zM8.5 21h7l1.2 2H7.3z',
+gradcap:'M12 4.5L23.5 10 12 15.5.5 10zM5.5 13v5.5c0 2.2 13 2.2 13 0V13L12 16.2zM20.5 12v6.5h2.2V11z',
+glasses:'M1.5 8h21v2.5h-1.8l-.9 5.5a4 4 0 0 1-7.9 0l-.7-2.5h2.6l-.7 2.5a4 4 0 0 1-7.9 0l-.9-5.5H1.5zM6.8 11a2.6 2.6 0 1 0 0 5.2A2.6 2.6 0 0 0 6.8 11zm10.4 0a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2z',
+feather:'M20.5 2.5c-8.5 0-16 6.5-17.2 16.2L2 22.5l3.8-1.3C15.5 20 20.5 12.5 20.5 2.5zM5.8 18.5C9 12.5 13.5 8 18.5 4.8c-4.3 5.5-8.7 10-12.7 13.7z',
+pennib:'M12 1.5l7.5 10.8-4.3 10.2H8.8L4.5 12.3zM12 7.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zm-1 5.5h2v7.5h-2z',
+notebook:'M7.5 2.5H19A2.5 2.5 0 0 1 21.5 5v17.5h-14zM5 4.8a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 5.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 5.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm5-8.3h7.5v2.2H10zm0 5.5h7.5v2.2H10z',
+treasuremap:'M2.5 4.5L9 2.5l6 2 6.5-2v17L15 21.5l-6-2-6.5 2zM11 9.5l1.6 1.6 1.6-1.6 1.3 1.3-1.6 1.6 1.6 1.6-1.3 1.3-1.6-1.6-1.6 1.6-1.3-1.3 1.6-1.6-1.6-1.6zM5.5 16.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm12-11a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z',
+};
 const ICON_COLORS={play:'#22c55e',users:'#1877f2',cart:'#ff7a45',trophy:'#f5b301',gear:'#9aa3b2',star:'#ffc531',bell:'#f5b301',bulb:'#f5b301',gavel:'#a06a3b',image:'#2f8cff',check:'#22c55e',list:'#8b5cf6',quote:'#ec4899',scroll:'#d97706',target:'#ef4444',sparkles:'#f59e0b',door:'#22c55e',key:'#f5b301',crown:'#ffc531',medal:'#f5b301',globe:'#2f8cff',music:'#ec4899',sound:'#2f8cff',palette:'#8b5cf6',gamepad:'#22c55e',flag:'#ef4444',clock:'#f5b301',flask:'#06b6d4',bank:'#d97706',leaf:'#22c55e',brush:'#ec4899',dice:'#8b5cf6'};
-function ic(name,color){return `<svg class="icn" viewBox="0 0 24 24" fill="${color||ICON_COLORS[name]||'#fff'}" aria-hidden="true"><path d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg>`}
-function icWrap(name,bg){return `<span class="icwrap" style="background:${bg||'linear-gradient(145deg,#3b82f6,#1877f2)'}"><svg viewBox="0 0 24 24" fill="#fff"><path d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg></span>`}
+function ic(name,color){return `<svg class="icn" viewBox="0 0 24 24" fill="${color||ICON_COLORS[name]||'#fff'}" aria-hidden="true"><path fill-rule="evenodd" d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg>`}
+function icWrap(name,bg){return `<span class="icwrap" style="background:${bg||'linear-gradient(145deg,#3b82f6,#1877f2)'}"><svg viewBox="0 0 24 24" fill="#fff"><path fill-rule="evenodd" d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg></span>`}
 const MODE_STYLE={know:['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'],auction:['gavel','linear-gradient(145deg,#c47b4a,#8a4b2a)'],bell:['bell','linear-gradient(145deg,#ffc531,#ff7a45)'],picture:['image','linear-gradient(145deg,#38bdf8,#1877f2)'],tf:['check','linear-gradient(145deg,#4ade80,#16a34a)'],order:['list','linear-gradient(145deg,#a78bfa,#7c3aed)'],quote:['quote','linear-gradient(145deg,#f472b6,#db2777)'],proverb:['scroll','linear-gradient(145deg,#fbbf24,#d97706)'],category:['target','linear-gradient(145deg,#f87171,#dc2626)'],flags:['flag','linear-gradient(145deg,#38bdf8,#2563eb)'],kids:['sparkles','linear-gradient(145deg,#f472b6,#38bdf8)'],deen:['moon','linear-gradient(145deg,#10b981,#065f46)'],golden:['sparkles','linear-gradient(145deg,#fde047,#f59e0b)']};
 function modeIcon(m){const s=MODE_STYLE[m]||['dice','linear-gradient(145deg,#a78bfa,#7c3aed)'];return icWrap(s[0],s[1])}
 const CAT_STYLE={'العقول الصغيرة':['sparkles','linear-gradient(145deg,#f472b6,#38bdf8)'],'جغرافيا':['globe','linear-gradient(145deg,#38bdf8,#1877f2)'],'علوم':['flask','linear-gradient(145deg,#22d3ee,#0891b2)'],'تاريخ':['bank','linear-gradient(145deg,#fbbf24,#d97706)'],'طبيعة':['leaf','linear-gradient(145deg,#4ade80,#16a34a)'],'دين وقرآن':['moon','linear-gradient(145deg,#10b981,#065f46)']};
@@ -839,8 +947,111 @@ const ITEM_STYLE={
  'pack-5500':['sparkles','linear-gradient(145deg,#f0abfc,#9333ea)'],
  'pack-11500':['star','linear-gradient(145deg,#fde047,#ca8a04)'],
  'pack-24000':['gem','linear-gradient(145deg,#67e8f9,#0369a1)'],
- 'pack-65000':['crown','linear-gradient(145deg,#fda4af,#be123c)']};
-const TITLE_ICON={'ملك المعلومات':'crown','سريع البديهة':'bolt','أسطورة الثلاثين':'trophy','عقل الموسوعة':'book','صيّاد الأسئلة':'target','نجم السهرة':'moon','بطل المزاد':'gavel','ملك الجرس':'bell','المذنّب الذهبي':'comet','حكيم الثلاثين':'owl'};
+ 'pack-65000':['crown','linear-gradient(145deg,#fda4af,#be123c)'],
+'title-phoenixmind':['phoenix','linear-gradient(145deg,#f07d4c,#9e9e10)'],
+ 'title-sphinxsecret':['sphinx','linear-gradient(145deg,#4cf0ad,#10749e)'],
+ 'title-galaxymind':['galaxy','linear-gradient(145deg,#dd4cf0,#9e104b)'],
+ 'title-geniusthrone':['throne','linear-gradient(145deg,#d4f04c,#219e10)'],
+ 'title-infinitemind':['infinity','linear-gradient(145deg,#4ca4f0,#27109e)'],
+ 'title-knowledgeknight':['knighthelm','linear-gradient(145deg,#f04c73,#9e5110)'],
+ 'title-answersniper':['crosshair','linear-gradient(145deg,#4cf054,#109e7a)'],
+ 'title-wisdomcompass':['compass','linear-gradient(145deg,#844cf0,#9e1098)'],
+ 'title-ideaalchemist':['potion','linear-gradient(145deg,#f0b44c,#6e9e10)'],
+ 'title-galaxyvoyager':['rocket','linear-gradient(145deg,#4cf0e4,#10459e)'],
+ 'title-mapmaster':['mappin','linear-gradient(145deg,#f04ccd,#9e101b)'],
+ 'title-treasureguard':['chest','linear-gradient(145deg,#9cf04c,#109e2d)'],
+ 'title-speedeagle':['eagle','linear-gradient(145deg,#4c6cf0,#57109e)'],
+ 'title-questionwolf':['wolfhead','linear-gradient(145deg,#f05b4c,#9e8010)'],
+ 'title-memorydragon':['dragonhead','linear-gradient(145deg,#4cf08b,#10929e)'],
+ 'title-chessqueen':['chessqueen','linear-gradient(145deg,#bb4cf0,#9e1068)'],
+ 'title-mindengineer':['brain','linear-gradient(145deg,#f0eb4c,#3f9e10)'],
+ 'title-infomaestro':['maestro','linear-gradient(145deg,#4cc6f0,#10159e)'],
+ 'title-flagfalcon':['falcon','linear-gradient(145deg,#f04c95,#9e3310)'],
+ 'title-arenalion':['lionhead','linear-gradient(145deg,#65f04c,#109e5d)'],
+ 'title-knowledgewhale':['whale','linear-gradient(145deg,#624cf0,#86109e)'],
+ 'title-mindlighthouse':['lighthouse','linear-gradient(145deg,#f0924c,#8c9e10)'],
+ 'title-morningsun':['sunrise','linear-gradient(145deg,#4cf0c2,#10629e)'],
+ 'title-wisdomcrescent':['crescentstar','linear-gradient(145deg,#f04cef,#9e1039)'],
+ 'title-smarttulip':['tulip','linear-gradient(145deg,#bff04c,#109e10)'],
+ 'title-ideabutterfly':['butterfly','linear-gradient(145deg,#4c8ef0,#3a109e)'],
+ 'title-knowledgebee':['bee','linear-gradient(145deg,#f04c5e,#9e6310)'],
+ 'title-patienceturtle':['turtleicon','linear-gradient(145deg,#4cf069,#109e8d)'],
+ 'title-speedrabbit':['rabbit','linear-gradient(145deg,#994cf0,#9e1086)'],
+ 'title-calmpanda':['panda','linear-gradient(145deg,#f0c94c,#5c9e10)'],
+ 'title-curiouscat':['cat','linear-gradient(145deg,#4ce8f0,#10339e)'],
+ 'title-gracegazelle':['deer','linear-gradient(145deg,#f04cb8,#9e1610)'],
+ 'title-racehorse':['horse','linear-gradient(145deg,#87f04c,#109e40)'],
+ 'title-questionship':['ship','linear-gradient(145deg,#4c57f0,#69109e)'],
+ 'title-ideatrain':['train','linear-gradient(145deg,#f0704c,#9e9310)'],
+ 'title-paperkite':['kite','linear-gradient(145deg,#4cf0a0,#10809e)'],
+ 'title-luckumbrella':['umbrella','linear-gradient(145deg,#d04cf0,#9e1056)'],
+ 'title-puzzlepiece':['puzzle','linear-gradient(145deg,#e1f04c,#2d9e10)'],
+ 'title-smartdetective':['magnifier','linear-gradient(145deg,#4cb0f0,#1c109e)'],
+ 'title-speedalarm':['alarm','linear-gradient(145deg,#f04c80,#9e4610)'],
+ 'title-startwhistle':['whistle','linear-gradient(145deg,#50f04c,#109e6f)'],
+ 'title-honorribbon':['rosette','linear-gradient(145deg,#774cf0,#99109e)'],
+ 'title-knowledgecandle':['candle','linear-gradient(145deg,#f0a74c,#799e10)'],
+ 'title-magiclamp':['genielamp','linear-gradient(145deg,#4cf0d7,#10509e)'],
+ 'title-gradcap':['gradcap','linear-gradient(145deg,#f04cda,#9e1026)'],
+ 'title-sageglasses':['glasses','linear-gradient(145deg,#a9f04c,#109e22)'],
+ 'title-writerfeather':['feather','linear-gradient(145deg,#4c79f0,#4c109e)'],
+ 'title-wisdompen':['pennib','linear-gradient(145deg,#f04e4c,#9e7510)'],
+ 'title-notesbook':['notebook','linear-gradient(145deg,#4cf07e,#109d9e)'],
+ 'title-treasuremap':['treasuremap','linear-gradient(145deg,#ae4cf0,#9e1073)'],
+ 'frame-galaxy':['sparkles','linear-gradient(145deg,#c4b5fd,#7c3aed)'],
+ 'frame-crystal':['gem','linear-gradient(145deg,#e9d5ff,#a855f7)'],
+ 'frame-royalgold':['crown','linear-gradient(145deg,#fde68a,#f59e0b)'],
+ 'frame-thunder':['bolt','linear-gradient(145deg,#fef08a,#facc15)'],
+ 'frame-aurora':['moon','linear-gradient(145deg,#6ee7b7,#10b981)'],
+ 'frame-dragon':['flame','linear-gradient(145deg,#86efac,#16a34a)'],
+ 'frame-phoenix':['wing','linear-gradient(145deg,#fdba74,#ea580c)'],
+ 'frame-eclipse':['moon','linear-gradient(145deg,#fed7aa,#f97316)'],
+ 'frame-sakura':['rose','linear-gradient(145deg,#fbcfe8,#ec4899)'],
+ 'frame-desert':['sparkles','linear-gradient(145deg,#fde68a,#f59e0b)'],
+ 'frame-forest':['leaf','linear-gradient(145deg,#bbf7d0,#22c55e)'],
+ 'frame-pearl':['wave2','linear-gradient(145deg,#fbcfe8,#f8fafc)'],
+ 'frame-neon':['bolt','linear-gradient(145deg,#a5f3fc,#06b6d4)'],
+ 'frame-autumn':['leaf','linear-gradient(145deg,#fdba74,#ea580c)'],
+ 'frame-coral':['wave2','linear-gradient(145deg,#fecdd3,#fb7185)'],
+ 'frame-lavender':['rose','linear-gradient(145deg,#ddd6fe,#8b5cf6)'],
+ 'frame-peacock':['wing','linear-gradient(145deg,#5eead4,#0d9488)'],
+ 'frame-butterfly':['sparkles','linear-gradient(145deg,#f9a8d4,#db2777)'],
+ 'frame-honey':['sparkles','linear-gradient(145deg,#fde68a,#f59e0b)'],
+ 'frame-music':['music','linear-gradient(145deg,#c7d2fe,#6366f1)'],
+ 'frame-pirate':['medal','linear-gradient(145deg,#fde68a,#b45309)'],
+ 'frame-fox':['paw','linear-gradient(145deg,#ffedd5,#f97316)'],
+ 'frame-owl':['owl','linear-gradient(145deg,#fde68a,#b45309)'],
+ 'frame-comet':['comet','linear-gradient(145deg,#e0f2fe,#38bdf8)'],
+ 'frame-spring':['rose','linear-gradient(145deg,#fbcfe8,#ec4899)'],
+ 'frame-mint':['leaf','linear-gradient(145deg,#a7f3d0,#34d399)'],
+ 'frame-lemon':['sparkles','linear-gradient(145deg,#fef08a,#eab308)'],
+ 'frame-strawberry':['rose','linear-gradient(145deg,#fecdd3,#e11d48)'],
+ 'frame-grape':['sparkles','linear-gradient(145deg,#ddd6fe,#7c3aed)'],
+ 'frame-watermelon':['leaf','linear-gradient(145deg,#bbf7d0,#22c55e)'],
+ 'frame-pineapple':['sparkles','linear-gradient(145deg,#fde68a,#f59e0b)'],
+ 'frame-cherry':['rose','linear-gradient(145deg,#fecaca,#dc2626)'],
+ 'frame-sunflower':['sparkles','linear-gradient(145deg,#fde68a,#f59e0b)'],
+ 'frame-tulip':['rose','linear-gradient(145deg,#fbcfe8,#f472b6)'],
+ 'frame-daisy':['rose','linear-gradient(145deg,#fef9c3,#f8fafc)'],
+ 'frame-cactus':['leaf','linear-gradient(145deg,#86efac,#16a34a)'],
+ 'frame-bamboo':['leaf','linear-gradient(145deg,#d9f99d,#65a30d)'],
+ 'frame-mushroom':['leaf','linear-gradient(145deg,#fecaca,#dc2626)'],
+ 'frame-cat':['paw','linear-gradient(145deg,#fde68a,#f59e0b)'],
+ 'frame-panda':['paw','linear-gradient(145deg,#e5e7eb,#f8fafc)'],
+ 'frame-rabbit':['paw','linear-gradient(145deg,#fce7f3,#f9a8d4)'],
+ 'frame-frog':['paw','linear-gradient(145deg,#bbf7d0,#22c55e)'],
+ 'frame-ladybug':['paw','linear-gradient(145deg,#fecaca,#dc2626)'],
+ 'frame-ruby':['gem','linear-gradient(145deg,#fda4af,#e11d48)'],
+ 'frame-sapphire':['gem','linear-gradient(145deg,#bfdbfe,#2563eb)'],
+ 'frame-opal':['gem','linear-gradient(145deg,#fbcfe8,#67e8f9)'],
+ 'frame-turquoise':['gem','linear-gradient(145deg,#99f6e4,#14b8a6)'],
+ 'frame-moon':['moon','linear-gradient(145deg,#fef08a,#facc15)'],
+ 'frame-planet':['globe','linear-gradient(145deg,#bae6fd,#38bdf8)'],
+ 'frame-anchor':['wave2','linear-gradient(145deg,#fde68a,#d97706)'],
+ 'frame-guitar':['music','linear-gradient(145deg,#fde68a,#b45309)'],
+ 'frame-rain':['wave2','linear-gradient(145deg,#bae6fd,#38bdf8)'],
+};
+const TITLE_ICON={'ملك المعلومات':'crown','سريع البديهة':'bolt','أسطورة الثلاثين':'trophy','عقل الموسوعة':'book','صيّاد الأسئلة':'target','نجم السهرة':'moon','بطل المزاد':'gavel','ملك الجرس':'bell','المذنّب الذهبي':'comet','حكيم الثلاثين':'owl','عقل العنقاء':'phoenix','سرّ أبو الهول':'sphinx','مجرّة العقول':'galaxy','عرش العبقرية':'throne','العقل اللانهائي':'infinity','فارس المعرفة':'knighthelm','قنّاص الإجابات':'crosshair','بوصلة الحكمة':'compass','خيميائي الأفكار':'potion','رائد المجرات':'rocket','سيّد الخرائط':'mappin','حارس الكنز':'chest','نسر السرعة':'eagle','ذئب الأسئلة':'wolfhead','تنين الذاكرة':'dragonhead','ملكة الشطرنج':'chessqueen','مهندس العقول':'brain','مايسترو المعلومات':'maestro','صقر الأعلام':'falcon','أسد الساحة':'lionhead','حوت المعرفة':'whale','منارة العقل':'lighthouse','نجم الصباح':'sunrise','هلال الحكمة':'crescentstar','وردة الذكاء':'tulip','فراشة الأفكار':'butterfly','نحلة المعرفة':'bee','سلحفاة الصبر':'turtleicon','أرنب السرعة':'rabbit','باندا الهدوء':'panda','قطّ الفضول':'cat','غزال الرشاقة':'deer','حصان السباق':'horse','سفينة الأسئلة':'ship','قطار الأفكار':'train','طائرة الورق':'kite','مظلة الحظ':'umbrella','قطعة الأحجية':'puzzle','المحقق الذكي':'magnifier','منبّه السرعة':'alarm','صافرة الانطلاق':'whistle','وسام الشرف':'rosette','شمعة المعرفة':'candle','مصباح الأمنيات':'genielamp','قبعة التخرج':'gradcap','نظارة الحكيم':'glasses','ريشة الكاتب':'feather','قلم الحكمة':'pennib','دفتر الملاحظات':'notebook','خريطة الكنز':'treasuremap'};
 function itemIcon(i){const s=ITEM_STYLE[i.id]||['medal','linear-gradient(145deg,#fbbf24,#d97706)'];return '<span class="icon">'+icWrap(s[0],s[1])+'</span>'}
 const AV_ICON={phoenix:['flame','#ff8a3d'],dragon:['flame','#4ade80'],lion:['crown','#ffc531'],wolf:['paw','#a8b6c8'],falcon:['wing','#7dd3fc'],knight:['shield','#c0c8d8'],astronaut:['helmet','#e8eef7'],emperor:['crown','#ffd54d'],robot:['robot','#7dd3fc'],gold:['frame','#ffc531'],fire:['flame','#ff5722'],ice:['snow','#7dd3fc']};
 const MODE_IC={know:'🧠',auction:'🔨',bell:'🔔',picture:'🖼️',tf:'✔️',order:'🔢',quote:'💬',proverb:'📜',category:'🎯',golden:'🌟',deen:'🕌',flags:'🚩'};
@@ -881,17 +1092,22 @@ function sfx(kind){if(!settings.sfx)return;if(kind==='good'){tone(659,.18,'sine'
 document.addEventListener('click',e=>{if(e.target.closest('button'))sfx('click')});
 /* أفاتارات ملحمية واقعية مولّدة خصيصًا للعبة: شكل كامل داخل ميدالية دائرية فخمة */
 const AV_ART={
-phoenix:{fx:'fly',part:'🔥'},dragon:{fx:'firebreath',part:'🔥'},lion:{fx:'run',part:'✦'},wolf:{fx:'howl',part:'🌙'},falcon:{fx:'fly',part:'✦'},knight:{fx:'charge',part:'⚔'},astronaut:{fx:'float',part:'✦'},emperor:{fx:'rise',part:'👑'},robot:{fx:'hover',part:'✦'},griffin:{fx:'fly',part:'✦'},unicorn:{fx:'gallop',part:'🌈'},kraken:{fx:'kraken',part:'🫧'},kitsune:{fx:'tails',part:'🔥'},moonwolf:{fx:'howl',part:'🌙'},icedragon:{fx:'icebreath',part:'❄'},pegasus:{fx:'fly',part:'✦'},medusa:{fx:'snakes',part:'🐍'},hydra:{fx:'hydra',part:'🔥'},cerberus:{fx:'bark',part:'🐾'},turtle:{fx:'swim',part:'🫧'}
+phoenix:{fx:'fly',part:'🔥'},dragon:{fx:'firebreath',part:'🔥'},lion:{fx:'run',part:'✦'},wolf:{fx:'howl',part:'🌙'},falcon:{fx:'fly',part:'✦'},knight:{fx:'charge',part:'⚔'},astronaut:{fx:'float',part:'✦'},emperor:{fx:'rise',part:'👑'},robot:{fx:'hover',part:'✦'},griffin:{fx:'fly',part:'✦'},unicorn:{fx:'gallop',part:'🌈'},kraken:{fx:'kraken',part:'🫧'},kitsune:{fx:'tails',part:'🔥'},moonwolf:{fx:'howl',part:'🌙'},icedragon:{fx:'icebreath',part:'❄'},pegasus:{fx:'fly',part:'✦'},medusa:{fx:'snakes',part:'🐍'},hydra:{fx:'hydra',part:'🔥'},cerberus:{fx:'bark',part:'🐾'},turtle:{fx:'swim',part:'🫧'},panda:{fx:'hop',part:'✦'},owl:{fx:'fly',part:'🌙'},cat:{fx:'run',part:'✦'},dog:{fx:'run',part:'✦'},elephant:{fx:'hop',part:'💦'},giraffe:{fx:'hop',part:'✦'},penguin:{fx:'swim',part:'✦'},koala:{fx:'hop',part:'✦'},rabbit:{fx:'hop',part:'✦'},bear:{fx:'hop',part:'✦'},shark:{fx:'swim',part:'🫧'},octopus:{fx:'swim',part:'🫧'},fox:{fx:'run',part:'✦'},deer:{fx:'gallop',part:'✦'},zebra:{fx:'gallop',part:'✦'},hippo:{fx:'swim',part:'✦'},crocodile:{fx:'swim',part:'✦'},frog:{fx:'hop',part:'✦'},butterfly:{fx:'fly',part:'✦'},bee:{fx:'fly',part:'🌼'},ladybug:{fx:'fly',part:'✦'},snail:{fx:'hop',part:'✦'},crab:{fx:'hop',part:'✦'},jellyfish:{fx:'swim',part:'✦'},dolphin:{fx:'swim',part:'🫧'},whale:{fx:'swim',part:'🫧'},bat:{fx:'fly',part:'✦'},hedgehog:{fx:'hop',part:'✦'},squirrel:{fx:'hop',part:'✦'},raccoon:{fx:'hop',part:'✦'},tiger:{fx:'run',part:'✦'},leopard:{fx:'run',part:'✦'},cheetah:{fx:'run',part:'✦'},gorilla:{fx:'hop',part:'✦'},monkey:{fx:'hop',part:'✦'},kangaroo:{fx:'hop',part:'✦'},flamingo:{fx:'hop',part:'✦'},peacock:{fx:'hop',part:'✦'},swan:{fx:'swim',part:'✦'},duck:{fx:'swim',part:'✦'}
 };
 function avSrc(id){return 'avatars/'+id+'.webp'}
 const AV_FX_PART={fly:'✦',run:'💨',charge:'⚔',float:'✦',rise:'✦',hover:'✦',gallop:'🌈',swim:'🫧',sway:'🔥',snakes:'🐍'};
 let avFlying=false;
 const AV_SPRITES={phoenix:1,lion:1,turtle:1,dragon:1,unicorn:1,icedragon:1,wolf:1,kraken:1};
+const AV_RARITY={}; /* تُملأ عند الدمج: id->أسطوري/ملحمي/عادي */
+function avRarity(id){const it=(items||[]).find(i=>i.id===id);return (it&&it.rarity)||AV_RARITY[id]||'أسطوري'}
 function flyAvatar(el){
- if(avFlying||!el)return;const id=el.dataset.av||'phoenix';const art=AV_ART[id]||AV_ART.phoenix;
+ if(avFlying||!el)return;const id=el.dataset.av||'phoenix';const art=AV_ART[id]||{fx:'hop',part:'✦'};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const rarity=avRarity(id);
+ if(rarity==='عادي'){el.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});sfx('click');return}
+ const epic=rarity==='ملحمي';
  avFlying=true;sfx('good');if(navigator.vibrate)navigator.vibrate(25);
- const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight,size=Math.min(340,Math.max(260,W*.86));
+ const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight,size=epic?Math.min(210,Math.max(160,W*.55)):Math.min(340,Math.max(260,W*.86));
  const fx=art.fx||'fly';
  const d=document.createElement('div');d.className='avfly fx-'+fx;d.dataset.av=id;
  d.innerHTML='<div class="avshadow"></div><canvas width="512" height="512"></canvas>';
@@ -1046,21 +1262,213 @@ function flyAvatar(el){
  else if(fx==='howl'||fx==='tails')frames=[F(0,0,.5,0),F(cx*.4,topY*.55,1,-4),F(cx,topY,1.1,-7),F(cx,topY-18,1.12,5),F(cx,topY,1.1,-6),F(cx*.3,topY*.5,1,0),F(0,0,.5,0)];
  else if(fx==='float'||fx==='hover'||fx==='rise')frames=[F(0,0,.5,0),F(cx*.4,topY*.6,1,-4),F(cx,topY,1.08,4),F(cx-W*.22,topY-30,1.05,-5),F(cx+W*.18,topY+20,1.05,5),F(0,0,.5,0)];
  else frames=[F(0,0,.5,0),F(cx*.35,topY*.45,1,-6),F(-W*.31,topY-10,1.08,-10),F(-W*.05,topY-65,1.12,3),F(W*.31,topY-10,1.08,10),F(cx*.3,topY*.5,1,5),F(0,0,.5,0)];
- const anim=d.animate(frames,{duration:3000,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
+ const anim=d.animate(epic?[frames[0],frames[Math.floor(frames.length/2)],frames[frames.length-1]]:frames,{duration:epic?1500:3000,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
  const glyph=art.part||AV_FX_PART[fx]||'✦';let n=0;
  const trail=setInterval(()=>{const b=d.getBoundingClientRect();const p=document.createElement('span');p.className='avpart';p.textContent=glyph;
   p.style.left=(b.left+b.width*(.2+Math.random()*.6))+'px';p.style.top=(b.top+b.height*(.5+Math.random()*.4))+'px';
   p.style.color=['#ffc531','#ff8a3d','#7dd3fc','#f48fb1'][n%4];document.body.appendChild(p);
   p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(Math.random()*40-20)}px,${fx==='swim'?-52:40}px) scale(.3)`,opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>p.remove();
-  if(++n>32)clearInterval(trail)},85);
+  if(++n>(epic?12:32))clearInterval(trail)},85);
  anim.onfinish=()=>{alive=false;clearInterval(trail);d.remove();avFlying=false};
- setTimeout(()=>{alive=false;if(d.parentNode)d.remove();avFlying=false},3800);
+ setTimeout(()=>{alive=false;if(d.parentNode)d.remove();avFlying=false},epic?2000:3800);
 }
 
 
 /* ===== إطارات فاخرة: زخارف وتيجان وجواهر ولهب/جليد حقيقي حول الصورة ===== */
 function frRing(n,fn){let s='';for(let i=0;i<n;i++){const a=i/n*360;s+='<g transform="rotate('+a+' 100 100)">'+fn(i)+'</g>'}return s}
-function frameSVG(fid){
+/* ===== إطارات جديدة (52): نفس أسلوب frameSVG الحالي — viewBox 200، زخارف حول الحلقة،
+   تاج/مشهد علوي، قاعدة سفلية، وبريق lux. الدمج: سطر واحد أول frameSVG:
+   if(NEW_FRAMES[fid])return newFrameSVG(fid);  (يعتمد على frRing الموجودة) ===== */
+/* [الاسم, الندرة, غامق, أساسي, فاتح, مميّز, زخرفة, عددها, مشهد علوي, قاعدة سفلية] */
+const NEW_FRAMES={
+ /* أسطوري +8 */
+ 'frame-galaxy':['المجرة والنجوم','أسطوري','#1e1b4b','#7c3aed','#c4b5fd','#f0abfc','star',12,'galaxy','stars'],
+ 'frame-crystal':['الكريستال البنفسجي','أسطوري','#2e1065','#a855f7','#e9d5ff','#67e8f9','crystal',10,'crystalTop','shards'],
+ 'frame-royalgold':['التاج الملكي الذهبي','أسطوري','#451a03','#f59e0b','#fde68a','#dc2626','gem',10,'royal','banner'],
+ 'frame-thunder':['البرق العاصف','أسطوري','#111827','#facc15','#fef08a','#38bdf8','bolt',10,'thunder','rain'],
+ 'frame-aurora':['الشفق القطبي','أسطوري','#022c22','#10b981','#6ee7b7','#a78bfa','aurora',10,'aurora','ribbons'],
+ 'frame-dragon':['التنين الزمردي','أسطوري','#052e16','#16a34a','#86efac','#f59e0b','scale',12,'dragon','scales'],
+ 'frame-phoenix':['جناح العنقاء','أسطوري','#450a0a','#ea580c','#fdba74','#facc15','feather',10,'phoenix','feathers'],
+ 'frame-eclipse':['كسوف الشمس','أسطوري','#0f172a','#f97316','#fed7aa','#facc15','eclipse',8,'eclipse','stars'],
+ /* ملحمي +16 */
+ 'frame-sakura':['أزهار الكرز','ملحمي','#831843','#ec4899','#fbcfe8','#fff1f2','blossom',9,'branch','petals'],
+ 'frame-desert':['رمال الصحراء والشمس','ملحمي','#78350f','#f59e0b','#fde68a','#ea580c','sun',8,'desert','dunes'],
+ 'frame-forest':['الغابة الخضراء','ملحمي','#052e16','#22c55e','#bbf7d0','#a16207','pine',10,'forest','grass'],
+ 'frame-pearl':['اللؤلؤ والأصداف','ملحمي','#155e75','#f8fafc','#fbcfe8','#38bdf8','pearl',12,'pearlTop','waves'],
+ 'frame-neon':['النيون الليلي','ملحمي','#0f172a','#06b6d4','#a5f3fc','#e879f9','neonTri',8,'neon','corners'],
+ 'frame-autumn':['الخريف الذهبي','ملحمي','#7c2d12','#ea580c','#fdba74','#dc2626','maple',9,'autumn','mapleLeaves'],
+ 'frame-coral':['الشعاب المرجانية','ملحمي','#134e4a','#fb7185','#fecdd3','#2dd4bf','coral',10,'coralTop','waves'],
+ 'frame-lavender':['اللافندر','ملحمي','#3b0764','#8b5cf6','#ddd6fe','#c084fc','lavender',10,'lavenderTop','flowers'],
+ 'frame-peacock':['ريش الطاووس','ملحمي','#042f2e','#0d9488','#5eead4','#3b82f6','peacock',10,'','feathers'],
+ 'frame-butterfly':['الفراشات','ملحمي','#500724','#db2777','#f9a8d4','#38bdf8','butterfly',8,'big','flowers'],
+ 'frame-honey':['العسل والنحل','ملحمي','#451a03','#f59e0b','#fde68a','#92400e','honeycomb',10,'bee','honey'],
+ 'frame-music':['أنغام الموسيقى','ملحمي','#1e1b4b','#6366f1','#c7d2fe','#f472b6','note',10,'big','notes'],
+ 'frame-pirate':['كنز القرصان','ملحمي','#111827','#b45309','#fde68a','#e5e7eb','skull',6,'','coins'],
+ 'frame-fox':['الثعلب البرتقالي','ملحمي','#431407','#f97316','#ffedd5','#fff7ed','foxFace',4,'','mapleLeaves'],
+ 'frame-owl':['بومة الليل','ملحمي','#292524','#b45309','#fde68a','#38bdf8','owlFace',4,'','stars'],
+ 'frame-comet':['المذنّب الفضي','ملحمي','#0c1a2e','#38bdf8','#e0f2fe','#f0abfc','comet',8,'','stars'],
+ /* عادي +28 */
+ 'frame-spring':['ربيع الزهور','عادي','#14532d','#ec4899','#fbcfe8','#facc15','flower',9,'','grass'],
+ 'frame-mint':['النعناع المنعش','عادي','#064e3b','#34d399','#a7f3d0','#ecfdf5','mint',10,'','leaves'],
+ 'frame-lemon':['الليمون الحامض','عادي','#713f12','#eab308','#fef08a','#84cc16','lemon',9,'','leaves'],
+ 'frame-strawberry':['الفراولة','عادي','#500724','#e11d48','#fecdd3','#22c55e','strawberry',9,'','leaves'],
+ 'frame-grape':['عنقود العنب','عادي','#3b0764','#7c3aed','#ddd6fe','#22c55e','grape',8,'','leaves'],
+ 'frame-watermelon':['البطيخ الصيفي','عادي','#052e16','#22c55e','#bbf7d0','#f43f5e','melon',8,'','grass'],
+ 'frame-pineapple':['الأناناس الاستوائي','عادي','#713f12','#f59e0b','#fde68a','#16a34a','pineapple',8,'','leaves'],
+ 'frame-cherry':['الكرز الأحمر','عادي','#4c0519','#dc2626','#fecaca','#16a34a','cherry',8,'','leaves'],
+ 'frame-sunflower':['دوّار الشمس','عادي','#451a03','#f59e0b','#fde68a','#92400e','sunflower',7,'','grass'],
+ 'frame-tulip':['التوليب الوردي','عادي','#500724','#f472b6','#fbcfe8','#22c55e','tulip',9,'','grass'],
+ 'frame-daisy':['الأقحوان الأبيض','عادي','#365314','#f8fafc','#fef9c3','#facc15','daisy',9,'','grass'],
+ 'frame-cactus':['الصبّار الصحراوي','عادي','#052e16','#16a34a','#86efac','#f472b6','cactus',8,'','dunes'],
+ 'frame-bamboo':['الخيزران','عادي','#052e16','#65a30d','#d9f99d','#fef3c7','bamboo',10,'big','grass'],
+ 'frame-mushroom':['فطر الغابة','عادي','#450a0a','#dc2626','#fecaca','#fef3c7','mushroom',9,'','grass'],
+ 'frame-cat':['القط اللطيف','عادي','#292524','#f59e0b','#fde68a','#f472b6','catFace',4,'','stars'],
+ 'frame-panda':['الباندا','عادي','#111827','#f8fafc','#e5e7eb','#22c55e','pandaFace',4,'','grass'],
+ 'frame-rabbit':['الأرنب الوردي','عادي','#500724','#f9a8d4','#fce7f3','#ffffff','rabbitFace',4,'','flowers'],
+ 'frame-frog':['الضفدع الأخضر','عادي','#052e16','#22c55e','#bbf7d0','#facc15','frogFace',4,'','waves'],
+ 'frame-ladybug':['الدعسوقة','عادي','#450a0a','#dc2626','#fecaca','#111827','ladybug',8,'','grass'],
+ 'frame-ruby':['الياقوت الأحمر','عادي','#4c0519','#e11d48','#fda4af','#fff1f2','gem',10,'','shards'],
+ 'frame-sapphire':['الصفير الأزرق','عادي','#172554','#2563eb','#bfdbfe','#93c5fd','gem',10,'','shards'],
+ 'frame-opal':['الأوبال المتلألئ','عادي','#164e63','#67e8f9','#fbcfe8','#c4b5fd','gem',10,'','stars'],
+ 'frame-turquoise':['الفيروز','عادي','#042f2e','#14b8a6','#99f6e4','#fde68a','gem',10,'','shards'],
+ 'frame-moon':['هلال الليل','عادي','#111827','#facc15','#fef08a','#818cf8','moon',8,'','stars'],
+ 'frame-planet':['كوكب صغير','عادي','#1e1b4b','#38bdf8','#bae6fd','#f472b6','planet',7,'','stars'],
+ 'frame-anchor':['مرساة البحر','عادي','#082f49','#d97706','#fde68a','#38bdf8','anchor',3,'','waves'],
+ 'frame-guitar':['الغيتار الخشبي','عادي','#451a03','#b45309','#fde68a','#f59e0b','guitar',3,'big','notes'],
+ 'frame-rain':['مطر الغيوم','عادي','#0c1a2e','#38bdf8','#bae6fd','#facc15','drop',10,'cloud','rain']
+};
+/* زخرفة واحدة ممركزة عند 0,0 بحجم ~26 — p=[غامق,أساسي,فاتح,مميّز] وi للتنويع */
+const FR_MOTIF={
+ blossom:(p,i)=>[0,72,144,216,288].map(a=>'<path transform="rotate('+a+')" d="M0-3 C-6-8-5-15 0-13 C5-15 6-8 0-3Z" fill="'+(i%2?p[2]:'#f9a8d4')+'" stroke="#be185d" stroke-width="1"/>').join('')+'<circle r="3" fill="#facc15"/><circle cx="-2" cy="-2" r="1" fill="#fff"/>',
+ flower:(p,i)=>[0,72,144,216,288].map(a=>'<ellipse cx="0" cy="-8" rx="5.5" ry="8" fill="'+(i%2?p[1]:p[2])+'" transform="rotate('+a+')"/>').join('')+'<circle r="4" fill="'+p[3]+'"/>',
+ daisy:()=>[0,45,90,135,180,225,270,315].map(a=>'<ellipse cx="0" cy="-8" rx="3.6" ry="8.5" fill="#fff" stroke="#d6d3d1" transform="rotate('+a+')"/>').join('')+'<circle r="4.4" fill="#facc15"/>',
+ sunflower:()=>[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>'<ellipse cx="0" cy="-9" rx="3.4" ry="8" fill="#fbbf24" stroke="#d97706" stroke-width=".8" transform="rotate('+a+')"/>').join('')+'<circle r="6" fill="#78350f"/><circle cx="-2" cy="-2" r="1.2" fill="#a16207"/><circle cx="2.5" cy="1.5" r="1.2" fill="#a16207"/><circle cx="-1" cy="3" r="1.2" fill="#a16207"/>',
+ tulip:p=>'<path d="M-8-12 L-4-6 L0-13 L4-6 L8-12 C9 0 5 6 0 6 C-5 6-9 0-8-12Z" fill="'+p[1]+'" stroke="#be185d"/><path d="M0 6 L0 14 M0 11 Q-8 8-9 2 Q-3 3 0 8 Q3 3 9 2 Q8 8 0 11" stroke="#16a34a" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+ lavender:()=>'<path d="M0 14 L0-4" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>'+[-12,-7,-2].map((y,j)=>'<ellipse cx="'+(j%2?3.4:-3.4)+'" cy="'+y+'" rx="3.6" ry="5" fill="'+(j%2?'#a78bfa':'#7c3aed')+'"/><ellipse cx="0" cy="'+(y-3)+'" rx="3.2" ry="4.6" fill="#c4b5fd"/>').join(''),
+ mint:p=>'<path d="M0 12 Q-13 4-11-9 Q1-8 2 4Z" fill="'+p[1]+'"/><path d="M1 12 Q14 3 11-10 Q0-8-1 5Z" fill="#059669"/><path d="M0 10 L-8-6 M1 10 L8-7" stroke="#ecfdf5" stroke-width="1.4"/>',
+ leaf:p=>'<path d="M0 13 Q-13 2-9-13 Q9-11 10 3 Q7 12 0 13Z" fill="'+p[1]+'"/><path d="M0 12 Q1 0-6-10" stroke="'+p[2]+'" stroke-width="1.8" fill="none"/>',
+ maple:(p,i)=>'<path d="M0-15 L3-7 L10-11 L7-3 L15-4 L8 2 L13 8 L5 6 L4 13 L1 8 L0 15 L-1 8 L-4 13 L-5 6 L-13 8 L-8 2 L-15-4 L-7-3 L-10-11 L-3-7Z" fill="'+(i%2?'#dc2626':'#ea580c')+'" stroke="#7c2d12" stroke-linejoin="round"/><path d="M0 6 L0 14" stroke="#7c2d12" stroke-width="2.2"/>',
+ pine:()=>'<path d="M0-16 L8-4 L4-4 L11 7 L-11 7 L-4-4 L-8-4Z" fill="#15803d" stroke="#052e16"/><rect x="-2.4" y="7" width="4.8" height="7" rx="1.6" fill="#92400e"/><circle cx="0" cy="-9" r="1.8" fill="#facc15"/>',
+ bamboo:()=>'<rect x="-4.5" y="-15" width="9" height="30" rx="4" fill="#65a30d" stroke="#365314"/><path d="M-4.5-5 L4.5-5 M-4.5 5 L4.5 5" stroke="#365314" stroke-width="2.2"/><path d="M4-11 Q13-14 14-7 Q7-5 4-8Z" fill="#84cc16"/>',
+ cactus:()=>'<path d="M0 14 L0-10 M0-2 Q-11-2-11-11 M0 3 Q11 3 11-6" stroke="#16a34a" stroke-width="7.5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-14" r="3.4" fill="#f472b6"/><circle cx="0" cy="-14" r="1.4" fill="#facc15"/>',
+ mushroom:()=>'<path d="M-13 1 A13 11 0 0 1 13 1 Q0 6-13 1Z" fill="#dc2626" stroke="#7f1d1d"/><circle cx="-6" cy="-5" r="2.6" fill="#fff"/><circle cx="4" cy="-8" r="2" fill="#fff"/><circle cx="7" cy="-2" r="1.7" fill="#fff"/><path d="M-4.5 3 L-3.5 13 Q0 15 3.5 13 L4.5 3Z" fill="#fef3c7"/>',
+ star:(p,i)=>'<path d="M0-14 L3.4-3.4 L14 0 L3.4 3.4 L0 14 L-3.4 3.4 L-14 0 L-3.4-3.4Z" fill="'+(i%2?p[3]:p[2])+'" stroke="rgba(255,255,255,.7)"/>',
+ planet:p=>'<circle r="8.5" fill="'+p[1]+'"/><path d="M-8-2 Q0 2 8-3" stroke="'+p[2]+'" stroke-width="2.6" fill="none"/><ellipse rx="15" ry="4.6" fill="none" stroke="'+p[3]+'" stroke-width="2.8" transform="rotate(-18)"/><circle cx="-3" cy="-4" r="2" fill="rgba(255,255,255,.75)"/>',
+ comet:p=>'<path d="M-2-4 L-19-16 L-9-3 L-20 2 L-6 4Z" fill="'+p[3]+'" opacity=".85"/><circle cx="5" cy="4" r="7.5" fill="'+p[1]+'"/><circle cx="2.5" cy="1.5" r="2.4" fill="#fff"/>',
+ moon:p=>'<path d="M9-12 A13.5 13.5 0 1 0 9 12 A10.5 10.5 0 1 1 9-12Z" fill="'+p[1]+'" stroke="#d97706"/><path transform="translate(9 -8) scale(.55)" d="M0-9 L2-2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2-2Z" fill="'+p[3]+'"/>',
+ eclipse:()=>'<circle r="9" fill="#0f172a" stroke="#facc15" stroke-width="2.4"/>'+[0,45,90,135,180,225,270,315].map(a=>'<path transform="rotate('+a+')" d="M0-11 L2.4-16 L-2.4-16Z" fill="#fb923c"/>').join('')+'<circle cx="-3" cy="-3" r="2" fill="rgba(255,255,255,.35)"/>',
+ aurora:p=>'<path d="M-14 8 Q-6-12 2 2 Q8-10 14-6" fill="none" stroke="'+p[1]+'" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M-13 13 Q-4-4 5 7 Q10-2 14 1" fill="none" stroke="'+p[3]+'" stroke-width="4" stroke-linecap="round" opacity=".85"/><circle cx="-9" cy="-11" r="1.8" fill="#fff"/><circle cx="10" cy="-13" r="1.5" fill="#fff"/>',
+ sun:p=>'<circle r="8" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>'+[0,45,90,135,180,225,270,315].map(a=>'<path transform="rotate('+a+')" d="M0-10 L2.6-16 L-2.6-16Z" fill="#f59e0b"/>').join('')+'<circle cx="-2.6" cy="-1" r="1.3" fill="#92400e"/><circle cx="2.6" cy="-1" r="1.3" fill="#92400e"/><path d="M-3 3 Q0 5.4 3 3" stroke="#92400e" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+ bolt:()=>'<path d="M4-16 L-8 3 L-1 3 L-5 16 L10-4 L2-4Z" fill="#fde047" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>',
+ drop:p=>'<path d="M0-15 C7-5 11 1 11 6 A11 10 0 1 1-11 6 C-11 1-7-5 0-15Z" fill="'+p[1]+'"/><ellipse cx="-4" cy="5" rx="2.6" ry="4.4" fill="rgba(255,255,255,.65)"/>',
+ crystal:(p,i)=>'<polygon points="0,-16 8,-4 4,15 -5,15 -8,-4" fill="'+(i%2?p[1]:'#c084fc')+'" stroke="'+p[2]+'" stroke-width="1.6"/><polygon points="0,-16 8,-4 0,2 -8,-4" fill="rgba(255,255,255,.5)"/><path d="M0 2 L1 15" stroke="rgba(255,255,255,.7)" stroke-width="1.6"/>',
+ gem:(p,i)=>{const c=p[0]==='#451a03'?['#ef4444','#38bdf8','#22c55e','#a855f7'][i%4]:(i%2?p[1]:p[3]);return '<polygon points="0,-12 9,-3 0,14 -9,-3" fill="'+c+'" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/><polygon points="0,-12 9,-3 -9,-3" fill="rgba(255,255,255,.45)"/>'},
+ pearl:(p,i)=>'<circle r="'+(i%2?8:10)+'" fill="#fdf4ff" stroke="#e9d5ff" stroke-width="1.6"/><ellipse cx="-3.4" cy="-4" rx="3" ry="4.4" fill="#fff"/><circle cx="3.6" cy="4.4" r="2.2" fill="#fbcfe8" opacity=".8"/>',
+ shell:p=>'<path d="M-14 9 A15 14 0 0 1 14 9 L7 13 L-7 13Z" fill="#fda4af" stroke="#be123c" stroke-width="1.6"/><path d="M-9 11 L-6-3 M0 12 L0-6 M9 11 L6-3" stroke="#be123c" stroke-width="1.7"/>',
+ coral:p=>'<path d="M0 14 L0-6 M0 2 Q-10 0-11-9 M0-2 Q10-4 11-13 M-11-9 Q-14-13-12-16 M11-13 Q15-15 14-18" stroke="'+p[1]+'" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-11" cy="-11" r="2.6" fill="'+p[2]+'"/><circle cx="11" cy="-15" r="2.6" fill="'+p[2]+'"/><circle cx="0" cy="-8" r="2.8" fill="'+p[3]+'"/>',
+ neonTri:p=>'<polygon points="0,-14 13,10 -13,10" fill="none" stroke="'+p[1]+'" stroke-width="3.4" stroke-linejoin="round"/><polygon points="0,-7 7,7 -7,7" fill="none" stroke="'+p[3]+'" stroke-width="2.6" stroke-linejoin="round"/>',
+ scale:(p,i)=>'<path d="M0-14 Q13-6 11 5 Q8 14 0 15 Q-8 14-11 5 Q-13-6 0-14Z" fill="'+(i%2?'#15803d':'#22c55e')+'" stroke="#052e16"/><path d="M0-9 Q7-3 5 5 Q3 10 0 11 Q-3 10-5 5 Q-7-3 0-9Z" fill="none" stroke="#bbf7d0" stroke-width="1.7"/>',
+ feather:(p,i)=>'<path d="M0 15 Q-12 2-7-13 Q0-17 7-12 Q12 3 0 15Z" fill="'+(i%3==0?'#dc2626':i%3==1?'#ea580c':'#f59e0b')+'"/><path d="M0 14 L0-13 M0-6 L-6-9 M0-1 L6-5 M0 5 L-6 1" stroke="#fff7ed" stroke-width="1.5"/>',
+ peacock:()=>'<path d="M0 15 Q-11 2-6-12 Q0-16 6-12 Q11 2 0 15Z" fill="#0d9488"/><ellipse cy="-4" rx="5.4" ry="7.4" fill="#14b8a6"/><ellipse cy="-4" rx="3.6" ry="5.2" fill="#2563eb"/><ellipse cy="-4" rx="1.9" ry="3" fill="#f59e0b"/><path d="M0 14 L0 4" stroke="#99f6e4" stroke-width="1.6"/>',
+ butterfly:p=>'<ellipse cx="-8" cy="-6" rx="7" ry="5.4" fill="'+p[1]+'" transform="rotate(-32 -8 -6)"/><ellipse cx="8" cy="-6" rx="7" ry="5.4" fill="'+p[3]+'" transform="rotate(32 8 -6)"/><ellipse cx="-7" cy="5" rx="6" ry="4.6" fill="'+p[3]+'" transform="rotate(28 -7 5)"/><ellipse cx="7" cy="5" rx="6" ry="4.6" fill="'+p[1]+'" transform="rotate(-28 7 5)"/><ellipse cy="0" rx="2.6" ry="9" fill="#292524"/><path d="M-1-8 Q-6-14-9-14 M1-8 Q6-14 9-14" stroke="#292524" stroke-width="1.7" fill="none"/><circle cx="-8" cy="-6" r="1.8" fill="#fff"/><circle cx="8" cy="-6" r="1.8" fill="#fff"/>',
+ honeycomb:p=>'<polygon points="0,-14 12,-7 12,7 0,14 -12,7 -12,-7" fill="#fbbf24" stroke="#92400e" stroke-width="2.2"/><polygon points="0,-8 7,-4 7,4 0,8 -7,4 -7,-4" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>',
+ note:p=>'<ellipse cx="-6" cy="10" rx="6" ry="4.4" fill="'+p[1]+'" transform="rotate(-18 -6 10)"/><ellipse cx="7" cy="7" rx="6" ry="4.4" fill="'+p[3]+'" transform="rotate(-18 7 7)"/><path d="M-1 9 L-1-12 L12-15 L12 6 L12-9 L-1-6Z" fill="'+p[2]+'" stroke="'+p[1]+'" stroke-width="1.4"/><circle cx="-8" cy="8.4" r="1.6" fill="#fff"/>',
+ skull:()=>'<path d="M-13 12 L13-8 M13 12 L-13-8" stroke="#e5e7eb" stroke-width="4.4" stroke-linecap="round"/><circle cy="-3" r="10.5" fill="#f8fafc"/><rect x="-6" y="5" width="12" height="7" rx="2.4" fill="#f8fafc"/><circle cx="-4" cy="-3" r="3" fill="#111827"/><circle cx="4" cy="-3" r="3" fill="#111827"/><path d="M0 1 L-1.8 5 L1.8 5Z" fill="#111827"/><path d="M-3.4 8 L-3.4 12 M0 8 L0 12 M3.4 8 L3.4 12" stroke="#9ca3af" stroke-width="1.4"/><path d="M-11-11 Q0-17 11-11 L9-7 Q0-11-9-7Z" fill="#111827"/><circle cy="-12.4" r="2.6" fill="#f8fafc"/>',
+ lemon:()=>'<circle r="12" fill="#fef08a" stroke="#eab308" stroke-width="3.4"/><path d="M0 0 L0-11 M0 0 L9.5-5.5 M0 0 L9.5 5.5 M0 0 L0 11 M0 0 L-9.5 5.5 M0 0 L-9.5-5.5" stroke="#facc15" stroke-width="2"/><path d="M4-12 Q12-17 15-11 Q9-7 4-10Z" fill="#22c55e"/>',
+ strawberry:()=>'<path d="M0 15 C-11 6-13-3-7-8 L7-8 C13-3 11 6 0 15Z" fill="#e11d48"/><path d="M-8-8 Q0-15 8-8 Q3-5 0-9 Q-3-5-8-8Z" fill="#16a34a"/><path d="M0-9 Q1-14 5-15" stroke="#16a34a" stroke-width="2.2" fill="none"/>'+[[-5,-2],[0,0],[5,-2],[-3,5],[3,5],[0,9]].map(q=>'<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="1.1" ry="1.7" fill="#fecdd3"/>').join(''),
+ grape:()=>[[-6,-4],[6,-4],[0,-7],[-7,3],[0,1],[7,3],[-3.6,9],[3.6,9],[0,13]].map((q,j)=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="5.2" fill="'+(j%2?'#7c3aed':'#8b5cf6')+'"/><circle cx="'+(q[0]-1.6)+'" cy="'+(q[1]-1.8)+'" r="1.4" fill="rgba(255,255,255,.75)"/>').join('')+'<path d="M0-11 Q2-16 7-16 M1-12 Q-8-17-11-11 Q-4-7 1-10Z" stroke="#16a34a" stroke-width="2.2" fill="#22c55e"/>',
+ melon:()=>'<path d="M-15-6 A16 16 0 0 0 15-6Z" fill="#16a34a"/><path d="M-12.4-6 A13.4 13.4 0 0 0 12.4-6Z" fill="#ecfdf5"/><path d="M-10.6-6 A11.6 11.6 0 0 0 10.6-6Z" fill="#f43f5e"/>'+[[-6,-1],[0,2],[6,-1],[-3,5],[3,5]].map(q=>'<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="1.1" ry="1.8" fill="#292524"/>').join(''),
+ pineapple:()=>'<ellipse cy="3" rx="10" ry="12.5" fill="#fbbf24" stroke="#d97706" stroke-width="1.8"/><path d="M-9-4 L9 10 M9-4 L-9 10 M-10 3 L10 3 M0-9 L0 15" stroke="#d97706" stroke-width="1.5"/><path d="M0-9 Q-8-16-11-13 Q-6-7-1-8 Q-2-17 2-18 Q4-12 2-8 Q8-15 12-12 Q7-6 1-8Z" fill="#16a34a"/>',
+ cherry:()=>'<path d="M-6 6 Q-4-8 6-14 M7 9 Q8-4 6-14" stroke="#16a34a" stroke-width="2.2" fill="none"/><path d="M6-14 Q15-18 16-11 Q10-7 6-11Z" fill="#22c55e"/><circle cx="-7" cy="8" r="7.4" fill="#dc2626"/><circle cx="8" cy="10" r="6.6" fill="#b91c1c"/><circle cx="-9.6" cy="5.4" r="2" fill="#fecaca"/><circle cx="5.6" cy="7.6" r="1.7" fill="#fecaca"/>',
+ ladybug:()=>'<ellipse cy="2" rx="10.5" ry="12" fill="#dc2626"/><path d="M0-9 L0 14" stroke="#111827" stroke-width="2.2"/><path d="M-8-8 A9 8 0 0 1 8-8 L6-3 L-6-3Z" fill="#111827"/><circle cx="-3" cy="-6.4" r="1.5" fill="#fff"/><circle cx="3" cy="-6.4" r="1.5" fill="#fff"/>'+[[-5,2],[5,2],[-4,8],[4,8]].map(q=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2.1" fill="#111827"/>').join('')+'<path d="M-3-13 Q-7-17-10-16 M3-13 Q7-17 10-16" stroke="#111827" stroke-width="1.8" fill="none"/>',
+ anchor:p=>'<circle cy="-11" r="3.6" fill="none" stroke="'+p[1]+'" stroke-width="2.8"/><path d="M0-7 L0 12 M-8-2 L8-2 M-12 5 Q-11 14 0 14 Q11 14 12 5 M-12 5 L-15 1 M-12 5 L-8 2 M12 5 L15 1 M12 5 L8 2" stroke="'+p[1]+'" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ guitar:()=>'<g transform="rotate(24)"><rect x="-2" y="-17" width="4" height="17" rx="1.6" fill="#92400e"/><rect x="-3.4" y="-20" width="6.8" height="5" rx="1.8" fill="#78350f"/><circle cx="0" cy="8" r="9.6" fill="#b45309"/><circle cx="0" cy="0" r="6.8" fill="#d97706"/><circle cx="0" cy="4" r="3.6" fill="#451a03"/><path d="M0-15 L0 12" stroke="#fde68a" stroke-width="1.2"/></g>',
+ foxFace:()=>'<path d="M-11-4 L-13-15 L-4-10 L4-10 L13-15 L11-4 Q11 8 0 14 Q-11 8-11-4Z" fill="#f97316"/><path d="M-11-4 Q-6 6 0 14 Q6 6 11-4 Q6 1 0 1 Q-6 1-11-4Z" fill="#fff7ed"/><circle cx="-5" cy="-3" r="1.9" fill="#292524"/><circle cx="5" cy="-3" r="1.9" fill="#292524"/><path d="M-2.4 8 L2.4 8 L0 11.4Z" fill="#292524"/><path d="M-11-13 L-6-9 M11-13 L6-9" stroke="#7c2d12" stroke-width="2.6"/>',
+ owlFace:()=>'<ellipse rx="11" ry="13" fill="#92400e"/><path d="M-10-9 L-13-15 L-5-12 M10-9 L13-15 L5-12" fill="#78350f"/><circle cx="-4.6" cy="-3" r="4.6" fill="#fef3c7"/><circle cx="4.6" cy="-3" r="4.6" fill="#fef3c7"/><circle cx="-4.6" cy="-3" r="2.2" fill="#111827"/><circle cx="4.6" cy="-3" r="2.2" fill="#111827"/><path d="M-2.4 2.4 L2.4 2.4 L0 6Z" fill="#f59e0b"/><path d="M-6 10 Q0 13 6 10" stroke="#fde68a" stroke-width="2" fill="none"/>',
+ catFace:p=>'<path d="M-10-6 L-12-15 L-3-10 L3-10 L12-15 L10-6 Q12 7 0 12 Q-12 7-10-6Z" fill="'+p[1]+'"/><path d="M-9.4-12.4 L-5-9.4 M9.4-12.4 L5-9.4" stroke="#f472b6" stroke-width="2.6"/><circle cx="-4.6" cy="-1" r="1.9" fill="#292524"/><circle cx="4.6" cy="-1" r="1.9" fill="#292524"/><path d="M-1.8 3.4 L1.8 3.4 L0 5.8Z" fill="#db2777"/><path d="M-13 2 L-7 3 M-12.6 6 L-7 5 M13 2 L7 3 M12.6 6 L7 5" stroke="#e7e5e4" stroke-width="1.5"/>',
+ pandaFace:()=>'<circle cx="-9" cy="-9" r="5.4" fill="#111827"/><circle cx="9" cy="-9" r="5.4" fill="#111827"/><circle r="12" fill="#fff" stroke="#d6d3d1"/><ellipse cx="-4.8" cy="-2.6" rx="3.4" ry="4.6" fill="#111827" transform="rotate(-18 -4.8 -2.6)"/><ellipse cx="4.8" cy="-2.6" rx="3.4" ry="4.6" fill="#111827" transform="rotate(18 4.8 -2.6)"/><circle cx="-4.4" cy="-3" r="1.5" fill="#fff"/><circle cx="4.4" cy="-3" r="1.5" fill="#fff"/><ellipse cy="3.4" rx="2.4" ry="1.7" fill="#111827"/><path d="M-3 8 Q0 10 3 8" stroke="#111827" stroke-width="1.7" fill="none"/>',
+ rabbitFace:()=>'<ellipse cx="-5.4" cy="-11" rx="3.8" ry="9" fill="#f9a8d4" transform="rotate(-9 -5.4 -11)"/><ellipse cx="5.4" cy="-11" rx="3.8" ry="9" fill="#f9a8d4" transform="rotate(9 5.4 -11)"/><ellipse cx="-5.4" cy="-11" rx="1.8" ry="6.4" fill="#fce7f3" transform="rotate(-9 -5.4 -11)"/><ellipse cx="5.4" cy="-11" rx="1.8" ry="6.4" fill="#fce7f3" transform="rotate(9 5.4 -11)"/><circle cy="4" r="10.6" fill="#fff" stroke="#fbcfe8"/><circle cx="-3.8" cy="2" r="1.7" fill="#292524"/><circle cx="3.8" cy="2" r="1.7" fill="#292524"/><ellipse cy="6" rx="2" ry="1.5" fill="#ec4899"/><rect x="-2" y="8.6" width="4" height="4.4" rx="1" fill="#fff" stroke="#f9a8d4"/>',
+ frogFace:()=>'<circle cx="-6.4" cy="-8" r="4.8" fill="#22c55e"/><circle cx="6.4" cy="-8" r="4.8" fill="#22c55e"/><circle cx="-6.4" cy="-8.6" r="3" fill="#fff"/><circle cx="6.4" cy="-8.6" r="3" fill="#fff"/><circle cx="-6.4" cy="-8.6" r="1.6" fill="#111827"/><circle cx="6.4" cy="-8.6" r="1.6" fill="#111827"/><ellipse cy="3" rx="12.4" ry="10" fill="#22c55e"/><ellipse cy="7" rx="7" ry="4.6" fill="#dcfce7"/><path d="M-6 3.4 Q0 7.4 6 3.4" stroke="#14532d" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-8.6" cy="4.6" r="2.2" fill="#f9a8d4"/><circle cx="8.6" cy="4.6" r="2.2" fill="#f9a8d4"/>'
+};
+const FR_FACE=['foxFace','owlFace','catFace','pandaFace','rabbitFace','frogFace'];
+function frMotifAt(m,p,i,x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')">'+FR_MOTIF[m](p,i)+'</g>'}
+/* مشاهد علوية خاصة (عند ~100,10) */
+function frTopper(kind,p,motif){
+ const M=(m,x,y,s,i)=>frMotifAt(m,p,i||0,x,y,s);
+ if(kind==='branch')return '<path d="M28 34 Q66 2 104 12 Q140 20 174 2" fill="none" stroke="#5b3413" stroke-width="6" stroke-linecap="round"/><path d="M70 16 Q84 2 100 0 M128 16 Q142 4 158 4" fill="none" stroke="#5b3413" stroke-width="3.6" stroke-linecap="round"/>'+M('blossom',52,18,1.15,0)+M('blossom',100,4,1.5,1)+M('blossom',150,12,1.15,2)+M('blossom',76,26,.8,3)+M('blossom',128,28,.8,4);
+ if(kind==='galaxy')return M('planet',100,4,2.35,0)+M('star',40,26,1,1)+M('star',162,22,.85,2)+M('moon',158,44,.8,0)+'<circle cx="52" cy="48" r="3" fill="#f0abfc"/><circle cx="146" cy="6" r="2.6" fill="#fff"/>';
+ if(kind==='desert')return M('sun',100,-2,2.2,0)+M('cactus',30,44,.95,0)+M('cactus',170,44,.95,0);
+ if(kind==='forest')return M('pine',100,-4,2,0)+M('pine',52,18,1.25,0)+M('pine',148,18,1.25,0)+M('mushroom',34,52,.8,0)+M('mushroom',166,52,.8,0);
+ if(kind==='thunder')return '<g fill="#475569"><ellipse cx="72" cy="14" rx="30" ry="17"/><ellipse cx="104" cy="4" rx="34" ry="20"/><ellipse cx="134" cy="15" rx="28" ry="16"/></g><g fill="#64748b"><ellipse cx="86" cy="8" rx="24" ry="13"/><ellipse cx="120" cy="10" rx="22" ry="12"/></g>'+M('bolt',100,34,1.9,0)+M('bolt',44,34,.95,0)+M('bolt',156,34,.95,0);
+ if(kind==='crystalTop')return M('crystal',100,-6,2.2,0)+M('crystal',58,16,1.35,1)+M('crystal',142,16,1.35,2)+M('star',34,40,.8,1)+M('star',166,40,.8,2);
+ if(kind==='pearlTop')return '<path d="M52 26 A50 44 0 0 1 148 26 L128 38 L72 38Z" fill="#fda4af" stroke="#be123c" stroke-width="2.6"/><path d="M66 34 L78-4 M100 36 L100-12 M134 34 L122-4" stroke="#be123c" stroke-width="2.4"/><path d="M64 44 Q100 58 136 44 L128 54 Q100 64 72 54Z" fill="#fb7185" stroke="#be123c" stroke-width="2.2"/>'+M('pearl',100,30,2.05,0)+'<path transform="translate(38 54) scale(.95)" d="M0-11 L3-3 L11-3 L4.6 2 L7 10 L0 5 L-7 10 L-4.6 2 L-11-3 L-3-3Z" fill="#fb923c" stroke="#c2410c"/><path transform="translate(162 54) scale(.95)" d="M0-11 L3-3 L11-3 L4.6 2 L7 10 L0 5 L-7 10 L-4.6 2 L-11-3 L-3-3Z" fill="#fb923c" stroke="#c2410c"/>';
+ if(kind==='neon')return '<polygon points="100,-24 140,34 60,34" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linejoin="round"/><polygon points="100,-10 126,28 74,28" fill="none" stroke="#e879f9" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="12" r="6" fill="#fef08a"/><path d="M22 6 L22 34 L50 34 M178 6 L178 34 L150 34" fill="none" stroke="#22d3ee" stroke-width="4.4" stroke-linecap="round"/>';
+ if(kind==='autumn')return '<path d="M26 30 Q70-2 108 8 Q146 16 176-2" fill="none" stroke="#5b3413" stroke-width="6" stroke-linecap="round"/>'+M('maple',48,16,1.2,0)+M('maple',100,-2,1.45,1)+M('maple',152,14,1.2,2)+M('maple',78,30,.85,3)+M('maple',128,30,.85,4)+'<g transform="translate(100 40)"><path d="M-6 0 A6.4 6 0 0 1 6 0 L4 3 L-4 3Z" fill="#92400e"/><ellipse cy="8" rx="4.6" ry="6" fill="#d97706"/></g>';
+ if(kind==='royal')return '<path d="M34 44 Q14 20 30-6 Q40 16 58 26 Q44 34 46 48Z" fill="#b45309"/><path d="M166 44 Q186 20 170-6 Q160 16 142 26 Q156 34 154 48Z" fill="#b45309"/><g transform="translate(100 8) scale(1.55)"><path d="M-26 12 L-30-14 L-13 0 L0-23 L13 0 L30-14 L26 12Z" fill="#ffd94d" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round"/><path d="M-18 10 L-20-6 L-8 4 L0-12 L8 4 L20-6 L18 10Z" fill="#b91c1c"/><rect x="-26" y="12" width="52" height="9" rx="3.4" fill="#b45309"/><circle cx="0" cy="0" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.4"/><circle cx="-15" cy="5" r="3.8" fill="#38bdf8"/><circle cx="15" cy="5" r="3.8" fill="#22c55e"/><circle cx="-30" cy="-17" r="4" fill="#ffd94d"/><circle cx="0" cy="-26" r="4.6" fill="#ffd94d"/><circle cx="30" cy="-17" r="4" fill="#ffd94d"/></g>';
+ if(kind==='aurora')return '<path d="M14 34 Q52-16 96 8 Q138 30 186-8" fill="none" stroke="#34d399" stroke-width="11" stroke-linecap="round" opacity=".75"/><path d="M20 48 Q62 0 104 22 Q144 42 182 8" fill="none" stroke="#a78bfa" stroke-width="9" stroke-linecap="round" opacity=".7"/><path d="M34 18 Q76-18 116 2" fill="none" stroke="#67e8f9" stroke-width="6" stroke-linecap="round" opacity=".8"/>'+M('star',52,6,.9,1)+M('star',150,2,.8,2);
+ if(kind==='dragon')return '<path d="M62 26 Q30-6 12 6 Q34 12 38 34 Q50 22 66 34Z" fill="#15803d" stroke="#052e16" stroke-width="2"/><path d="M138 26 Q170-6 188 6 Q166 12 162 34 Q150 22 134 34Z" fill="#15803d" stroke="#052e16" stroke-width="2"/><path d="M72 8 Q64-14 48-20 Q58-2 60 12Z" fill="#fde68a" stroke="#b45309"/><path d="M128 8 Q136-14 152-20 Q142-2 140 12Z" fill="#fde68a" stroke="#b45309"/><ellipse cx="100" cy="18" rx="34" ry="26" fill="#16a34a" stroke="#052e16" stroke-width="2.4"/><circle cx="86" cy="12" r="5.4" fill="#facc15"/><circle cx="114" cy="12" r="5.4" fill="#facc15"/><circle cx="86" cy="12" r="2.4" fill="#111827"/><circle cx="114" cy="12" r="2.4" fill="#111827"/><ellipse cx="100" cy="30" rx="15" ry="9" fill="#86efac"/><circle cx="94" cy="28" r="2.2" fill="#14532d"/><circle cx="106" cy="28" r="2.2" fill="#14532d"/><path d="M88 38 L92 44 L96 38 M104 38 L108 44 L112 38" fill="#fff"/>'+M('gem',100,-12,.95,0);
+ if(kind==='phoenix')return [-52,-26,0,26,52].map((a,j)=>'<g transform="translate(100 34) rotate('+a+') translate(0 -34) scale('+(j==2?1.9:1.5)+')">'+FR_MOTIF.feather(p,j)+'</g>').join('')+'<circle cx="100" cy="30" r="9" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><path d="M108 28 L120 32 L108 37Z" fill="#facc15"/><circle cx="103" cy="27" r="2" fill="#451a03"/>';
+ if(kind==='eclipse')return M('eclipse',100,2,2.5,0)+M('star',38,30,.95,1)+M('star',162,30,.95,2)+M('moon',160,56,.75,0);
+ if(kind==='coralTop')return M('coral',100,14,1.9,0)+M('coral',52,30,1.15,1)+M('coral',148,30,1.15,2)+'<g transform="translate(58 2)"><path d="M-13 0 Q0-9 11 0 Q0 9-13 0Z" fill="#facc15"/><path d="M11 0 L19-7 L19 7Z" fill="#f59e0b"/><circle cx="-6" cy="-1.6" r="1.9" fill="#292524"/></g><g transform="translate(146 -4) scale(-1 1)"><path d="M-13 0 Q0-9 11 0 Q0 9-13 0Z" fill="#38bdf8"/><path d="M11 0 L19-7 L19 7Z" fill="#0284c7"/><circle cx="-6" cy="-1.6" r="1.9" fill="#292524"/></g>';
+ if(kind==='lavenderTop')return [-34,-17,0,17,34].map((a,j)=>'<g transform="translate(100 42) rotate('+a+') translate(0 -30) scale('+(j==2?1.7:1.35)+')">'+FR_MOTIF.lavender(p,j)+'</g>').join('')+'<path d="M84 40 Q100 50 116 40 L112 52 Q100 58 88 52Z" fill="#7c3aed"/>';
+ if(kind==='big')return '<circle cx="100" cy="8" r="25" fill="none" stroke="'+p[2]+'" stroke-width="2.4" stroke-dasharray="3 6" stroke-linecap="round"/>'+frMotifAt(motif,p,0,100,8,1.85);
+ if(kind==='bee')return '<ellipse cx="84" cy="-2" rx="15" ry="9" fill="rgba(224,242,254,.9)" transform="rotate(-28 84 -2)"/><ellipse cx="116" cy="-2" rx="15" ry="9" fill="rgba(224,242,254,.9)" transform="rotate(28 116 -2)"/><ellipse cx="100" cy="14" rx="21" ry="16" fill="#fbbf24" stroke="#92400e" stroke-width="2.4"/><path d="M90 0 Q86 14 90 28 M104-1 Q100 14 104 29" stroke="#292524" stroke-width="6" fill="none"/><circle cx="113" cy="9" r="2.6" fill="#292524"/><path d="M116 17 Q120 20 124 17" stroke="#292524" stroke-width="2" fill="none"/><path d="M80 14 L68 19 L80 24Z" fill="#292524"/>';
+ if(kind==='cloud')return '<g fill="#e2e8f0"><ellipse cx="72" cy="16" rx="29" ry="17"/><ellipse cx="104" cy="5" rx="33" ry="20"/><ellipse cx="134" cy="17" rx="27" ry="16"/></g>'+M('drop',72,44,.95,0)+M('drop',100,50,1.1,0)+M('drop',128,44,.95,0)+M('sun',158,2,.85,0);
+ return '';
+}
+/* قواعد سفلية */
+function frBase(kind,p){
+ const M=(m,x,y,s,i)=>frMotifAt(m,p,i||0,x,y,s);
+ if(kind==='dunes')return '<path d="M14 176 Q58 148 104 172 Q146 192 188 166 L188 196 Q100 214 14 196Z" fill="#d97706"/><path d="M22 188 Q74 164 122 184 Q156 196 184 182 L184 200 Q100 214 22 200Z" fill="#f59e0b"/><path d="M40 182 Q70 170 96 180 M112 190 Q140 180 162 186" stroke="#92400e" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+ if(kind==='waves'){const wf=['#f8fafc','#d97706'].includes(p[1])?p[3]:p[1];return '<path d="M16 178 Q38 162 60 178 Q82 194 104 178 Q126 162 148 178 Q170 194 186 180 L186 200 Q100 214 16 200Z" fill="'+wf+'" opacity=".92"/><path d="M24 188 Q46 174 68 188 Q90 202 112 188 Q134 174 156 188" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="168" r="4" fill="rgba(186,230,253,.9)"/><circle cx="156" cy="166" r="5" fill="rgba(186,230,253,.9)"/><circle cx="100" cy="162" r="3.4" fill="rgba(186,230,253,.9)"/>'}
+ if(kind==='grass')return [40,60,80,100,120,140,160].map((x,j)=>'<path d="M'+x+' 198 Q'+(x-5)+' '+(184+(j%3)*3)+' '+(x-8)+' '+(176+(j%2)*5)+' M'+x+' 198 Q'+(x+2)+' '+(182+(j%2)*4)+' '+(x+7)+' '+(174+(j%3)*4)+'" stroke="'+(j%2?'#166534':'#15803d')+'" stroke-width="3.6" fill="none" stroke-linecap="round"/>').join('');
+ if(kind==='petals')return M('blossom',44,172,.95,1)+M('blossom',156,172,.95,2)+M('blossom',100,188,1.1,0)+'<ellipse cx="70" cy="184" rx="8" ry="4.6" fill="#f9a8d4" transform="rotate(-24 70 184)"/><ellipse cx="132" cy="184" rx="8" ry="4.6" fill="#fbcfe8" transform="rotate(24 132 184)"/>';
+ if(kind==='leaves'){const gp=['#14532d','#22c55e','#bbf7d0','#16a34a'];return frMotifAt('leaf',gp,0,46,176,1)+frMotifAt('leaf',gp,1,154,176,1)+frMotifAt('mint',gp,0,100,190,1.05)}
+ if(kind==='mapleLeaves')return M('maple',44,174,.95,0)+M('maple',156,174,.95,1)+M('maple',100,190,1.05,2);
+ if(kind==='flowers')return M('flower',44,174,.95,0)+M('flower',156,174,.95,1)+M('flower',100,190,1.05,2);
+ if(kind==='stars')return M('star',42,170,.9,1)+M('star',158,170,.9,2)+M('star',100,190,1.05,0)+'<circle cx="70" cy="186" r="2.6" fill="#fff"/><circle cx="130" cy="186" r="2.6" fill="#fff"/>';
+ if(kind==='rain')return [48,72,96,120,144].map(x=>'<path d="M'+x+' 168 L'+(x-7)+' 190" stroke="#38bdf8" stroke-width="4.4" stroke-linecap="round"/>').join('')+M('bolt',100,182,.85,0);
+ if(kind==='shards')return p[1]==='#a855f7'?(M('crystal',48,176,.95,1)+M('crystal',152,176,.95,2)+M('crystal',100,188,1.1,0)):(M('gem',48,176,1,1)+M('gem',152,176,1,2)+M('gem',100,190,1.15,0));
+ if(kind==='corners')return '<path d="M14 150 L14 186 L50 186 M186 150 L186 186 L150 186" fill="none" stroke="#e879f9" stroke-width="5" stroke-linecap="round"/><path d="M24 160 L24 176 L40 176 M176 160 L176 176 L160 176" fill="none" stroke="#22d3ee" stroke-width="3.6" stroke-linecap="round"/>';
+ if(kind==='banner')return '<path d="M38 172 L162 172 L176 188 L162 204 L38 204 L24 188Z" fill="#b91c1c" stroke="#f59e0b" stroke-width="3"/><path d="M48 180 L152 180 M48 196 L152 196" stroke="#fde68a" stroke-width="2.4"/>'+M('gem',100,188,.8,0);
+ if(kind==='ribbons')return '<path d="M18 176 Q58 152 100 174 Q142 196 184 168" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" opacity=".8"/><path d="M26 192 Q66 170 106 190 Q144 206 178 186" fill="none" stroke="#a78bfa" stroke-width="7" stroke-linecap="round" opacity=".8"/>';
+ if(kind==='scales')return M('scale',46,176,1,0)+M('scale',100,190,1.1,1)+M('scale',154,176,1,2);
+ if(kind==='feathers')return M('feather',46,176,1,0)+M('feather',100,190,1.1,1)+M('feather',154,176,1,2);
+ if(kind==='honey')return '<path d="M30 172 Q100 156 170 172 L170 184 Q158 184 156 196 Q154 206 146 196 Q142 186 128 188 Q124 202 114 192 Q108 184 94 188 Q88 204 78 192 Q70 184 56 188 Q50 200 42 190 Q36 182 30 184Z" fill="#f59e0b" stroke="#92400e" stroke-width="2.4"/><path d="M44 176 Q100 164 156 176" stroke="#fde68a" stroke-width="3.4" fill="none"/>';
+ if(kind==='notes')return M('note',46,176,1,0)+M('note',154,176,1,1)+M('note',100,190,1.1,2);
+ if(kind==='coins')return [46,72,100,128,154].map((x,j)=>'<circle cx="'+x+'" cy="'+(j%2?188:180)+'" r="11" fill="#fbbf24" stroke="#92400e" stroke-width="2.4"/><text x="'+x+'" y="'+(j%2?193:185)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#92400e">$</text>').join('');
+ return '';
+}
+function newFrameSVG(fid){
+ const d=NEW_FRAMES[fid];if(!d)return '';
+ const p=[d[2],d[3],d[4],d[5]],motif=d[6],n=d[7],top=d[8],base=d[9],rar=d[1];
+ const C='cx="100" cy="100"',gid='nfg-'+fid.replace('frame-','');
+ let inner='<circle '+C+' r="84" fill="none" stroke="'+p[0]+'" stroke-width="11"/>'
+  +'<circle '+C+' r="84" fill="none" stroke="url(#'+gid+')" stroke-width="6"/>'
+  +'<circle '+C+' r="75" fill="none" stroke="'+p[2]+'" stroke-width="2.2"/>';
+ if(rar==='أسطوري')inner+='<circle '+C+' r="93" fill="none" stroke="'+p[3]+'" stroke-width="2.6" stroke-dasharray="2 7" stroke-linecap="round"/>'
+  +frRing(24,i=>'<circle cx="100" cy="4" r="'+(i%2?1.8:2.8)+'" fill="'+(i%2?'#fff':p[3])+'"/>');
+ else if(rar==='ملحمي')inner+=frRing(20,i=>'<circle cx="100" cy="6" r="2" fill="'+p[2]+'"/>');
+ /* زخارف الحلقة: الوجوه والمرساة والغيتار تبقى قائمة، الباقي يدور مع الحلقة بإزاحة نصف خطوة */
+ if(FR_FACE.includes(motif)){
+  inner+=[[32,62],[168,62],[32,138],[168,138]].map((q,i)=>frMotifAt(motif,p,i,q[0],q[1],1.05)).join('');
+ }else if(motif==='anchor'||motif==='guitar'){
+  inner+=[[16,100],[184,100],[100,184]].map((q,i)=>frMotifAt(motif,p,i,q[0],q[1],1.05)).join('')
+   +frRing(12,i=>'<circle cx="100" cy="15" r="2.6" fill="'+p[2]+'"/>');
+ }else{
+  inner+='<g transform="rotate('+(180/n)+' 100 100)">'
+   +frRing(n,i=>frMotifAt(motif,p,i,100,15,i%2?.88:1.08))+'</g>';
+ }
+ inner+=frBase(base,p);
+ if(top)inner+=frTopper(top,p,motif);
+ else inner+='<circle cx="100" cy="10" r="21" fill="'+p[0]+'" stroke="'+p[2]+'" stroke-width="2.6"/>'
+  +frMotifAt(motif,p,0,100,10,1.25);
+ const spark=(x,y,sc)=>'<path transform="translate('+x+' '+y+') scale('+sc+')" d="M0 -13 L3.2 -3.2 L13 0 L3.2 3.2 L0 13 L-3.2 3.2 L-13 0 L-3.2 -3.2Z" fill="#fff7d6" stroke="rgba(217,119,6,.65)"/>';
+ inner+='<circle '+C+' r="70" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.8"/>'
+  +spark(26,52,.8)+spark(174,52,.65)+spark(30,152,.6)+spark(170,152,.8);
+ return '<svg class="frsvg" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p[2]+'"/><stop offset=".55" stop-color="'+p[1]+'"/><stop offset="1" stop-color="'+p[0]+'"/></linearGradient></defs>'+inner+'</svg>';
+}
+function frameSVG(fid){if(typeof NEW_FRAMES!=='undefined'&&NEW_FRAMES[fid])return newFrameSVG(fid);
  const C='cx="100" cy="100"';
  const gem=(x,y,c,s)=>'<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><polygon points="0,-11 8,-3 0,13 -8,-3" fill="'+c+'" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/><polygon points="0,-11 8,-3 -8,-3" fill="rgba(255,255,255,.45)"/></g>';
  const crown=(x,y,s,c1,c2)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-24 10 L-28 -12 L-12 0 L0 -20 L12 0 L28 -12 L24 10 Z" fill="'+c1+'" stroke="'+c2+'" stroke-width="2.4" stroke-linejoin="round"/><rect x="-24" y="10" width="48" height="8" rx="3" fill="'+c2+'"/><circle cx="0" cy="-2" r="4.5" fill="#ef4444"/><circle cx="-15" cy="3" r="3.4" fill="#38bdf8"/><circle cx="15" cy="3" r="3.4" fill="#22c55e"/><circle cx="-28" cy="-14" r="3.6" fill="'+c1+'"/><circle cx="0" cy="-22" r="4" fill="'+c1+'"/><circle cx="28" cy="-14" r="3.6" fill="'+c1+'"/></g>';
@@ -1119,8 +1527,9 @@ function frameSVG(fid){
  return '<svg class="frsvg" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="frg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f6c453"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>'+inner+lux+'</svg>';
 }
 
+function frameRarityClass(fid){const it=(items||[]).find(i=>i.id===fid);const r=it?it.rarity:'';return r==='أسطوري'?' fr-legendary':r==='ملحمي'?' fr-epic':' fr-common'}
 function avatarHTML(u,small,big,fly,showFrame){const a=AV_ART[u.avatar]?u.avatar:'phoenix';
- return `<span class="avatar ${big?'big':small?'small':''}${showFrame?' frame-'+(u.frame||'frame-gold').replace('frame-',''):''}" data-av="${a}" title="اكبسني!"${fly?` onclick="event.stopPropagation();flyAvatar(this)"`:''}><img class="avart" src="${avSrc(a)}" alt="" loading="${big?'eager':'lazy'}" decoding="async">${showFrame?frameSVG(u.frame||'frame-gold'):''}</span>`}
+ return `<span class="avatar ${big?'big':small?'small':''}${showFrame?' frame-'+(u.frame||'frame-gold').replace('frame-','')+frameRarityClass(u.frame||'frame-gold'):''}" data-av="${a}" title="اكبسني!"${fly?` onclick="event.stopPropagation();flyAvatar(this)"`:''}><img class="avart" src="${avSrc(a)}" alt="" loading="${big?'eager':'lazy'}" decoding="async">${showFrame?frameSVG(u.frame||'frame-gold'):''}</span>`}
 function frameOnlyHTML(fid){return `<span class="frameonly" title="إطار">${frameSVG(fid)}</span>`}
 async function api(name,data,method){const r=await fetch('/api/'+name,{method:method||(data?'POST':'GET'),headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:data?JSON.stringify(data):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'خطأ');return j}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -1287,7 +1696,7 @@ function shopView(tab){clearInterval(poll);setSection('shop');if(tab)shopTab=tab
  const TABS=[['avatar','الأفاتارات','image','linear-gradient(145deg,#38bdf8,#1877f2)'],['frame','الإطارات','sparkles','linear-gradient(145deg,#a78bfa,#7c3aed)'],['title','الألقاب','crown','linear-gradient(145deg,#fbbf24,#b45309)'],['boost','مساعدات ومميزات','bolt','linear-gradient(145deg,#34d399,#047857)'],['pack','باقات النجوم','star','linear-gradient(145deg,#f472b6,#db2777)']];
  $('app').innerHTML=header()+`<div class="card"><h3>${ic('cart')} المتجر</h3><p class="muted">${ic('globe')} البلد: <b>${c?c.name:me.country}</b> • بعض العناصر بالنجوم وبعضها بالمال، وباقات النجوم عليها بونص.</p>
  <div class="shoptabs">${TABS.map(([t,n,icn,bg])=>`<button class="${shopTab===t?'gold':'alt'}" onclick="shopView('${t}')">${shopTabIcon(t)}${n}<small>${(t==='boost'?items.filter(i=>['boost','namecolor','sticker','profilebg'].includes(i.type)).length:items.filter(i=>i.type===t).length)} عنصر</small></button>`).join('')}</div>
- <div class="shop">${items.filter(i=>shopTab==='boost'?['boost','namecolor','sticker','profilebg'].includes(i.type):i.type===shopTab).sort((a,b)=>shopTab==='pack'?(a.eur||0)-(b.eur||0):shopTab==='boost'?(a.starPrice||0)-(b.starPrice||0):0).map(i=>{const has=owned.includes(i.id)||me.dev;const cnt=inventory[i.id]||0;const consum=['help-fifty','help-time','help-skip','help-second','boost-x2','wheel-extra','daily-retry'].includes(i.id);return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id},0,0,1):i.type==='frame'?frameOnlyHTML(i.id):itemIcon(i)}</div>
+ <div class="shop">${items.filter(i=>shopTab==='boost'?['boost','namecolor','sticker','profilebg'].includes(i.type):i.type===shopTab).sort((a,b)=>{const p=i=>i.excl==='stars'?((i.starPrice||Math.round((i.eur||0)*1000))/1000):(i.eur||0);return p(a)-p(b)}).map(i=>{const has=owned.includes(i.id)||me.dev;const cnt=inventory[i.id]||0;const consum=['help-fifty','help-time','help-skip','help-second','boost-x2','wheel-extra','daily-retry'].includes(i.id);return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id},0,0,1):i.type==='frame'?frameOnlyHTML(i.id):itemIcon(i)}</div>
  <b ${i.color?`style="color:${i.color}"`:''}>${i.name}</b><span class="rarity">${TYPE_IC[i.type]||''} • ${i.rarity}</span>${i.desc?`<div class="muted" style="font-size:12.5px;line-height:1.5">${i.desc}</div>`:''}${consum?`<div class="boostnote">عندك: ${cnt}${i.id==='boost-x2'&&inventory.boostActive?' • مفعّلة 🔥':''}</div>`:''}<div class="price">${i.starPrice?ic('star')+' '+i.starPrice+' نجمة':i.excl==='stars'?ic('star')+' '+i.price.stars+' نجمة':i.price.amount+' '+i.price.currency}</div>
  ${consum?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>${i.id==='boost-x2'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">فعّل المضاعفة 🔥</button>`:''}${i.id==='daily-retry'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">استخدمها الآن 📅</button>`:''}`:has?`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`:i.excl==='stars'?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`:`<button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button>`}</div>`}).join('')}</div>
  ${shopTab==='boost'?'<p class="muted" style="text-align:center">المساعدات تُستخدم باللعب الفردي والتحدي اليومي، مشان العدالة مع رفقاتك بالجماعي.</p>':''}
