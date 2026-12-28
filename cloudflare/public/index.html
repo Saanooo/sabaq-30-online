@@ -951,6 +951,30 @@ button>*{pointer-events:none}
 
 /* العنصر المجهّز حاليًا: زر أخضر واضح «مجهّز ✓» */
 button.equippedbtn{background:#22c55e!important;color:#fff!important;box-shadow:0 10px 22px rgba(34,197,94,.35)!important;border:1px solid rgba(255,255,255,.25)!important;font-weight:700}
+
+/* كمبيوتر: بطاقة اللعب/الإجابات بالنص تمامًا وأكبر، وبار سفلي داخل الشاشة بلا قص */
+.gamecard:not(.kidsmode) .opt{min-height:64px;font-size:16.5px}
+.gamecard:not(.kidsmode) .opt .letter{width:34px;height:34px;font-size:16px}
+@media(min-width:900px){
+ /* البطاقة متمركزة أفقيًا دائمًا (سؤال/كشف/نهاية)، أعرض من قبل ومتناسبة مع الشاشة */
+ #app>.card.gamecard{grid-column:2/12;justify-self:stretch;width:100%;max-width:100%;margin-inline:auto;padding:30px 38px!important}
+ /* الإجابات بعمودين متمركزين داخل البطاقة، وباقي العناصر بعرضها الكامل */
+ #app>.card.gamecard{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:4px;align-items:stretch}
+ #app>.card.gamecard>*:not(.opt){grid-column:1/-1;min-width:0}
+ #app>.card.gamecard>.opt{margin:6px 0;width:100%;min-width:0}
+ .gamecard .big{font-size:32px;line-height:1.5}
+ .gamecard:not(.kidsmode) .opt{min-height:78px;font-size:20px;font-weight:600;padding:18px 22px;border-radius:22px;gap:14px}
+ .gamecard:not(.kidsmode) .opt .letter{width:40px;height:40px;border-radius:13px;font-size:19px}
+ .gamecard.kidsmode .big{font-size:34px}
+ .gamecard.kidsmode .opt{min-height:88px;font-size:24px;padding:20px 22px}
+ .gamecard .pchip{font-size:14.5px;padding:5px 14px 5px 6px}
+ .gamecard .pchip .avatar{width:38px;height:38px}
+ .gamecard .turnbanner{font-size:21px}
+ .gamecard .chatmini button,.gamecard>button.alt{min-height:56px;font-size:17px}
+ /* البار السفلي: تمركز بالمارجن لا بالتحويل، بعرض المحتوى/الفوقاني، داخل الشاشة كاملًا */
+ .nav{left:0!important;right:0!important;inset-inline:0!important;margin-inline:auto!important;transform:none!important;width:min(1184px,calc(100vw - 56px))!important;max-width:calc(100vw - 56px)!important;box-sizing:border-box}
+ .nav button{min-width:0}
+}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
