@@ -1167,7 +1167,7 @@ function home(){clearInterval(poll);setSection('play');$('app').innerHTML=header
 <div class="row"><input id="code" placeholder="رمز الغرفة" inputmode="numeric" autocomplete="one-time-code" aria-label="رمز الغرفة"><button class="blue" onclick="joinRoom()">${ic('door','#fff')} انضمام</button></div>
 <button class="sharebtn" onclick="shareGame(this)">${ic('send','#fff')} شارك اللعبة / ادعُ رفقاتك</button>
 ${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')} العودة لغرفتي ${roomCode}</button>`:''}</div>
-<div class="card"><h3>${ic('trophy')} البطولة والجوائز</h3><div class="featgrid"><div class="feat" onclick="eventsView()">📅<b>التحدي اليومي</b><small>أسئلة اليوم ونجوم</small></div><div class="feat" onclick="eventsView()">🏆<b>بطولة الأسبوع</b><small>دوريات وصدارة</small></div><div class="feat" onclick="rewardsView()">🎡<b>عجلة الحظ</b><small>جوائز يومية</small></div><div class="feat" onclick="boardView()">💎<b>الدوريات</b><small>اصعد للماسي</small></div></div></div>
+<div class="card"><h3>${ic('trophy')} البطولة والجوائز</h3><div class="featgrid"><div class="feat" onclick="dailyView()">📅<b>التحدي اليومي</b><small>أسئلة اليوم ونجوم</small></div><div class="feat" onclick="tournamentView()">🏆<b>بطولة الأسبوع</b><small>دوريات وصدارة</small></div><div class="feat" onclick="rewardsView()">🎡<b>عجلة الحظ</b><small>جوائز يومية</small></div><div class="feat" onclick="boardView()">💎<b>الدوريات</b><small>اصعد للماسي</small></div></div></div>
 <div class="card"><h3>${ic('robot')} العب لحالك ضد الكمبيوتر 🤖</h3>
 <p class="muted">مباراة فردية كاملة ضد خصم كمبيوتر، اختر الصعوبة وكلما صعّبتها كبرت مكافأة الفوز. الأسئلة لا تتكرر عليك حتى تستنفد البنك كله.</p>
 <div class="modes">${[['easy','سهل 🌱','مكافأة +10'],['medium','متوسط ⚡','مكافأة +25'],['hard','صعب 🔥','مكافأة +50'],['pro','محترف 👑','مكافأة +100']].map(([d,n,b])=>`<div class="mode ${soloDiff===d?'on':''}" onclick="setDiff('${d}')">${n}<br><small class="muted">${b}</small></div>`).join('')}</div>
@@ -1383,17 +1383,17 @@ function eventsView(){clearInterval(poll);setSection('events');
  <div class="feat" onclick="boardView()">💎<b>الدوريات</b><small>برونزي • فضي • ذهبي • ماسي</small></div>
  </div></div>`;
  if(!hubCache)refreshHub().then(()=>{if(section==='events'&&document.body.innerText.includes('البطولة والدوريات والجوائز'))eventsView()})}
-async function dailyView(){clearInterval(poll);setSection('events');
+async function dailyView(){clearInterval(poll);setSection('events');window.scrollTo({top:0,left:0,behavior:'instant'});
  $('app').innerHTML=header()+'<div class="card"><h3>📅 التحدي اليومي</h3><p class="muted">عم نجيب أسئلة اليوم…</p></div>';
- try{dailyState=await api('daily');renderDaily()}catch(e){alert(e.message);eventsView()}}
+ try{dailyState=await api('daily');renderDaily()}catch(e){alert(e.message);home()}}
 function renderDaily(){const d=dailyState;let h=header(!d.done&&!!d.question)+'<div class="card'+(!d.done&&d.question?' gamecard':'')+'"><h3>📅 التحدي اليومي</h3>';
- if(d.done){h+=`<div class="big">خلصت تحدي اليوم ✅</div><p style="text-align:center">نتيجتك <b>${d.score}</b> نقطة • صح ${d.correct}/${d.total}</p>`;
+ if(d.done){h+=`<div class="big">خلصت تحدي اليوم ✅</div><p style="text-align:center">نتيجتك <b>${d.score}</b> نقطة • صح ${d.correct!==undefined?d.correct:Math.round(d.score/20)}/${d.total}</p>${inventory['daily-retry']?`<button class="gold" onclick="useBoost('daily-retry')">🔁 أعد التحدي اليومي (عندك ${inventory['daily-retry']})</button>`:''}`;
   if(d.standings&&d.standings.length)h+='<h3>🏅 أبطال اليوم</h3>'+d.standings.map((s,i)=>`<div class="score"><span class="who">${i+1}. ${avatarHTML(s,1)}${nameSpan(s)}</span><span class="pts">${s.score}</span></div>`).join('');
  }else if(d.question){h+=`<p class="muted">سؤال ${d.idx+1}/${d.total} • نقاطك ${d.score}</p>${d.question.visual&&(d.question.visual.kind==='flag'||d.question.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${esc(d.question.cat||'')}</div>`}${questionVisualHTML(d.question)}<div class="big">${esc(d.question.q)}</div>`;
   h+=helpBarHTML('daily');if(d.secondArmed)h+='<div class="boostnote">🛟 فرصة ثانية مفعّلة</div>';
   h+=d.question.options.map((o,i)=>`<button class="opt ${(d.removed||[]).includes(i)?'removed':''}" ${(d.removed||[]).includes(i)?'disabled':''} onclick="dailyAnswer(${i},this)"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]}">${['أ','ب','ج','د'][i]}</span>${esc(o)}</button>`).join('');
  }
- h+='<button class="alt" onclick="eventsView()">رجوع</button></div>';$('app').innerHTML=h}
+ h+='<button class="alt" onclick="home()">رجوع للرئيسية</button></div>';$('app').innerHTML=h}
 let dailyBusy=false;
 async function dailyAnswer(i,btn){if(dailyBusy)return;dailyBusy=true;btn.classList.add('sel');
  document.querySelectorAll('#app .opt').forEach(b=>b.disabled=true);
@@ -1405,7 +1405,7 @@ async function dailyAnswer(i,btn){if(dailyBusy)return;dailyBusy=true;btn.classLi
   if(j.finished){await loadMe();refreshHub()}
   renderDaily();
  }catch(e){alert(e.message)}dailyBusy=false}
-async function tournamentView(){clearInterval(poll);setSection('events');
+async function tournamentView(){clearInterval(poll);setSection('events');window.scrollTo({top:0,left:0,behavior:'instant'});
  $('app').innerHTML=header()+'<div class="card"><h3>🏆 بطولة الأسبوع</h3><p class="muted">عم نجيب الصدارة…</p></div>';
  try{const j=await api('tournament');hubCache=j.hub;
   $('app').innerHTML=header()+`<div class="card"><h3>🏆 بطولة الأسبوع</h3>
@@ -1413,17 +1413,17 @@ async function tournamentView(){clearInterval(poll);setSection('events');
   ${j.previousWinners.length?'<h3>👑 فائزو الأسبوع الماضي</h3>'+j.previousWinners.map((s,i)=>`<div class="score"><span class="who">${['🥇','🥈','🥉'][i]} ${avatarHTML(s,1)}${nameSpan(s)}</span><span class="pts">${s.weeklyPoints}</span></div>`).join(''):''}
   <h3>📊 صدارة هذا الأسبوع</h3>
   ${j.standings.length?j.standings.map((s,i)=>`<div class="score"><span class="who">${i+1}. ${avatarHTML(s,1)}${nameSpan(s)} <small>${s.league.icon} ${s.league.name}</small></span><span class="pts">${s.weeklyPoints} • ${s.wins} فوز</span></div>`).join(''):'<p class="muted">لسا ما حدا لعب هذا الأسبوع، كون أول بطل!</p>'}
-  <button class="alt" onclick="eventsView()">رجوع</button></div>`;
- }catch(e){alert(e.message);eventsView()}}
-function rewardsView(){clearInterval(poll);setSection('events');const h=hubCache;
- $('app').innerHTML=header()+`<div class="card" style="text-align:center"><h3 style="justify-content:center">🎁 جوائز يومية وعجلة حظ</h3>
- <p>سلسلة دخولك: <b>${h?h.loginStreak:0} يوم 🔥</b></p>
- <button class="gold" ${h&&h.loginClaimed?'disabled':''} onclick="claimLogin()">${h&&h.loginClaimed?'استلمت جائزة اليوم ✅':'استلم جائزة الدخول اليومية ⭐'}</button>
+  <button class="alt" onclick="home()">رجوع للرئيسية</button></div>`;
+ }catch(e){alert(e.message);home()}}
+function rewardsView(){clearInterval(poll);setSection('events');window.scrollTo({top:0,left:0,behavior:'instant'});const h=hubCache;
+ $('app').innerHTML=header()+`<div class="card" style="text-align:center"><h3 style="justify-content:center">🎡 عجلة الحظ</h3>
  <div class="wheel" id="wheel"></div>
- <button ${h&&h.wheelSpun?'disabled':''} onclick="spinWheel(this)">${h&&h.wheelSpun?(inventory['wheel-extra']?'دوّر لفة إضافية 🎡 (عندك '+inventory['wheel-extra']+')':'دوّرت اليوم، ارجع بكرا 🎡'):'دوّر عجلة الحظ 🎡'}</button>
+ <button class="gold" ${h&&h.wheelSpun&&!inventory['wheel-extra']?'disabled':''} onclick="spinWheel(this)">${h&&h.wheelSpun?(inventory['wheel-extra']?'دوّر لفة إضافية 🎡 (عندك '+inventory['wheel-extra']+')':'دوّرت اليوم، ارجع بكرا 🎡'):'دوّر عجلة الحظ 🎡'}</button>
  <p class="muted" id="wheelmsg"></p>
- <button class="alt" onclick="eventsView()">رجوع</button></div>`;
- if(!h)refreshHub().then(()=>{if(document.getElementById('wheel'))rewardsView()})}
+ <p>سلسلة دخولك: <b>${h?h.loginStreak:0} يوم 🔥</b></p>
+ <button ${h&&h.loginClaimed?'disabled':''} onclick="claimLogin()">${h&&h.loginClaimed?'استلمت جائزة اليوم ✅':'استلم جائزة الدخول اليومية ⭐'}</button>
+ <button class="alt" onclick="home()">رجوع للرئيسية</button></div>`;
+ refreshHub().then(n=>{if(n&&document.getElementById('wheel')&&!wheelBusy&&(JSON.stringify(n)!==JSON.stringify(h)))rewardsView()})}
 async function claimLogin(){try{const j=await api('claimlogin',{});hubCache=j.hub;await loadMe();alert('مبروك! +'+j.reward+' نجمة ⭐ سلسلتك '+j.streak+' يوم');rewardsView()}catch(e){alert(e.message)}}
 let wheelBusy=false;
 async function spinWheel(btn){if(wheelBusy)return;wheelBusy=true;btn.disabled=true;
