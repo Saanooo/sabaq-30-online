@@ -976,6 +976,96 @@ button.equippedbtn{background:#22c55e!important;color:#fff!important;box-shadow:
  .nav{left:0!important;right:0!important;inset-inline:0!important;margin-inline:auto!important;transform:none!important;width:min(1184px,calc(100vw - 56px))!important;max-width:calc(100vw - 56px)!important;box-sizing:border-box}
  .nav button{min-width:0}
 }
+
+/* ===== تناسق الرئيسية والملف والأصدقاء + أيقونات أطوار فلات ===== */
+.icwrap{box-shadow:none}
+.modeic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;flex:none;box-shadow:none}
+.modeic svg{width:22px;height:22px;display:block}
+.big .modeic{width:46px;height:46px;vertical-align:-12px;margin-inline-end:6px}.big .modeic svg{width:26px;height:26px}
+.homelayout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.homemain{display:grid;gap:14px;align-content:start;min-width:0}
+.homecard{margin:0!important;border-radius:22px;padding:18px}
+.homecard h3{margin:0 0 12px;font-size:17px}
+.homebanner h2{margin:0 0 4px;font-size:23px;font-weight:800}
+.homebanner p{margin:0 0 12px;color:#aeb9cc;font-size:14px}
+.homecard button{min-height:54px;border-radius:16px;margin:5px 0;font-size:16px;box-shadow:none}
+.homecard .row{gap:10px}.homecard .row input{min-height:54px;border-radius:16px;margin:5px 0;padding:12px 16px}
+.homecard .row button{flex:0 0 38%}
+.homecard .sharebtn{border-radius:16px!important;min-height:54px;padding:12px 18px!important;background:#16a34a!important;box-shadow:none!important}
+.homefeats{grid-template-columns:repeat(2,1fr);gap:10px}
+.homefeats .feat{min-height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:18px;padding:12px 6px}
+.homefeats .feat b{margin:2px 0 0;font-size:15px}.homefeats .feat small{font-size:12px}
+.featic{width:44px;height:44px}.featic svg{width:24px;height:24px}
+.diffmodes{grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.diffmodes .mode{min-height:64px;border-radius:18px;padding:8px 12px}
+.homecard .kidsages{gap:10px}.homecard .kidsages button{min-height:72px;border-radius:18px;box-shadow:none}
+.modelist{display:flex;flex-direction:column;gap:8px}
+.moderow{display:flex;align-items:center;gap:11px;min-height:50px;padding:5px 12px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(199,219,255,.12);font-weight:700;font-size:15px}
+.moderow .modeic{width:38px;height:38px}.moderow .modeic svg{width:21px;height:21px}
+.mode .modeic{width:40px;height:40px}
+/* الملف الشخصي: صورة أولًا ثم بوكسات صغيرة متناسقة */
+.profcard{margin:0 0 14px;border-radius:22px;padding:18px}
+.profcard h3{margin:0 0 10px;font-size:16.5px}
+.profcard p{margin:6px 0;font-size:13.5px}
+.profcard input,.profcard select{min-height:50px;border-radius:14px;margin:5px 0;padding:11px 14px;font-size:15px}
+.profcard button{min-height:50px;border-radius:14px;margin:5px 0;font-size:15px;box-shadow:none}
+.profhead .avatar.big{width:150px;height:150px;margin:18px 0 12px}
+.profhead .stats{gap:10px}.profhead .stat{border-radius:16px;padding:10px 4px;min-height:64px;display:flex;flex-direction:column;justify-content:center}
+.profpay .setrow{min-height:56px;border-radius:16px;padding:8px 12px;margin:7px 0;gap:10px}
+.profpay .setrow b{font-size:14.5px;display:flex;align-items:center;gap:8px}
+.profpay .setrow .muted{display:block;font-size:12px;margin-top:2px}
+.profpay .paylogo{min-height:30px;padding:3px 8px;border-radius:8px}
+.profpay .paylogo .payword{font-size:13px}
+.profpay .paylogo svg{max-height:20px;width:auto}
+.profpay button.paylink{width:auto;min-height:40px;padding:6px 18px;margin:0;flex:none}
+.profsettings{min-height:64px!important;padding:14px 20px!important;border-radius:22px!important;font-size:16.5px!important;box-shadow:none!important}
+.profsettings .profgear{width:44px;height:44px}.profsettings .profgear svg{width:26px;height:26px}
+@media(min-width:900px){
+ .homelayout{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 302px;gap:18px;align-items:start}
+ .homemain{gap:18px}.homecard{padding:22px}
+ .homemodes{position:sticky;top:104px}
+ .homefeats{grid-template-columns:repeat(3,1fr)}
+ .diffmodes{grid-template-columns:repeat(4,1fr)}
+ .homebanner h2{font-size:27px}
+ /* الملف: بوكسات متناسقة بعرض موحد متمركز */
+ #app>.profcard{grid-column:3/11}
+ #app>.profsettings{grid-column:3/11!important;min-height:68px!important;padding:16px 24px!important;font-size:17px!important}
+ .profsettings .profgear{width:46px;height:46px}.profsettings .profgear svg{width:27px;height:27px}
+ /* الأصدقاء: متمركزة وأكبر */
+ #app>.card.friendspage{grid-column:2/12;padding:28px 34px}
+ #app>.card:has(.bgs){grid-column:3/11}
+}
+.friendspage{border-radius:22px}
+
+/* خلفيات البوكسات من الإعدادات */
+.card{background:var(--boxbg,linear-gradient(155deg,rgba(35,47,71,.94),rgba(17,23,39,.98)))}
+.homebanner{background:var(--bannerbg,linear-gradient(125deg,#123a6e,#0e6e5c 55%,#7a5a14))}
+.profhead:not(.profbg-galaxy):not(.profbg-sunset){background:var(--bannerbg,linear-gradient(125deg,#123a6e,#0e6e5c 55%,#7a5a14))}
+.bgs .bgsw{min-height:72px;border-radius:18px}
+/* المتجر: بوكسات أصغر، 3 بكل صف، شكل طولي */
+.shop{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px;padding-top:4px}
+.shop .item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border-radius:18px;padding:10px 5px 9px;min-height:0}
+.shop .item:has(.frameonly){padding-top:16px}
+.shop .item .avatar{width:min(112px,96%);margin:2px auto 4px}
+.shop .item .icon{margin:6px auto 4px}
+.shop .item .flaticon{width:84px;height:84px}.shop .item .flaticon svg{width:44px;height:44px}
+.shop .frameonly{width:min(88px,86%);margin:10px auto 16px}
+.shop .item b{font-size:13px;line-height:1.3;margin-top:2px}
+.shop .item .rarity{font-size:10px;padding:2px 6px;margin:4px auto 2px}
+.shop .item .price{font-size:11.5px;padding:4px 3px;margin:6px 0 7px;border-radius:12px}
+.shop .item button{min-height:38px;font-size:12px;padding:6px 3px;border-radius:12px;margin-top:auto}
+.shop .item .muted{font-size:11px!important}
+@media(min-width:900px){
+ .shop{max-width:780px;margin-inline:auto;gap:14px}
+ .shop .item{min-height:0;padding:14px 10px 12px;border-radius:20px}
+ .shop .item .avatar{width:132px}
+ .shop .item .flaticon{width:84px;height:84px}.shop .item .flaticon svg{width:44px;height:44px}
+ .shop .frameonly{width:88px}
+ .shop .item b{font-size:15px}
+ .shop .item .rarity{font-size:11px}
+ .shop .item .price{font-size:13px;padding:6px}
+ .shop .item button{min-height:44px;font-size:13.5px}
+}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
@@ -1105,8 +1195,9 @@ treasuremap:'M2.5 4.5L9 2.5l6 2 6.5-2v17L15 21.5l-6-2-6.5 2zM11 9.5l1.6 1.6 1.6-
 const ICON_COLORS={play:'#22c55e',users:'#1877f2',cart:'#ff7a45',trophy:'#f5b301',gear:'#9aa3b2',star:'#ffc531',bell:'#f5b301',bulb:'#f5b301',gavel:'#a06a3b',image:'#2f8cff',check:'#22c55e',list:'#8b5cf6',quote:'#ec4899',scroll:'#d97706',target:'#ef4444',sparkles:'#f59e0b',door:'#22c55e',key:'#f5b301',crown:'#ffc531',medal:'#f5b301',globe:'#2f8cff',music:'#ec4899',sound:'#2f8cff',palette:'#8b5cf6',gamepad:'#22c55e',flag:'#ef4444',clock:'#f5b301',flask:'#06b6d4',bank:'#d97706',leaf:'#22c55e',brush:'#ec4899',dice:'#8b5cf6'};
 function ic(name,color){return `<svg class="icn" viewBox="0 0 24 24" fill="${color||ICON_COLORS[name]||'#fff'}" aria-hidden="true"><path fill-rule="evenodd" d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg>`}
 function icWrap(name,bg){return `<span class="icwrap" style="background:${bg||'linear-gradient(145deg,#3b82f6,#1877f2)'}"><svg viewBox="0 0 24 24" fill="#fff"><path fill-rule="evenodd" d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg></span>`}
-const MODE_STYLE={know:['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'],auction:['gavel','linear-gradient(145deg,#c47b4a,#8a4b2a)'],bell:['bell','linear-gradient(145deg,#ffc531,#ff7a45)'],picture:['image','linear-gradient(145deg,#38bdf8,#1877f2)'],tf:['check','linear-gradient(145deg,#4ade80,#16a34a)'],order:['list','linear-gradient(145deg,#a78bfa,#7c3aed)'],quote:['quote','linear-gradient(145deg,#f472b6,#db2777)'],proverb:['scroll','linear-gradient(145deg,#fbbf24,#d97706)'],category:['target','linear-gradient(145deg,#f87171,#dc2626)'],flags:['flag','linear-gradient(145deg,#38bdf8,#2563eb)'],kids:['sparkles','linear-gradient(145deg,#f472b6,#38bdf8)'],deen:['moon','linear-gradient(145deg,#10b981,#065f46)'],golden:['sparkles','linear-gradient(145deg,#fde047,#f59e0b)']};
-function modeIcon(m){const s=MODE_STYLE[m]||['dice','linear-gradient(145deg,#a78bfa,#7c3aed)'];return icWrap(s[0],s[1])}
+const MODE_STYLE={know:['bulb','#f5b301'],bell:['bell','#ff7a45'],picture:['image','#38bdf8'],tf:['check','#4ade80'],order:['list','#a78bfa'],quote:['quote','#f472b6'],proverb:['scroll','#fbbf24'],category:['target','#f87171'],flags:['flag','#60a5fa'],kids:['sparkles','#f9a8d4'],deen:['moon','#34d399'],golden:['star','#fde047']};
+function flatIc(name,color,cls){return `<span class="modeic ${cls||''}" style="background:${color}26;color:${color}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg></span>`}
+function modeIcon(m){const s=MODE_STYLE[m]||['dice','#a78bfa'];return flatIc(s[0],s[1])}
 const CAT_STYLE={'العقول الصغيرة':['sparkles','linear-gradient(145deg,#f472b6,#38bdf8)'],'جغرافيا':['globe','linear-gradient(145deg,#38bdf8,#1877f2)'],'علوم':['flask','linear-gradient(145deg,#22d3ee,#0891b2)'],'تاريخ':['bank','linear-gradient(145deg,#fbbf24,#d97706)'],'طبيعة':['leaf','linear-gradient(145deg,#4ade80,#16a34a)'],'دين وقرآن':['moon','linear-gradient(145deg,#10b981,#065f46)']};
 function catIcon(c){const s=CAT_STYLE[c]||['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'];return icWrap(s[0],s[1])}
 
@@ -1119,7 +1210,7 @@ const ITEM_STYLE={
  'title-encyclopedia':['book','linear-gradient(145deg,#2dd4bf,#0f766e)'],
  'title-hunter':['target','linear-gradient(145deg,#f87171,#991b1b)'],
  'title-nightstar':['moon','linear-gradient(145deg,#818cf8,#312e81)'],
- 'title-auction':['gavel','linear-gradient(145deg,#d97706,#78350f)'],
+ 'title-auction':['target','linear-gradient(145deg,#f87171,#991b1b)'],
  'title-bell':['bell','linear-gradient(145deg,#facc15,#ea580c)'],
  'title-comet':['comet','linear-gradient(145deg,#e879f9,#7e22ce)'],
  'title-sage':['owl','linear-gradient(145deg,#a78bfa,#4c1d95)'],
@@ -1252,29 +1343,29 @@ const ITEM_STYLE={
  'frame-guitar':['music','linear-gradient(145deg,#fde68a,#b45309)'],
  'frame-rain':['wave2','linear-gradient(145deg,#bae6fd,#38bdf8)'],
 };
-const TITLE_ICON={'كامل اليوم':'check','العقل الماسي':'gem','ملك المعلومات':'crown','سريع البديهة':'bolt','أسطورة الثلاثين':'trophy','عقل الموسوعة':'book','صيّاد الأسئلة':'target','نجم السهرة':'moon','بطل المزاد':'gavel','ملك الجرس':'bell','المذنّب الذهبي':'comet','حكيم الثلاثين':'owl','عقل العنقاء':'phoenix','سرّ أبو الهول':'sphinx','مجرّة العقول':'galaxy','عرش العبقرية':'throne','العقل اللانهائي':'infinity','فارس المعرفة':'knighthelm','قنّاص الإجابات':'crosshair','بوصلة الحكمة':'compass','خيميائي الأفكار':'potion','رائد المجرات':'rocket','سيّد الخرائط':'mappin','حارس الكنز':'chest','نسر السرعة':'eagle','ذئب الأسئلة':'wolfhead','تنين الذاكرة':'dragonhead','ملكة الشطرنج':'chessqueen','مهندس العقول':'brain','مايسترو المعلومات':'maestro','صقر الأعلام':'falcon','أسد الساحة':'lionhead','حوت المعرفة':'whale','منارة العقل':'lighthouse','نجم الصباح':'sunrise','هلال الحكمة':'crescentstar','وردة الذكاء':'tulip','فراشة الأفكار':'butterfly','نحلة المعرفة':'bee','سلحفاة الصبر':'turtleicon','أرنب السرعة':'rabbit','باندا الهدوء':'panda','قطّ الفضول':'cat','غزال الرشاقة':'deer','حصان السباق':'horse','سفينة الأسئلة':'ship','قطار الأفكار':'train','طائرة الورق':'kite','مظلة الحظ':'umbrella','قطعة الأحجية':'puzzle','المحقق الذكي':'magnifier','منبّه السرعة':'alarm','صافرة الانطلاق':'whistle','وسام الشرف':'rosette','شمعة المعرفة':'candle','مصباح الأمنيات':'genielamp','قبعة التخرج':'gradcap','نظارة الحكيم':'glasses','ريشة الكاتب':'feather','قلم الحكمة':'pennib','دفتر الملاحظات':'notebook','خريطة الكنز':'treasuremap'};
+const TITLE_ICON={'كامل اليوم':'check','العقل الماسي':'gem','ملك المعلومات':'crown','سريع البديهة':'bolt','أسطورة الثلاثين':'trophy','عقل الموسوعة':'book','صيّاد الأسئلة':'target','نجم السهرة':'moon','بطل التحدي':'target','ملك الجرس':'bell','المذنّب الذهبي':'comet','حكيم الثلاثين':'owl','عقل العنقاء':'phoenix','سرّ أبو الهول':'sphinx','مجرّة العقول':'galaxy','عرش العبقرية':'throne','العقل اللانهائي':'infinity','فارس المعرفة':'knighthelm','قنّاص الإجابات':'crosshair','بوصلة الحكمة':'compass','خيميائي الأفكار':'potion','رائد المجرات':'rocket','سيّد الخرائط':'mappin','حارس الكنز':'chest','نسر السرعة':'eagle','ذئب الأسئلة':'wolfhead','تنين الذاكرة':'dragonhead','ملكة الشطرنج':'chessqueen','مهندس العقول':'brain','مايسترو المعلومات':'maestro','صقر الأعلام':'falcon','أسد الساحة':'lionhead','حوت المعرفة':'whale','منارة العقل':'lighthouse','نجم الصباح':'sunrise','هلال الحكمة':'crescentstar','وردة الذكاء':'tulip','فراشة الأفكار':'butterfly','نحلة المعرفة':'bee','سلحفاة الصبر':'turtleicon','أرنب السرعة':'rabbit','باندا الهدوء':'panda','قطّ الفضول':'cat','غزال الرشاقة':'deer','حصان السباق':'horse','سفينة الأسئلة':'ship','قطار الأفكار':'train','طائرة الورق':'kite','مظلة الحظ':'umbrella','قطعة الأحجية':'puzzle','المحقق الذكي':'magnifier','منبّه السرعة':'alarm','صافرة الانطلاق':'whistle','وسام الشرف':'rosette','شمعة المعرفة':'candle','مصباح الأمنيات':'genielamp','قبعة التخرج':'gradcap','نظارة الحكيم':'glasses','ريشة الكاتب':'feather','قلم الحكمة':'pennib','دفتر الملاحظات':'notebook','خريطة الكنز':'treasuremap'};
 function flatHexA(hex,a){const n=parseInt(hex.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
 function itemIcon(i){const s=ITEM_STYLE[i.id]||['medal','linear-gradient(145deg,#fbbf24,#d97706)'];const c=String(s[1]).match(/#[0-9a-f]{6}/gi)||['#fbbf24','#d97706'];const fg=c[c.length-1];const rar=i.rarity==='أسطوري'?' rar-legendary':i.rarity==='ملحمي'?' rar-epic':'';return '<span class="icon"><span class="flaticon'+rar+'" style="background:'+flatHexA(c[0],.20)+'"><svg viewBox="0 0 24 24" fill="'+fg+'"><path fill-rule="evenodd" d="'+(ICON_PATHS[s[0]]||ICON_PATHS.star)+'"/></svg></span></span>'}
 const AV_ICON={phoenix:['flame','#ff8a3d'],dragon:['flame','#4ade80'],lion:['crown','#ffc531'],wolf:['paw','#a8b6c8'],falcon:['wing','#7dd3fc'],knight:['shield','#c0c8d8'],astronaut:['helmet','#e8eef7'],emperor:['crown','#ffd54d'],robot:['robot','#7dd3fc'],gold:['frame','#ffc531'],fire:['flame','#ff5722'],ice:['snow','#7dd3fc']};
-const MODE_IC={know:'🧠',auction:'🔨',bell:'🔔',picture:'🖼️',tf:'✔️',order:'🔢',quote:'💬',proverb:'📜',category:'🎯',golden:'🌟',deen:'🕌',flags:'🚩'};
+const MODE_IC={know:'🧠',bell:'🔔',picture:'🖼️',tf:'✔️',order:'🔢',quote:'💬',proverb:'📜',category:'🎯',golden:'🌟',deen:'🕌',flags:'🚩'};
 const CAT_IC={'جغرافيا':'🌍','علوم':'🔬','تاريخ':'🏛️','طبيعة':'🌿','دين وقرآن':'🕌'};
 /* الإعدادات: صوت الخلفية والمؤثرات والخلفية، محفوظة على الجهاز */
 const BGS=[
- {id:'emerald',name:'زمردي ليلي',css:'linear-gradient(160deg,#0b1d24,#0a1420 55%,#0d1b18)'},
- {id:'ocean',name:'كحلي عميق',css:'linear-gradient(160deg,#0d1834,#0a0f1e 55%,#0b1a2e)'},
- {id:'violet',name:'بنفسجي ليلي',css:'linear-gradient(160deg,#1b1433,#0d1024 55%,#17102c)'},
- {id:'sunset',name:'غروب داكن',css:'linear-gradient(160deg,#24162b,#10101f 55%,#2a1a1d)'},
- {id:'rose',name:'وردي ليلي',css:'linear-gradient(160deg,#261426,#100f22 55%,#21131f)'},
- {id:'night',name:'رمادي ليلي',css:'linear-gradient(160deg,#151a26,#0b0f18 55%,#121722)'},
- {id:'sand',name:'ذهبي ليلي',css:'linear-gradient(160deg,#211b10,#100f1c 55%,#1c170e)'},
- {id:'forest',name:'غابة ليلية',css:'linear-gradient(160deg,#0c211c,#0a121e 55%,#0d1d17)'},
- {id:'berry',name:'ليلكي داكن',css:'linear-gradient(160deg,#1d1736,#0c1022 55%,#19122e)'}];
+ {id:'emerald',box:'linear-gradient(155deg,rgba(16,64,54,.92),rgba(13,32,44,.96) 58%,rgba(10,24,32,.98))',banner:'linear-gradient(125deg,#0e4a5a,#0e6e5c 55%,#7a5a14)',name:'زمردي ليلي',css:'linear-gradient(160deg,#0b1d24,#0a1420 55%,#0d1b18)'},
+ {id:'ocean',box:'linear-gradient(155deg,rgba(24,48,92,.92),rgba(16,28,54,.96) 58%,rgba(10,18,36,.98))',banner:'linear-gradient(125deg,#123a6e,#155e9e 55%,#0e6e5c)',name:'كحلي عميق',css:'linear-gradient(160deg,#0d1834,#0a0f1e 55%,#0b1a2e)'},
+ {id:'violet',box:'linear-gradient(155deg,rgba(58,38,104,.92),rgba(30,24,64,.96) 58%,rgba(18,16,40,.98))',banner:'linear-gradient(125deg,#3b2a7a,#6d28d9 55%,#155e9e)',name:'بنفسجي ليلي',css:'linear-gradient(160deg,#1b1433,#0d1024 55%,#17102c)'},
+ {id:'sunset',box:'linear-gradient(155deg,rgba(84,42,62,.92),rgba(42,28,58,.96) 58%,rgba(24,18,38,.98))',banner:'linear-gradient(125deg,#7a2a4a,#c2410c 55%,#7a5a14)',name:'غروب داكن',css:'linear-gradient(160deg,#24162b,#10101f 55%,#2a1a1d)'},
+ {id:'rose',box:'linear-gradient(155deg,rgba(84,32,72,.92),rgba(44,24,58,.96) 58%,rgba(26,16,40,.98))',banner:'linear-gradient(125deg,#831843,#db2777 55%,#6d28d9)',name:'وردي ليلي',css:'linear-gradient(160deg,#261426,#100f22 55%,#21131f)'},
+ {id:'night',box:'linear-gradient(155deg,rgba(44,54,74,.92),rgba(28,36,52,.96) 58%,rgba(16,22,34,.98))',banner:'linear-gradient(125deg,#334155,#155e9e 55%,#0e6e5c)',name:'رمادي ليلي',css:'linear-gradient(160deg,#151a26,#0b0f18 55%,#121722)'},
+ {id:'sand',box:'linear-gradient(155deg,rgba(76,60,28,.92),rgba(44,36,30,.96) 58%,rgba(26,22,20,.98))',banner:'linear-gradient(125deg,#7a5a14,#b7791f 55%,#0e6e5c)',name:'ذهبي ليلي',css:'linear-gradient(160deg,#211b10,#100f1c 55%,#1c170e)'},
+ {id:'forest',box:'linear-gradient(155deg,rgba(20,70,52,.92),rgba(16,42,40,.96) 58%,rgba(10,26,28,.98))',banner:'linear-gradient(125deg,#14532d,#15803d 55%,#0e4a5a)',name:'غابة ليلية',css:'linear-gradient(160deg,#0c211c,#0a121e 55%,#0d1d17)'},
+ {id:'berry',box:'linear-gradient(155deg,rgba(62,44,110,.92),rgba(36,28,72,.96) 58%,rgba(20,18,44,.98))',banner:'linear-gradient(125deg,#4c1d95,#9333ea 55%,#db2777)',name:'ليلكي داكن',css:'linear-gradient(160deg,#1d1736,#0c1022 55%,#19122e)'}];
 let settings={music:true,sfx:true,autoBg:true,bg:'emerald'};
 try{Object.assign(settings,JSON.parse(localStorage.getItem('s30settings')||'{}'))}catch(e){}
 function saveSettings(){localStorage.setItem('s30settings',JSON.stringify(settings))}
 let themeIdx=0;
-function applyTheme(){let list=BGS;let i=BGS.findIndex(b=>b.id===settings.bg);if(i<0)i=0;
- document.body.style.background=settings.autoBg?list[(i+themeIdx)%list.length].css:list[i].css}
+function applyTheme(){let list=BGS;let i=BGS.findIndex(b=>b.id===settings.bg);if(i<0)i=0;const b=settings.autoBg?list[(i+themeIdx)%list.length]:list[i];
+ document.body.style.background=b.css;document.documentElement.style.setProperty('--boxbg',b.box);document.documentElement.style.setProperty('--bannerbg',b.banner)}
 setInterval(()=>{if(settings.autoBg){themeIdx++;applyTheme()}},25000);
 function setSection(s){const changed=section!==s;section=s;applyTheme();if(changed){const a=$('app');if(a){a.classList.remove('page-in');void a.offsetWidth;a.classList.add('page-in')}}}
 /* صوت مولّد بالمتصفح: موسيقى خلفية هادئة + مؤثرات، تبدأ بعد أول تفاعل */
@@ -1751,7 +1842,7 @@ function questionVisualHTML(q){const v=q&&q.visual;if(!v)return'';
  return `<div class="qvisual"><div class="qvfallback"><span class="qvglyph">${glyph}</span><span>${label}</span></div><img src="${src}" ${srcset?`srcset="${srcset}" sizes="262px"`:''} alt="" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" style="object-position:${pos}" onload="this.classList.add('on')" onerror="this.remove()"></div>${credit}`}
 
 async function boot(){applyTheme();if(token){try{await loadMe();return home()}catch{token='';localStorage.removeItem('s30token')}}loginView()}
-async function loadMe(){const j=await api('me');me=j.user;account=j.account||null;items=j.items;owned=j.owned;inventory=j.inventory||{};countries=j.countries;modesList=j.modes}
+async function loadMe(){const j=await api('me');me=j.user;account=j.account||null;items=j.items;owned=j.owned;inventory=j.inventory||{};countries=j.countries;modesList=(j.modes||[]).filter(m=>m[0]!=='auction')}
 function loginView(){setSection('login');renderNav();$('app').innerHTML=`<div class="hero"><div class="herologo">${ic('clock','#fff')}</div><div class="big">MindRace – سباق العقول</div><p>معلومات متنوعة بلا رياضة • العب مع أصدقائك أونلاين</p></div>
 <div class="card"><h3>${ic('wave')} أهلًا بك</h3>
 <input id="username" placeholder="اسم المستخدم" autocomplete="username" aria-label="اسم المستخدم"><input id="password" type="password" placeholder="كلمة السر" autocomplete="current-password" aria-label="كلمة السر">
@@ -1777,18 +1868,22 @@ async function shareGame(btn){const url='https://sabaq-30-online.hassanalasali3.
  if(navigator.share){try{await navigator.share({title:'MindRace – سباق العقول',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}
  if(btn){const old=btn.innerHTML;btn.innerHTML=ok?'✅ اننسخ! الصقه وابعته لرفقاتك':'انسخ الرابط: '+url;setTimeout(()=>{btn.innerHTML=old},2600)}}
-function home(){clearInterval(poll);setSection('play');$('app').innerHTML=header()+`<div class="banner"><h2>${ic('clock','#fff')} MindRace – سباق العقول</h2><p>معلومات متنوعة بلا رياضة، العب مع أصدقائك أونلاين من لاعبين إلى 4</p>
+function home(){clearInterval(poll);setSection('play');const feats=[['clock','#60a5fa','التحدي اليومي','أسئلة اليوم ونجوم','dailyView()'],['trophy','#f5b301','بطولة الأسبوع','دوريات وصدارة','tournamentView()'],['dice','#f472b6','عجلة الحظ','جوائز يومية','rewardsView()'],['gem','#a78bfa','الدوريات','اصعد للماسي','boardView()'],['medal','#4ade80','الجوائز الحصرية','تُربح باللعب بس','awardsView()'],['users','#38bdf8','الأصدقاء','ادعُ رفقاتك والعبوا','friendsView()']];
+$('app').innerHTML=header()+`<div class="homelayout"><div class="homemain">
+<section class="card homecard homebanner"><h2>${ic('clock','#ffd978')} MindRace – سباق العقول</h2><p>معلومات متنوعة بلا رياضة، العب مع أصدقائك أونلاين من لاعبين إلى 4</p>
 <button class="gold" onclick="createRoom()">${ic('plus','#3a2700')} إنشاء غرفة جديدة</button>
 <div class="row"><input id="code" placeholder="رمز الغرفة" inputmode="numeric" autocomplete="one-time-code" aria-label="رمز الغرفة"><button class="blue" onclick="joinRoom()">${ic('door','#fff')} انضمام</button></div>
 <button class="sharebtn" onclick="shareGame(this)">${ic('send','#fff')} شارك اللعبة / ادعُ رفقاتك</button>
-${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')} العودة لغرفتي ${roomCode}</button>`:''}</div>
-<div class="card"><h3>${ic('trophy')} البطولة والجوائز</h3><div class="featgrid"><div class="feat" onclick="dailyView()">📅<b>التحدي اليومي</b><small>أسئلة اليوم ونجوم</small></div><div class="feat" onclick="tournamentView()">🏆<b>بطولة الأسبوع</b><small>دوريات وصدارة</small></div><div class="feat" onclick="rewardsView()">🎡<b>عجلة الحظ</b><small>جوائز يومية</small></div><div class="feat" onclick="boardView()">💎<b>الدوريات</b><small>اصعد للماسي</small></div><div class="feat" onclick="awardsView()">🎖️<b>الجوائز الحصرية</b><small>تُربح باللعب بس</small></div></div></div>
-<div class="card"><h3>${ic('robot')} العب لحالك ضد الكمبيوتر 🤖</h3>
+${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')} العودة لغرفتي ${roomCode}</button>`:''}</section>
+<section class="card homecard"><h3>${ic('trophy')} البطولة والجوائز</h3><div class="featgrid homefeats">${feats.map(([i,c,n,d,f])=>`<div class="feat" onclick="${f}">${flatIc(i,c,'featic')}<b>${n}</b><small>${d}</small></div>`).join('')}</div></section>
+<section class="card homecard"><h3>${ic('robot')} العب لحالك ضد الكمبيوتر</h3>
 <p class="muted">مباراة فردية كاملة ضد خصم كمبيوتر، اختر الصعوبة وكلما صعّبتها كبرت مكافأة الفوز. الأسئلة لا تتكرر عليك حتى تستنفد البنك كله.</p>
-<div class="modes">${[['easy','سهل 🌱','مكافأة +10'],['medium','متوسط ⚡','مكافأة +25'],['hard','صعب 🔥','مكافأة +50'],['pro','محترف 👑','مكافأة +100']].map(([d,n,b])=>`<div class="mode ${soloDiff===d?'on':''}" onclick="setDiff('${d}')">${n}<br><small class="muted">${b}</small></div>`).join('')}</div>
-<button class="gold" onclick="soloRoom()">${ic('robot','#3a2700')} العب لحالك ضد الكمبيوتر 🤖</button></div>
-<div class="card kidscard"><h3>${ic('sparkles','#f472b6')} العقول الصغيرة</h3><p class="muted">أسئلة سهلة ومبهجة لتقوية عقول الصغار: ألوان وحيوانات وأرقام وحروف… بلا وقت وبلا ضغط، يفكّر الطفل على مهله 🌈</p><div class="kidsages"><button style="background:linear-gradient(145deg,#f472b6,#db2777)" onclick="kidsRoom('5-7')"><span class="kico">🌸</span><span class="kage"><bdi dir="ltr">5-7</bdi> سنوات</span></button><button style="background:linear-gradient(145deg,#38bdf8,#2563eb)" onclick="kidsRoom('8-10')"><span class="kico">🚀</span><span class="kage"><bdi dir="ltr">8-10</bdi> سنوات</span></button><button style="background:linear-gradient(145deg,#4ade80,#16a34a)" onclick="kidsRoom('11-12')"><span class="kico">🏆</span><span class="kage"><bdi dir="ltr">11-12</bdi> سنة</span></button></div></div>
-<div class="card"><h3>${ic('flag')} أطوار اللعب</h3><div class="modes">${modesList.map(([m,n])=>`<div class="mode">${modeIcon(m)}${n}</div>`).join('')}</div></div>`}
+<div class="modes diffmodes">${[['easy','سهل','مكافأة +10','#4ade80'],['medium','متوسط','مكافأة +25','#38bdf8'],['hard','صعب','مكافأة +50','#ff7a45'],['pro','محترف','مكافأة +100','#f5b301']].map(([d,n,b,c])=>`<div class="mode ${soloDiff===d?'on':''}" onclick="setDiff('${d}')">${flatIc('bolt',c)}<span>${n}<br><small class="muted">${b}</small></span></div>`).join('')}</div>
+<button class="gold" onclick="soloRoom()">${ic('robot','#3a2700')} العب لحالك ضد الكمبيوتر</button></section>
+<section class="card homecard kidscard"><h3>${flatIc('sparkles','#f472b6')} العقول الصغيرة</h3><p class="muted">أسئلة سهلة ومبهجة لتقوية عقول الصغار: ألوان وحيوانات وأرقام وحروف… بلا وقت وبلا ضغط، يفكّر الطفل على مهله</p><div class="kidsages"><button style="background:#db2777" onclick="kidsRoom('5-7')"><span class="kico">🌸</span><span class="kage"><bdi dir="ltr">5-7</bdi> سنوات</span></button><button style="background:#2563eb" onclick="kidsRoom('8-10')"><span class="kico">🚀</span><span class="kage"><bdi dir="ltr">8-10</bdi> سنوات</span></button><button style="background:#16a34a" onclick="kidsRoom('11-12')"><span class="kico">🏆</span><span class="kage"><bdi dir="ltr">11-12</bdi> سنة</span></button></div></section>
+</div>
+<aside class="card homecard homemodes"><h3>${ic('flag')} أطوار اللعب</h3><div class="modelist">${modesList.map(([m,n])=>`<div class="moderow">${modeIcon(m)}<span>${n}</span></div>`).join('')}</div></aside>
+</div>`}
 async function createRoom(){const j=await api('createroom',{});enterRoom(j.code)}
 function setDiff(d){soloDiff=d;localStorage.setItem('s30diff',d);home()}
 async function kidsRoom(age){try{const j=await api('solo',{difficulty:'easy',modes:['kids'],kidsAge:age});enterRoom(j.code)}catch(e){alert(e.message)}}
@@ -1826,18 +1921,12 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
    if(st.mode==='know'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)}</div><div class="thintimer ${left<=3?'low':''}"><div data-tbar="10" style="width:${Math.min(100,left/10*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext="know">${left} ثوانٍ • 3 أخطاء وتخرج</div>`}
    else if(st.mode==='kids'){h+=`<div class="big">${modeIcon(st.mode)} سؤال ${st.round+1}</div><p style="text-align:center" class="muted">🌈 فكّر على مهلك، ما في وقت ولا عجلة</p>`}
    else if(st.mode==='bell'||st.mode==='tf'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div>`}
-   else{const total=st.mode==='auction'&&!st.auctionPicking?12:30;h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div><div class="thintimer ${left<=5?'low':''}"><div data-tbar="${total}" style="width:${Math.min(100,left/total*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext>${left} ثوانٍ</div>`}
+   else{const total=30;h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div><div class="thintimer ${left<=5?'low':''}"><div data-tbar="${total}" style="width:${Math.min(100,left/total*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext>${left} ثوانٍ</div>`}
    const q=st.question||{};
    if(st.phase==='pickcat'){h+='<p><b>اختر فئتك لنقاط مضاعفة:</b></p>'+['جغرافيا','علوم','تاريخ','طبيعة','دين وقرآن','حساب'].map(c=>`<button class="opt catbtn ${pendingAns&&pendingAns.choice===c?'sel':''}" ${pendingAns?'disabled':''} onclick="answer('${c}',this)">${catIcon(c)}${c}</button>`).join('')+(pendingAns?'<p style="text-align:center"><b>تم تسجيل اختيارك ✓</b></p>':'')}
    else if(st.phase==='reveal'){if(st.mode==='know'&&st.reveal?.knowWinner){const kw=ps.find(p=>p.id===st.reveal.knowWinner);h+=`<div class="big">${ic('trophy')} الفائز: ${esc(kw?kw.name:'')}</div><p style="text-align:center"><b>+30 نقطة</b> راحت للفائز 🏆</p>`}else if(st.mode==='kids'){const mine=st.answers&&st.answers[me.id];h+=`<div class="kidscheer">${mine&&mine.choice===st.reveal?.answer?'🌟 أحسنت يا بطل! 🎉':'💪 محاولة حلوة! الإجابة الصحيحة: '+esc(st.reveal?.correctText||'')}</div>`}
      else h+=`<div class="big">${ic('check','#4ade80')} الإجابة: ${esc(st.reveal?.correctText||'')}</div>`}
-   else if(st.mode==='auction'){
-     const maxBid=Math.min(10,(q.options||[]).length||10),mine=st.bidder===me.id,passedMe=st.passed&&st.passed[me.id];
-     h+=`<div class="big">${esc(q.q)}</div><div class="bidhero"><span class="bidnum" key="${st.currentBid}">${st.currentBid}</span><div class="bidwho">${st.bidder?(mine?'🔥 أنت الأعلى!':'الأعلى: '+esc((ps.find(p=>p.id===st.bidder)||{}).name||'')):'ابدأ المزايدة!'}</div></div>`;
-     if(!st.auctionPicking){h+=`<div class="bidbtns">${[1,2,5].map(d=>`<button class="${d===1?'gold':d===2?'blue':''}" ${mine||passedMe||st.currentBid+d>maxBid?'disabled':''} onclick="bid(${st.currentBid+d})">+${d}<br><small>زايد ${st.currentBid+d}</small></button>`).join('')}</div><button class="alt" ${passedMe?'disabled':''} onclick="bidPass()">${passedMe?'انسحبت':'🏳️ انسحاب'}</button>`}
-     else if(st.bidder===me.id){h+='<p><b>اختر إجاباتك:</b></p>'+q.options.map(o=>`<button class="opt ${pickSel.includes(o)?'sel':''}" ${pendingPicks?'disabled':''} onclick="togglePick('${esc(o)}')">${pickSel.includes(o)?ic('check','#4ade80'):''}${esc(o)}</button>`).join('')+`<button ${pendingPicks?'disabled':''} onclick="submitPicks()">${ic('check','#fff')} ${pendingPicks?'تم الإرسال ✓':'تأكيد ('+pickSel.length+'/'+st.currentBid+')'}</button>`}
-     else h+='<p class="muted">'+ic('hourglass')+' الفائز بالمزاد يختار إجاباته…</p>';
-   }else if(st.mode==='know'){
+   else if(st.mode==='know'){
      const turnP=ps.find(p=>p.id===st.knowTurn),myTurn=st.knowTurn===me.id,fl=st.phase==='knowflash'?st.knowFlash:null;
      h+=`<div class="turnbanner">${fl?(fl.correct?'✅ صح!':'❌ خطأ'):(pendingAns?'تم تسجيل إجابتك ✓':myTurn?'🎯 دورك! جاوب بسرعة':'⏳ دور '+esc(turnP?turnP.name:''))}</div>`;
      if(fl)h+=`<div class="${fl.correct?'flashok':'flashbad'}">${fl.timeout?'انتهى الوقت! ':''}الإجابة الصحيحة: ${esc(fl.correctText)}${!fl.correct?' • أخطاء: '+fl.errors+'/3':''}</div>`;
@@ -1860,7 +1949,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
      if(myChoice!==undefined)h+='<p style="text-align:center"><b>تم تسجيل إجابتك ✓ بانتظار البقية…</b></p>';
    }
  }
- if(st.solo&&st.phase==='question'&&!['auction','order','kids'].includes(st.mode))h+=helpBarHTML('room');
+ if(st.solo&&st.phase==='question'&&!['order','kids'].includes(st.mode))h+=helpBarHTML('room');
  h+=chatHTML(st,playing);
  h+='<button class="alt" onclick="leaveRoom()">'+ic('door')+' مغادرة الغرفة</button>'+(playing?`<div class="roomtiny">رمز الغرفة ${room.code}</div>`:'')+'</div>';
  const chatVal=$('chatinput')?$('chatinput').value:'';const chatFocus=document.activeElement&&document.activeElement.id==='chatinput';
@@ -1876,10 +1965,6 @@ async function answer(choice,btn){const key=room?qKey(room.state):'';if(pendingA
  try{const j=await api('answer',{code:roomCode,choice});if(j.retry){pendingAns=null;lastRoomSig='';alert('غلط! بس عندك فرصة ثانية 🛟 جاوب مرة تانية');loadRoom();return}if(j.flash){sfx(j.flash.correct?'good':'buzz');if(navigator.vibrate)navigator.vibrate(j.flash.correct?40:[60,40,60])}}catch(e){pendingAns=null;lastRoomSig='';if(room)renderRoom(true);alert(e.message);return}loadRoom()}
 async function buzz(btn){if(pendingBuzz)return;pendingBuzz=true;if(btn){btn.disabled=true;btn.innerHTML='كبست الجرس! ✓'}sfx('buzz');if(navigator.vibrate)navigator.vibrate(30);
  try{await api('buzz',{code:roomCode})}catch(e){pendingBuzz=false;lastRoomSig=''}loadRoom()}
-async function bid(n){optimisticBid={amount:n,until:Date.now()+2000};if(room&&room.state){room.state.currentBid=n;room.state.bidder=me.id;room.state.deadline=Date.now()+serverOffset+12000;renderRoom(true)}sfx('buzz');if(navigator.vibrate)navigator.vibrate(30);try{const j=await api('bid',{code:roomCode,amount:n});if(room&&room.state){room.state.currentBid=j.currentBid;room.state.bidder=j.bidder;room.state.passed=j.passed;room.state.auctionPicking=j.auctionPicking;room.state.deadline=j.deadline;room.serverNow=j.serverNow;renderRoom()}}catch(e){}loadRoom()}
-async function bidPass(){sfx('click');try{await api('bid',{code:roomCode,pass:true})}catch(e){}loadRoom()}
-function togglePick(o){if(pendingPicks)return;pickSel=pickSel.includes(o)?pickSel.filter(x=>x!==o):[...pickSel,o];sfx('click');renderRoom(true)}
-async function submitPicks(){if(pendingPicks)return;pendingPicks=true;renderRoom(true);sfx('click');try{await api('picks',{code:roomCode,picks:pickSel,done:true});pickSel=[]}catch(e){pendingPicks=false;alert(e.message)}loadRoom()}
 function toggleOrder(o){if(pendingAns)return;orderSel=orderSel.includes(o)?orderSel.filter(x=>x!==o):[...orderSel,o];sfx('click');renderRoom(true)}
 async function submitOrder(btn){const sel=[...orderSel];orderSel=[];await answer(sel,btn)}
 async function leaveRoom(){if(voiceOn)await toggleVoice();await api('leave',{code:roomCode});roomCode='';localStorage.removeItem('s30room');home()}
@@ -1939,7 +2024,7 @@ async function changePassword(){if($('newpass').value!==$('newpass2').value)retu
 function payLinkInfo(m){alert(m+': الربط غير متاح بعد لأن الدفع الحقيقي غير مفعّل ولم يُربط حساب تاجر. لا تُدخل رقم بطاقتك في اللعبة؛ عند التفعيل سيتم الربط عبر صفحة مزوّد الدفع الآمنة.')}
 function savePayPref(){payPref=$('paypref').value;localStorage.setItem('s30paypref',payPref);alert('طريقتك المفضلة: '+payPref+' (تُستخدم عند تفعيل الدفع)')}
 function profileView(){clearInterval(poll);setSection('profile');const prog=Math.min(100,(me.points%500)/5);const _ti=items.find(i=>i.id===me.title);const myTitle=_ti&&_ti.type==='title'?_ti.name:(/^[a-z0-9-]+$/i.test(me.title||'')||!me.title?'لاعب جديد':me.title);
- $('app').innerHTML=header()+`<div class="card ${me.profileBg==='bg-galaxy'?'profbg-galaxy':me.profileBg==='bg-sunset'?'profbg-sunset':''}" style="text-align:center"><h3 style="justify-content:center">${ic('user')} ملفي</h3>${avatarHTML(me,0,1,1,1)}<div class="muted" style="margin-top:6px">👆 اكبس أفاتارك وشوفه يطلع من الإطار!</div>
+ $('app').innerHTML=header()+`<div class="card profcard profhead ${me.profileBg==='bg-galaxy'?'profbg-galaxy':me.profileBg==='bg-sunset'?'profbg-sunset':''}" style="text-align:center"><h3 style="justify-content:center">${ic('user')} ملفي</h3>${avatarHTML(me,0,1,1,1)}<div class="muted" style="margin-top:6px">👆 اكبس أفاتارك وشوفه يطلع من الإطار!</div>
  <div class="pname" style="margin-top:10px;${me.nameColor?'color:'+me.nameColor:''}">${esc(me.name)} ${me.dev?'<span class="badge">المطوّر</span>':''}</div>
  <div class="ptitle">${ic(TITLE_ICON[myTitle]||'medal')} ${esc(myTitle)} • مستوى ${me.level}</div>
  <div class="lvlbar"><div style="width:${prog}%"></div></div><div class="muted">${me.points%500}/500 نقطة للمستوى التالي</div>
@@ -1948,21 +2033,21 @@ function profileView(){clearInterval(poll);setSection('profile');const prog=Math
  <div class="stat"><div class="v">${ic('gamepad')} ${me.games}</div><div class="k">مباراة</div></div>
  <div class="stat"><div class="v">${ic('medal')} ${me.wins}</div><div class="k">فوز</div></div></div></div>
  
- <div class="card"><h3>${ic('user')} الحساب والاسم المستعار</h3>
+ <div class="card profcard"><h3>${ic('user')} الحساب والاسم المستعار</h3>
  <p class="muted">الاسم الظاهر للاعبين في كل مكان هو اسمك المستعار فقط. إيميلك أو رقمك لا يظهر أبدًا للآخرين.</p>
  ${account&&account.nicknameIsDefault?'<p><b>اختر اسمك المستعار حتى يظهر بدل «لاعب»:</b></p>':''}
  <label class="muted">الاسم المستعار (nickname)</label>
  <input id="nickname" maxlength="24" value="${esc(me.name)}" placeholder="مثال: حسن" autocomplete="nickname" aria-label="الاسم المستعار">
  <button onclick="saveNickname()">${ic('save','#fff')} حفظ الاسم المستعار</button></div>
- <div class="card"><h3>${ic('key')} الأمان وكلمة السر</h3>
+ <div class="card profcard"><h3>${ic('key')} الأمان وكلمة السر</h3>
  <input id="curpass" type="password" placeholder="كلمة السر الحالية" autocomplete="current-password" aria-label="كلمة السر الحالية">
  <input id="newpass" type="password" placeholder="كلمة السر الجديدة (6 أحرف على الأقل)" autocomplete="new-password" aria-label="كلمة السر الجديدة">
  <input id="newpass2" type="password" placeholder="تأكيد كلمة السر الجديدة" autocomplete="new-password" aria-label="تأكيد كلمة السر الجديدة">
  <button onclick="changePassword()">${ic('key','#fff')} تغيير كلمة السر</button>
  <p class="muted">عند تغييرها تُسجَّل الخروج من الجلسات الأخرى وتبقى جلستك الحالية.</p></div>
- <div class="card"><h3>${ic('cart')} طرق الدفع والبطاقات</h3>
+ <div class="card profcard profpay"><h3>${ic('cart')} طرق الدفع والبطاقات</h3>
  <p class="muted">الدفع الحقيقي غير مفعّل بعد، لأنه لم يُربط حساب تاجر (PayPal/Stripe) باللعبة. لا تُدخل رقم بطاقتك هنا أبدًا: اللعبة لا تخزّن أرقام بطاقات خام، وعند تفعيل الدفع سيكون الربط والدفع عبر صفحة مزوّد الدفع الآمنة فقط.</p>
- ${['Visa','Mastercard','PayPal','Google Pay','Apple Pay'].map(m=>`<div class="setrow"><div><b>${payLogo(m)} ${m}</b><span class="muted">غير مربوطة • تُفعّل مع حساب التاجر</span></div><button class="alt" style="width:auto;min-height:44px;padding:8px 16px" onclick="payLinkInfo('${m}')">ربط</button></div>`).join('')}
+ ${['Visa','Mastercard','PayPal','Google Pay','Apple Pay'].map(m=>`<div class="setrow"><div><b>${payLogo(m)} ${m}</b><span class="muted">غير مربوطة • تُفعّل مع حساب التاجر</span></div><button class="alt paylink" onclick="payLinkInfo('${m}')">ربط</button></div>`).join('')}
  <label class="muted">طريقة الدفع المفضلة عند التفعيل</label>
  <select id="paypref">${['Visa','Mastercard','PayPal','Google Pay','Apple Pay'].map(m=>`<option ${payPref===m?'selected':''}>${m}</option>`).join('')}</select>
  <button class="alt" onclick="savePayPref()">${ic('save')} حفظ الطريقة المفضلة</button>
@@ -1984,13 +2069,13 @@ function toggleSetting(key){settings[key]=!settings[key];saveSettings();
  if(key==='music'){settings[key]?startMusic():stopMusic()}
  if(key==='autoBg'){themeIdx=0;applyTheme()}
  settingsView()}
-function pickBg(id){settings.bg=id;themeIdx=0;saveSettings();applyTheme();settingsView()}
+function pickBg(id){settings.bg=id;settings.autoBg=false;themeIdx=0;saveSettings();applyTheme();settingsView()}
 function settingsView(){clearInterval(poll);setSection('settings');
  $('app').innerHTML=header()+`<div class="card"><h3>${ic('gear')} الإعدادات</h3>
  <div class="setrow"><div><b>${ic('music')} صوت الخلفية</b><span class="muted">موسيقى هادئة داخل اللعبة، ألغِها متى شئت</span></div>${switchHTML('music')}</div>
  <div class="setrow"><div><b>${ic('sound')} المؤثرات الصوتية</b><span class="muted">أصوات الأزرار والإجابات والجرس</span></div>${switchHTML('sfx')}</div>
  <div class="setrow"><div><b>${ic('palette')} خلفية متغيرة تلقائيًا</b><span class="muted">تتبدل الخلفية بهدوء كل فترة</span></div>${switchHTML('autoBg')}</div>
- <h3>${ic('image')} صورة الخلفية</h3><div class="bgs">${BGS.map(b=>`<div class="bgsw ${settings.bg===b.id?'on':''}" style="background:${b.css}" onclick="pickBg('${b.id}')">${b.name}</div>`).join('')}</div>
+ <h3>${ic('image')} خلفية البوكسات والواجهة</h3><p class="muted">اختر خلفية جاهزة وتنطبق فورًا على كل البوكسات والواجهة، وتنحفظ على جهازك.</p><div class="bgs">${BGS.map(b=>`<div class="bgsw ${settings.bg===b.id?'on':''}" style="background:${b.css}" onclick="pickBg('${b.id}')">${b.name}</div>`).join('')}</div>
  <label class="muted">${ic('globe')} البلد</label><select id="pcountry">${countries.map(c=>`<option value="${c.code}" ${c.code===me.country?'selected':''}>${c.name}</option>`).join('')}</select>
  <button onclick="setCountry()">${ic('save','#fff')} حفظ البلد</button>
  <h3>${ic('tools')} وضع المطوّر</h3>${me.dev?'<p>مفعّل، كل شيء مفتوح لك مجانًا</p>':'<input id="devcode" placeholder="كود المطوّر"><button class="gold" onclick="devMode()">'+ic('key','#3a2700')+' تفعيل</button>'}
