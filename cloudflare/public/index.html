@@ -1228,9 +1228,9 @@ button.equippedbtn svg{fill:#151c2e!important}
 .homebanner button:hover{background:rgba(8,20,40,.42)!important}
 .homebanner .row input{background:rgba(8,20,40,.38);border-color:rgba(255,255,255,.38);color:#fff}
 .homebanner .row input::placeholder{color:rgba(226,242,255,.78)}
-/* كبسات الرئيسية المطلوبة: إنشاء/ضد الكمبيوتر/شطرنج أخضر، انضمام أصفر */
-button.homegreen{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
-button.homegreen:hover{background:#15803d!important}
+/* كبسات الرئيسية المطلوبة: إنشاء/ضد الكمبيوتر/شطرنج كحلي غامق، انضمام أصفر */
+button.homegreen{background:#102a4d!important;border-color:#102a4d!important;color:#fff!important}
+button.homegreen:hover{background:#0b1f3d!important}
 button.homeyellow{background:#facc15!important;border-color:#facc15!important;color:#3a2700!important}
 button.homeyellow:hover{background:#eab308!important}
 /* أزرار أعمار العقول الصغيرة: رجوع ألوانها متل ما كانت ملونة */
@@ -1242,6 +1242,98 @@ button.homeyellow:hover{background:#eab308!important}
 .kidsages button:nth-child(3):hover{background:#15803d!important}
 .kidsages button.gold{border-color:#fff!important;box-shadow:0 0 0 2px rgba(255,255,255,.85) inset!important}
 .kidsages .kico .flatic{background:rgba(255,255,255,.22)!important;color:#fff!important}
+
+/* الخلفية العامة بيضاء: بطاقات ونصوص واضحة فوق الأبيض، مع بقاء الألوان الخاصة المطلوبة */
+:root{--bg:#fff;--surface:#f8fafc;--surface2:#eef2f7;--surface3:#e2e8f0;--card:#f8fafc;--card2:#eef2f7;--ink:#172033;--muted:#5b6779;--primary:#2563eb;--primary-dark:#1d4ed8;--primary-container:#dbeafe;--accent:#16a34a;--accent-container:#dcfce7;--accent2:#b45309;--gold:#d97706;--line:#d7dee8;--outline:#aebdd0;--danger:#dc2626;--danger-container:#fee2e2;--blue:#2563eb;--shadow-1:0 8px 24px rgba(15,23,42,.08);--shadow-2:0 14px 36px rgba(15,23,42,.12);--shadow-3:0 20px 48px rgba(15,23,42,.16)}
+html{color-scheme:light;background:#fff!important}
+body{background:#fff!important;color:var(--ink)!important}
+body::before{background:none!important}
+::selection{background:#bfdbfe;color:#172033}
+.card:not(.homebanner),.homecard:not(.homebanner),.profcard,.friendspage,.settingscard,.boardcard,.gamecard,.chesscard,.kidscard{background:#f8fafc!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:var(--shadow-1)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.card h3,.big,.hero,.pname,.chessnames,.chesshead{color:var(--ink)!important}
+.muted,.hero p,.ptitle,.feat small,.profsettings small,.leagueprog .lpfoot,.roomtiny,.mode small,.shop .item .price .muted{color:var(--muted)!important}
+.banner:not(.homebanner){background:linear-gradient(125deg,#dbeafe,#dcfce7 58%,#fef3c7)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow-1)!important}
+.banner:not(.homebanner) p{color:#3f4c61!important}
+.topbar{background:rgba(255,255,255,.96)!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:var(--shadow-2)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav{background:rgba(255,255,255,.97)!important;border-color:var(--line)!important;box-shadow:0 -10px 30px rgba(15,23,42,.12)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav button{color:#526174!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.nav button:hover{background:#eef2f7!important}
+.nav button.on{color:#1d4ed8!important}
+.nav button.on .navic{background:#dbeafe!important;color:#1d4ed8!important;box-shadow:none!important}
+.gearbtn,.curchip{background:#eef2f7!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:none!important}
+.gearbtn:hover,.curchip:hover,.profilepill:hover{background:#e2e8f0!important}
+.profilepill{color:var(--ink)!important}
+.profilepill .nm{color:var(--ink)!important}
+.profilepill .lvlnum{background:#fef3c7!important;color:#92400e!important}
+.profilepill .lvlbar,.lvlbar,.thintimer,.awbar,.leagueprog .lpbar{background:#dbe3ee!important}
+.profilepill .lvlpct,.profilepill .toptitle{color:#b45309!important}
+.plusbtn,.curchip .plusmini{background:#dbeafe!important;border:1px solid #bfdbfe!important;color:#1d4ed8!important;box-shadow:none!important}
+input,select{background:#fff!important;border:1px solid var(--outline)!important;color:var(--ink)!important;box-shadow:none!important}
+input::placeholder{color:#718096!important}
+input:focus,select:focus{border-color:#2563eb!important;box-shadow:0 0 0 3px rgba(37,99,235,.16)!important}
+select option{background:#fff!important;color:var(--ink)!important}
+label.muted{color:#3f4c61!important}
+button:not(.chsq):not(.homegreen):not(.homeyellow),button.gold,button.blue,button.alt,.sharebtn,.friendspage .sharebtn,.shareiconbtn,.bellbtn,.chessside button,.quickchat button,.leaguetabs button,.shoptabs button,.mode,.opt{background:#e8eef6!important;color:var(--ink)!important;border:1px solid #cbd5e1!important;box-shadow:none!important}
+button:not(.chsq):not(.homegreen):not(.homeyellow):hover,.mode:hover,.opt:hover{background:#dbe5f1!important;box-shadow:none!important;filter:none!important}
+button:disabled{background:#e5e9f0!important;color:#7a8698!important;border-color:#d7dee8!important;box-shadow:none!important}
+.mode.on,.opt.sel,.shoptabs button.gold,.leaguetabs button.gold{background:#dbeafe!important;border-color:#60a5fa!important;color:#1e3a8a!important}
+.mode.on small{color:#315ca8!important}
+.opt.correct{border-color:#22c55e!important;background:#dcfce7!important;color:#166534!important}
+.opt.wrong{border-color:#f87171!important;background:#fee2e2!important;color:#991b1b!important}
+button.equippedbtn,button.equippedbtn:disabled{background:#dcfce7!important;color:#166534!important;border-color:#86efac!important;box-shadow:none!important;opacity:1!important}
+button.equippedbtn svg{fill:#166534!important}
+.letter{background:#fff!important;color:var(--ink)!important;border:1px solid #cbd5e1;box-shadow:none!important}
+.mode,.opt,.moderow,.feat,.item,.shop .item,.score,.stat,.setrow,.award,.leagueprog,.pchip,.chatmsg,.pay,.profsettings{background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:0 4px 14px rgba(15,23,42,.05)!important}
+.shop .item:hover,.item:hover{border-color:#aebdd0!important;box-shadow:0 10px 24px rgba(15,23,42,.10)!important}
+.shoptabs{background:#eef2f7!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.score .pts{background:#eef2f7!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+.score.turn,.pchip.turn{border-color:#60a5fa!important;background:#eff6ff!important;box-shadow:0 0 0 1px #60a5fa!important}
+.turnbanner,.chessside .turnbanner{background:#dbeafe!important;border:1px solid #93c5fd!important;color:#1e3a8a!important;box-shadow:none!important}
+.flashok{color:#15803d!important}.flashbad{color:#dc2626!important}
+.roomcode{color:var(--muted)!important}.roomcode b{color:#1d4ed8!important;background:#dbeafe!important}
+.rarity,.shop .item .rarity{background:#dcfce7!important;border:1px solid #86efac!important;color:#166534!important}
+.price,.shop .item .price{background:#fffbeb!important;border:1px solid #fcd34d!important;color:#92400e!important}
+.badge{background:#fef3c7!important;border:1px solid #f59e0b!important;color:#92400e!important}
+.passbadge{background:#fee2e2!important;color:#991b1b!important}
+.avatar{background:linear-gradient(150deg,#dbeafe,#e0e7ff)!important;color:#1d4ed8!important}
+.frameonly:before{background:radial-gradient(circle at 35% 28%,#fff,#e2e8f0 68%)!important;box-shadow:inset 0 0 0 1px #cbd5e1,0 10px 24px rgba(15,23,42,.14)!important}
+.award .awlock{border-color:#fff!important}
+.chatbox{border-top-color:var(--line)!important}
+.chatmsg.mine{background:#2563eb!important;color:#fff!important}
+.chatmsg b{color:#b45309!important}.chatmsg.mine b{color:#bfdbfe!important}
+.teamscore .t0{background:#dbeafe!important;color:#1e3a8a!important}.teamscore .t1{background:#fee2e2!important;color:#991b1b!important}
+.boostnote{color:#15803d!important}
+.qvisual{background:radial-gradient(circle at 35% 28%,#eff6ff,#dbeafe 72%)!important;border-color:#f59e0b!important;box-shadow:0 0 0 6px rgba(245,158,11,.14),0 18px 40px rgba(15,23,42,.16)!important}
+.qvisual .qvfallback{color:#315ca8!important}
+.kidscheer{background:linear-gradient(150deg,#fef3c7,#fce7f3,#dbeafe)!important;border-color:#f59e0b!important;color:#172033!important;text-shadow:none!important;box-shadow:var(--shadow-1)!important}
+.modalcard{background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:var(--shadow-3)!important}
+.skeleton{background:linear-gradient(100deg,#e8edf3 40%,#f8fafc 50%,#e8edf3 60%)!important;background-size:200% 100%!important;border:1px solid var(--line)!important}
+.empty .icwrap{background:#eef2f7!important;border:1px solid var(--line)!important}
+.switch{background:#cbd5e1!important;border:1px solid #aebdd0!important;box-shadow:none!important}
+.switch.on{background:#16a34a!important}
+.micbtn.on{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
+.profsettings .profgear{background:#fef3c7!important}
+.payrow .pay{border-color:var(--line)!important}
+.infobtn{background:#eef2f7!important;border:1px solid var(--line)!important;color:#315ca8!important}
+/* إعادة تثبيت الألوان الخاصة بعد ضبط الأبيض */
+.homebanner{background:linear-gradient(125deg,#124a8a 0%,#0f7fc0 55%,#0e9e7a 100%)!important;border:1px solid rgba(168,216,255,.45)!important;color:#fff!important;box-shadow:0 18px 42px rgba(10,80,140,.28)!important}
+.homebanner h2{color:#fff!important}.homebanner p{color:rgba(238,248,255,.94)!important}
+.homebanner button{background:rgba(8,20,40,.30)!important;border-color:rgba(255,255,255,.42)!important;color:#fff!important}
+.homebanner button:hover{background:rgba(8,20,40,.42)!important}
+.homebanner .row input{background:rgba(8,20,40,.38)!important;border-color:rgba(255,255,255,.42)!important;color:#fff!important}
+.homebanner .row input::placeholder{color:rgba(226,242,255,.82)!important}
+button.homegreen{background:#102a4d!important;border-color:#102a4d!important;color:#fff!important}
+button.homegreen:hover{background:#0b1f3d!important}
+button.homeyellow{background:#facc15!important;border-color:#facc15!important;color:#3a2700!important}
+button.homeyellow:hover{background:#eab308!important}
+.kidsages button:nth-child(1){background:#db2777!important;border-color:#db2777!important;color:#fff!important}
+.kidsages button:nth-child(2){background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+.kidsages button:nth-child(3){background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+.kidsages button:nth-child(1):hover{background:#be185d!important}
+.kidsages button:nth-child(2):hover{background:#1d4ed8!important}
+.kidsages button:nth-child(3):hover{background:#15803d!important}
+.kidsages button.gold{border-color:#fff!important;box-shadow:0 0 0 2px rgba(23,32,51,.75) inset!important;color:#fff!important}
+.kidsages .kico .flatic{background:rgba(255,255,255,.24)!important;color:#fff!important}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
