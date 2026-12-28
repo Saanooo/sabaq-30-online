@@ -1195,13 +1195,25 @@ button.equippedbtn{background:#22c55e!important;color:#fff!important;box-shadow:
  .chessnames{margin:4px 2px;min-height:22px}
 }
 
-/* أزرق البطاقة العلوية على كل البطاقات + تدرّجات من الإعدادات */
+/* التدرّج على خلفيات البطاقات بس، مو على الأزرار/البوكسات الداخلية */
 .card,.homebanner,.profhead:not(.profbg-galaxy):not(.profbg-sunset),.modalcard,.topbar,.nav{background:var(--boxbg,linear-gradient(125deg,#124a8a,#0f7fc0 55%,#0e9e7a))}
 .card .muted,.homebanner p{color:rgba(235,245,255,.82)}
-.feat,.moderow,.mode,.opt,.score,.setrow,.stat,.item,.shop .item,.award,.profilepill,.curchip,.profsettings{background:var(--tilebg,linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.07)),linear-gradient(125deg,#124a8a,#0f7fc0 55%,#0e9e7a));border-color:rgba(255,255,255,.28)}
+.feat,.moderow,.mode,.opt,.score,.setrow,.stat,.item,.shop .item,.award,.profsettings{border-color:rgba(255,255,255,.35);color:#fff}
+.feat:nth-child(10n+1),.moderow:nth-child(10n+1),.mode:nth-child(10n+1),.opt:nth-child(10n+1),.score:nth-child(10n+1),.setrow:nth-child(10n+1),.stat:nth-child(10n+1),.item:nth-child(10n+1),.shop .item:nth-child(10n+1),.award:nth-child(10n+1),.profsettings:nth-child(10n+1){background:#db2777}
+.feat:nth-child(10n+2),.moderow:nth-child(10n+2),.mode:nth-child(10n+2),.opt:nth-child(10n+2),.score:nth-child(10n+2),.setrow:nth-child(10n+2),.stat:nth-child(10n+2),.item:nth-child(10n+2),.shop .item:nth-child(10n+2),.award:nth-child(10n+2),.profsettings:nth-child(10n+2){background:#2563eb}
+.feat:nth-child(10n+3),.moderow:nth-child(10n+3),.mode:nth-child(10n+3),.opt:nth-child(10n+3),.score:nth-child(10n+3),.setrow:nth-child(10n+3),.stat:nth-child(10n+3),.item:nth-child(10n+3),.shop .item:nth-child(10n+3),.award:nth-child(10n+3),.profsettings:nth-child(10n+3){background:#16a34a}
+.feat:nth-child(10n+4),.moderow:nth-child(10n+4),.mode:nth-child(10n+4),.opt:nth-child(10n+4),.score:nth-child(10n+4),.setrow:nth-child(10n+4),.stat:nth-child(10n+4),.item:nth-child(10n+4),.shop .item:nth-child(10n+4),.award:nth-child(10n+4),.profsettings:nth-child(10n+4){background:#ea580c}
+.feat:nth-child(10n+5),.moderow:nth-child(10n+5),.mode:nth-child(10n+5),.opt:nth-child(10n+5),.score:nth-child(10n+5),.setrow:nth-child(10n+5),.stat:nth-child(10n+5),.item:nth-child(10n+5),.shop .item:nth-child(10n+5),.award:nth-child(10n+5),.profsettings:nth-child(10n+5){background:#7c3aed}
+.feat:nth-child(10n+6),.moderow:nth-child(10n+6),.mode:nth-child(10n+6),.opt:nth-child(10n+6),.score:nth-child(10n+6),.setrow:nth-child(10n+6),.stat:nth-child(10n+6),.item:nth-child(10n+6),.shop .item:nth-child(10n+6),.award:nth-child(10n+6),.profsettings:nth-child(10n+6){background:#0d9488}
+.feat:nth-child(10n+7),.moderow:nth-child(10n+7),.mode:nth-child(10n+7),.opt:nth-child(10n+7),.score:nth-child(10n+7),.setrow:nth-child(10n+7),.stat:nth-child(10n+7),.item:nth-child(10n+7),.shop .item:nth-child(10n+7),.award:nth-child(10n+7),.profsettings:nth-child(10n+7){background:#dc2626}
+.feat:nth-child(10n+8),.moderow:nth-child(10n+8),.mode:nth-child(10n+8),.opt:nth-child(10n+8),.score:nth-child(10n+8),.setrow:nth-child(10n+8),.stat:nth-child(10n+8),.item:nth-child(10n+8),.shop .item:nth-child(10n+8),.award:nth-child(10n+8),.profsettings:nth-child(10n+8){background:#d97706}
+.feat:nth-child(10n+9),.moderow:nth-child(10n+9),.mode:nth-child(10n+9),.opt:nth-child(10n+9),.score:nth-child(10n+9),.setrow:nth-child(10n+9),.stat:nth-child(10n+9),.item:nth-child(10n+9),.shop .item:nth-child(10n+9),.award:nth-child(10n+9),.profsettings:nth-child(10n+9){background:#0891b2}
+.feat:nth-child(10n+10),.moderow:nth-child(10n+10),.mode:nth-child(10n+10),.opt:nth-child(10n+10),.score:nth-child(10n+10),.setrow:nth-child(10n+10),.stat:nth-child(10n+10),.item:nth-child(10n+10),.shop .item:nth-child(10n+10),.award:nth-child(10n+10),.profsettings:nth-child(10n+10){background:#c026d3}
+.profilepill,.curchip{background:rgba(10,18,36,.55);border-color:rgba(255,255,255,.25)}
+.mode.on,.moderow.on{outline:3px solid #ffd978;outline-offset:-3px}
 .feat small,.mode small{color:rgba(235,245,255,.85)}
-.opt.correct{background:linear-gradient(150deg,rgba(52,168,83,.55),rgba(21,101,52,.55)),var(--boxbg)}
-.opt.wrong{background:linear-gradient(150deg,rgba(217,48,37,.55),rgba(127,29,29,.55)),var(--boxbg)}
+.opt.correct{background:linear-gradient(150deg,rgba(52,168,83,.65),rgba(21,101,52,.65))}
+.opt.wrong{background:linear-gradient(150deg,rgba(217,48,37,.65),rgba(127,29,29,.65))}
 .opt.sel{border-color:#ffd978}
 .bgs{grid-template-columns:repeat(3,1fr)}
 @media(min-width:900px){.bgs{grid-template-columns:repeat(4,1fr)}}
@@ -1601,7 +1613,7 @@ function applyTheme(){let c;
  const g=bgGrad(c),r=document.documentElement.style;
  document.body.style.background='linear-gradient(165deg,#081426 0%,#0a1830 55%,#081120 100%)';
  r.setProperty('--boxbg',g);r.setProperty('--bannerbg',g);
- r.setProperty('--tilebg','linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.07)),'+g)}
+ r.removeProperty('--tilebg')}
 setInterval(()=>{if(settings.autoBg){themeIdx++;applyTheme()}},25000);
 function setSection(s){const changed=section!==s;section=s;applyTheme();if(changed){const a=$('app');if(a){a.classList.remove('page-in');void a.offsetWidth;a.classList.add('page-in')}}}
 /* صوت مولّد بالمتصفح: موسيقى خلفية هادئة + مؤثرات، تبدأ بعد أول تفاعل */
