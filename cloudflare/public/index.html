@@ -680,6 +680,52 @@ button>*{pointer-events:none}
 .kidscard{background:linear-gradient(150deg,rgba(244,114,182,.20),rgba(56,189,248,.16),rgba(74,222,128,.16))!important;border-color:rgba(244,114,182,.45)!important}
 .kidsages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .kidsages button{min-height:74px;font-size:19px;font-weight:700;border-radius:22px}
+.kidsages button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px;min-width:0}
+.kidsages .kico{font-size:22px;line-height:1.15}
+.kidsages .kage{white-space:nowrap;font-size:16.5px;font-weight:750;line-height:1.3;unicode-bidi:isolate}
+.kidsages .kage bdi{unicode-bidi:isolate}
+/* تأثيرات الإطارات حسب طبيعتها: الأسطوري قوي وواضح، الملحمي أخف، بلا لف عام */
+.avatar.fr-legendary .frsvg{animation:frglow 2.2s ease-in-out infinite alternate}
+.avatar.frame-thunder .frsvg,.avatar.frame-stormcrown .frsvg{animation:frthunder 1.6s steps(1) infinite}
+@keyframes frthunder{0%,55%,100%{filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)) brightness(1)}58%,66%{filter:drop-shadow(0 0 22px rgba(250,204,21,.95)) brightness(2.1)}62%{filter:brightness(.75)}72%,78%{filter:drop-shadow(0 0 16px rgba(56,189,248,.9)) brightness(1.7)}}
+.avatar.frame-fire .frsvg,.avatar.frame-phoenix .frsvg{animation:frflame 1.1s ease-in-out infinite alternate;transform-origin:50% 62%}
+@keyframes frflame{from{transform:translate(-50%,-50%) scale(1) rotate(-1.2deg);filter:drop-shadow(0 6px 14px rgba(234,88,12,.55)) brightness(1)}to{transform:translate(-50%,-52%) scale(1.045) rotate(1.2deg);filter:drop-shadow(0 10px 24px rgba(220,38,38,.8)) brightness(1.28)}}
+.avatar.frame-ocean .frsvg,.avatar.frame-pearl .frsvg,.avatar.frame-coral .frsvg{animation:frwave 2.6s ease-in-out infinite alternate}
+@keyframes frwave{from{transform:translate(-50%,-49%) rotate(-2deg);filter:drop-shadow(0 6px 14px rgba(14,165,233,.5))}to{transform:translate(-50%,-51.5%) rotate(2deg);filter:drop-shadow(0 10px 22px rgba(56,189,248,.75)) brightness(1.15)}}
+.avatar.frame-rain .frsvg{animation:frrain 1.4s ease-in infinite}
+@keyframes frrain{from{transform:translate(-50%,-51%);filter:drop-shadow(0 8px 10px rgba(56,189,248,.35))}to{transform:translate(-50%,-49%);filter:drop-shadow(0 2px 18px rgba(56,189,248,.7))}}
+.avatar.frame-ice .frsvg,.avatar.frame-crystal .frsvg{animation:frice 2s ease-in-out infinite alternate}
+@keyframes frice{from{filter:drop-shadow(0 4px 10px rgba(125,211,252,.45)) brightness(1)}to{filter:drop-shadow(0 0 20px rgba(186,230,253,.95)) brightness(1.45)}}
+.avatar.frame-galaxy .frsvg,.avatar.frame-galaxychamp .frsvg{animation:frspin 14s linear infinite}
+.avatar.frame-rainbow .frsvg{animation:frrainbow 3s linear infinite}
+@keyframes frrainbow{from{filter:hue-rotate(0) drop-shadow(0 6px 16px rgba(168,85,247,.55))}to{filter:hue-rotate(360deg) drop-shadow(0 6px 16px rgba(168,85,247,.55))}}
+.avatar.frame-aurora .frsvg{animation:fraurora 3.4s ease-in-out infinite alternate}
+@keyframes fraurora{from{transform:translate(-50%,-50%) rotate(-3deg);filter:hue-rotate(-25deg) drop-shadow(0 6px 16px rgba(16,185,129,.55))}to{transform:translate(-50%,-50%) rotate(3deg);filter:hue-rotate(45deg) drop-shadow(0 6px 20px rgba(167,139,250,.7)) brightness(1.2)}}
+.avatar.frame-dragon .frsvg{animation:frdragon 2.4s ease-in-out infinite alternate}
+@keyframes frdragon{from{transform:translate(-50%,-50%) scale(1);filter:drop-shadow(0 6px 14px rgba(22,163,74,.5))}to{transform:translate(-50%,-50%) scale(1.04);filter:drop-shadow(0 8px 24px rgba(245,158,11,.75)) brightness(1.18)}}
+.avatar.frame-royalgold .frsvg,.avatar.frame-gold .frsvg,.avatar.frame-champion .frsvg{animation:frgold 1.8s ease-in-out infinite alternate}
+@keyframes frgold{from{filter:drop-shadow(0 5px 12px rgba(245,158,11,.5)) brightness(1)}to{filter:drop-shadow(0 0 24px rgba(246,196,83,.95)) brightness(1.32)}}
+.avatar.frame-eclipse .frsvg{animation:freclipse 3s ease-in-out infinite alternate}
+@keyframes freclipse{from{filter:brightness(.82) drop-shadow(0 4px 10px rgba(0,0,0,.6))}to{filter:brightness(1.35) drop-shadow(0 0 24px rgba(249,115,22,.9))}}
+.avatar.frame-diamondking .frsvg{animation:frice 1.6s ease-in-out infinite alternate}
+.avatar.frame-neon .frsvg{animation:frneon 2.2s steps(1) infinite}
+@keyframes frneon{0%,88%,100%{filter:drop-shadow(0 0 14px rgba(6,182,212,.8)) brightness(1.15)}90%,94%{filter:brightness(.7)}}
+@media(prefers-reduced-motion:reduce){.avatar .frsvg{animation:none!important}}
+/* قسم الجوائز الحصرية */
+.awardgrid{display:grid;grid-template-columns:1fr;gap:10px}
+.award{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.045);border:1px solid rgba(246,196,83,.28);border-radius:18px;padding:12px}
+.award.locked{opacity:.92}.award.locked .awart{filter:grayscale(.55) brightness(.8)}
+.award .awart{flex:none;width:74px;height:74px;display:flex;align-items:center;justify-content:center}
+.award .awart .avatar{width:62px;height:62px}.award .awart .frameonly{width:58px;height:58px;margin:8px}
+.award .awinfo{flex:1;min-width:0;text-align:right}
+.award>button{width:auto;flex:none;padding:12px 18px}.award b{font-size:16px}
+.awbar{height:9px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin:7px 0 4px}
+.awbar>div{height:100%;background:linear-gradient(90deg,#f59e0b,#f6c453);border-radius:99px}
+
+/* إطار البروفايل بالشريط العلوي: تجاوز أصغر حتى لا يغطي الاسم وزر الإعدادات */
+.topbar .avatar .frsvg{width:116%;height:116%}
+.topbar .profilepill .avatar{margin-inline:5px;flex:none}
+.topbar .gearbtn{position:relative;z-index:3}
 .kidsmode .big{font-size:31px;line-height:1.5}
 .kidsmode .opt{min-height:78px;font-size:22px;font-weight:650;border-radius:24px;padding:16px}
 .kidsmode .opt:nth-of-type(odd){border-color:rgba(56,189,248,.55)}
@@ -912,6 +958,8 @@ const CAT_STYLE={'العقول الصغيرة':['sparkles','linear-gradient(145d
 function catIcon(c){const s=CAT_STYLE[c]||['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'];return icWrap(s[0],s[1])}
 
 const ITEM_STYLE={
+ 'title-dailyperfect':['check','linear-gradient(145deg,#34d399,#047857)'],
+ 'title-diamondmind':['gem','linear-gradient(145deg,#67e8f9,#7c3aed)'],
  'title-king':['crown','linear-gradient(145deg,#fbbf24,#b45309)'],
  'title-fast':['bolt','linear-gradient(145deg,#fde047,#f97316)'],
  'title-legend':['trophy','linear-gradient(145deg,#fb923c,#dc2626)'],
@@ -1092,7 +1140,7 @@ function sfx(kind){if(!settings.sfx)return;if(kind==='good'){tone(659,.18,'sine'
 document.addEventListener('click',e=>{if(e.target.closest('button'))sfx('click')});
 /* أفاتارات ملحمية واقعية مولّدة خصيصًا للعبة: شكل كامل داخل ميدالية دائرية فخمة */
 const AV_ART={
-phoenix:{fx:'fly',part:'🔥'},dragon:{fx:'firebreath',part:'🔥'},lion:{fx:'run',part:'✦'},wolf:{fx:'howl',part:'🌙'},falcon:{fx:'fly',part:'✦'},knight:{fx:'charge',part:'⚔'},astronaut:{fx:'float',part:'✦'},emperor:{fx:'rise',part:'👑'},robot:{fx:'hover',part:'✦'},griffin:{fx:'fly',part:'✦'},unicorn:{fx:'gallop',part:'🌈'},kraken:{fx:'kraken',part:'🫧'},kitsune:{fx:'tails',part:'🔥'},moonwolf:{fx:'howl',part:'🌙'},icedragon:{fx:'icebreath',part:'❄'},pegasus:{fx:'fly',part:'✦'},medusa:{fx:'snakes',part:'🐍'},hydra:{fx:'hydra',part:'🔥'},cerberus:{fx:'bark',part:'🐾'},turtle:{fx:'swim',part:'🫧'},panda:{fx:'hop',part:'✦'},owl:{fx:'fly',part:'🌙'},cat:{fx:'run',part:'✦'},dog:{fx:'run',part:'✦'},elephant:{fx:'hop',part:'💦'},giraffe:{fx:'hop',part:'✦'},penguin:{fx:'swim',part:'✦'},koala:{fx:'hop',part:'✦'},rabbit:{fx:'hop',part:'✦'},bear:{fx:'hop',part:'✦'},shark:{fx:'swim',part:'🫧'},octopus:{fx:'swim',part:'🫧'},fox:{fx:'run',part:'✦'},deer:{fx:'gallop',part:'✦'},zebra:{fx:'gallop',part:'✦'},hippo:{fx:'swim',part:'✦'},crocodile:{fx:'swim',part:'✦'},frog:{fx:'hop',part:'✦'},butterfly:{fx:'fly',part:'✦'},bee:{fx:'fly',part:'🌼'},ladybug:{fx:'fly',part:'✦'},snail:{fx:'hop',part:'✦'},crab:{fx:'hop',part:'✦'},jellyfish:{fx:'swim',part:'✦'},dolphin:{fx:'swim',part:'🫧'},whale:{fx:'swim',part:'🫧'},bat:{fx:'fly',part:'✦'},hedgehog:{fx:'hop',part:'✦'},squirrel:{fx:'hop',part:'✦'},raccoon:{fx:'hop',part:'✦'},tiger:{fx:'run',part:'✦'},leopard:{fx:'run',part:'✦'},cheetah:{fx:'run',part:'✦'},gorilla:{fx:'hop',part:'✦'},monkey:{fx:'hop',part:'✦'},kangaroo:{fx:'hop',part:'✦'},flamingo:{fx:'hop',part:'✦'},peacock:{fx:'hop',part:'✦'},swan:{fx:'swim',part:'✦'},duck:{fx:'swim',part:'✦'}
+phoenix:{fx:'fly',part:'🔥'},dragon:{fx:'firebreath',part:'🔥'},lion:{fx:'run',part:'✦'},wolf:{fx:'howl',part:'🌙'},falcon:{fx:'fly',part:'✦'},knight:{fx:'charge',part:'⚔'},astronaut:{fx:'float',part:'✦'},emperor:{fx:'rise',part:'👑'},robot:{fx:'hover',part:'✦'},griffin:{fx:'fly',part:'✦'},unicorn:{fx:'gallop',part:'🌈'},kraken:{fx:'kraken',part:'🫧'},kitsune:{fx:'tails',part:'🔥'},moonwolf:{fx:'howl',part:'🌙'},icedragon:{fx:'icebreath',part:'❄'},pegasus:{fx:'fly',part:'✦'},medusa:{fx:'snakes',part:'🐍'},hydra:{fx:'hydra',part:'🔥'},cerberus:{fx:'bark',part:'🐾'},turtle:{fx:'swim',part:'🫧'},panda:{fx:'hop',part:'✦'},owl:{fx:'fly',part:'🌙'},cat:{fx:'run',part:'✦'},dog:{fx:'run',part:'✦'},elephant:{fx:'hop',part:'💦'},giraffe:{fx:'hop',part:'✦'},penguin:{fx:'swim',part:'✦'},koala:{fx:'hop',part:'✦'},rabbit:{fx:'hop',part:'✦'},bear:{fx:'hop',part:'✦'},shark:{fx:'swim',part:'🫧'},octopus:{fx:'swim',part:'🫧'},fox:{fx:'run',part:'✦'},deer:{fx:'gallop',part:'✦'},zebra:{fx:'gallop',part:'✦'},hippo:{fx:'swim',part:'✦'},crocodile:{fx:'swim',part:'✦'},frog:{fx:'hop',part:'✦'},butterfly:{fx:'fly',part:'✦'},bee:{fx:'fly',part:'🌼'},ladybug:{fx:'fly',part:'✦'},snail:{fx:'hop',part:'✦'},crab:{fx:'hop',part:'✦'},jellyfish:{fx:'swim',part:'✦'},dolphin:{fx:'swim',part:'🫧'},whale:{fx:'swim',part:'🫧'},bat:{fx:'fly',part:'✦'},hedgehog:{fx:'hop',part:'✦'},squirrel:{fx:'hop',part:'✦'},raccoon:{fx:'hop',part:'✦'},tiger:{fx:'run',part:'✦'},leopard:{fx:'run',part:'✦'},cheetah:{fx:'run',part:'✦'},gorilla:{fx:'hop',part:'✦'},monkey:{fx:'hop',part:'✦'},kangaroo:{fx:'hop',part:'✦'},flamingo:{fx:'hop',part:'✦'},peacock:{fx:'hop',part:'✦'},swan:{fx:'swim',part:'✦'},duck:{fx:'swim',part:'✦'},champowl:{fx:'fly',part:'🏆'},cyberfox:{fx:'run',part:'⚡'},galaxywhale:{fx:'swim',part:'✦'},volcanoape:{fx:'hop',part:'🔥'},crystaldeer:{fx:'gallop',part:'✦'},shadowpanther:{fx:'run',part:'🌙'}
 };
 function avSrc(id){return 'avatars/'+id+'.webp'}
 const AV_FX_PART={fly:'✦',run:'💨',charge:'⚔',float:'✦',rise:'✦',hover:'✦',gallop:'🌈',swim:'🫧',sway:'🔥',snakes:'🐍'};
@@ -1282,6 +1330,10 @@ function frRing(n,fn){let s='';for(let i=0;i<n;i++){const a=i/n*360;s+='<g trans
 /* [الاسم, الندرة, غامق, أساسي, فاتح, مميّز, زخرفة, عددها, مشهد علوي, قاعدة سفلية] */
 const NEW_FRAMES={
  /* أسطوري +8 */
+ 'frame-champion':['كأس البطولة','حصري','#451a03','#f59e0b','#fde68a','#dc2626','gem',10,'royal','banner'],
+ 'frame-stormcrown':['تاج العاصفة','حصري','#111827','#facc15','#fef08a','#38bdf8','bolt',10,'thunder','rain'],
+ 'frame-galaxychamp':['بطل المجرة','حصري','#1e1b4b','#7c3aed','#c4b5fd','#f0abfc','star',12,'galaxy','stars'],
+ 'frame-diamondking':['الملك الماسي','حصري','#082f49','#38bdf8','#e0f2fe','#f0abfc','crystal',10,'crystalTop','shards'],
  'frame-galaxy':['المجرة والنجوم','أسطوري','#1e1b4b','#7c3aed','#c4b5fd','#f0abfc','star',12,'galaxy','stars'],
  'frame-crystal':['الكريستال البنفسجي','أسطوري','#2e1065','#a855f7','#e9d5ff','#67e8f9','crystal',10,'crystalTop','shards'],
  'frame-royalgold':['التاج الملكي الذهبي','أسطوري','#451a03','#f59e0b','#fde68a','#dc2626','gem',10,'royal','banner'],
@@ -1576,12 +1628,12 @@ function home(){clearInterval(poll);setSection('play');$('app').innerHTML=header
 <div class="row"><input id="code" placeholder="رمز الغرفة" inputmode="numeric" autocomplete="one-time-code" aria-label="رمز الغرفة"><button class="blue" onclick="joinRoom()">${ic('door','#fff')} انضمام</button></div>
 <button class="sharebtn" onclick="shareGame(this)">${ic('send','#fff')} شارك اللعبة / ادعُ رفقاتك</button>
 ${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')} العودة لغرفتي ${roomCode}</button>`:''}</div>
-<div class="card"><h3>${ic('trophy')} البطولة والجوائز</h3><div class="featgrid"><div class="feat" onclick="dailyView()">📅<b>التحدي اليومي</b><small>أسئلة اليوم ونجوم</small></div><div class="feat" onclick="tournamentView()">🏆<b>بطولة الأسبوع</b><small>دوريات وصدارة</small></div><div class="feat" onclick="rewardsView()">🎡<b>عجلة الحظ</b><small>جوائز يومية</small></div><div class="feat" onclick="boardView()">💎<b>الدوريات</b><small>اصعد للماسي</small></div></div></div>
+<div class="card"><h3>${ic('trophy')} البطولة والجوائز</h3><div class="featgrid"><div class="feat" onclick="dailyView()">📅<b>التحدي اليومي</b><small>أسئلة اليوم ونجوم</small></div><div class="feat" onclick="tournamentView()">🏆<b>بطولة الأسبوع</b><small>دوريات وصدارة</small></div><div class="feat" onclick="rewardsView()">🎡<b>عجلة الحظ</b><small>جوائز يومية</small></div><div class="feat" onclick="boardView()">💎<b>الدوريات</b><small>اصعد للماسي</small></div><div class="feat" onclick="awardsView()">🎖️<b>الجوائز الحصرية</b><small>تُربح باللعب بس</small></div></div></div>
 <div class="card"><h3>${ic('robot')} العب لحالك ضد الكمبيوتر 🤖</h3>
 <p class="muted">مباراة فردية كاملة ضد خصم كمبيوتر، اختر الصعوبة وكلما صعّبتها كبرت مكافأة الفوز. الأسئلة لا تتكرر عليك حتى تستنفد البنك كله.</p>
 <div class="modes">${[['easy','سهل 🌱','مكافأة +10'],['medium','متوسط ⚡','مكافأة +25'],['hard','صعب 🔥','مكافأة +50'],['pro','محترف 👑','مكافأة +100']].map(([d,n,b])=>`<div class="mode ${soloDiff===d?'on':''}" onclick="setDiff('${d}')">${n}<br><small class="muted">${b}</small></div>`).join('')}</div>
 <button class="gold" onclick="soloRoom()">${ic('robot','#3a2700')} العب لحالك ضد الكمبيوتر 🤖</button></div>
-<div class="card kidscard"><h3>${ic('sparkles','#f472b6')} العقول الصغيرة</h3><p class="muted">أسئلة سهلة ومبهجة لتقوية عقول الصغار: ألوان وحيوانات وأرقام وحروف… بلا وقت وبلا ضغط، يفكّر الطفل على مهله 🌈</p><div class="kidsages"><button style="background:linear-gradient(145deg,#f472b6,#db2777)" onclick="kidsRoom('5-7')">🌸 5–7 سنوات</button><button style="background:linear-gradient(145deg,#38bdf8,#2563eb)" onclick="kidsRoom('8-10')">🚀 8–10 سنوات</button><button style="background:linear-gradient(145deg,#4ade80,#16a34a)" onclick="kidsRoom('11-12')">🏆 11–12 سنة</button></div></div>
+<div class="card kidscard"><h3>${ic('sparkles','#f472b6')} العقول الصغيرة</h3><p class="muted">أسئلة سهلة ومبهجة لتقوية عقول الصغار: ألوان وحيوانات وأرقام وحروف… بلا وقت وبلا ضغط، يفكّر الطفل على مهله 🌈</p><div class="kidsages"><button style="background:linear-gradient(145deg,#f472b6,#db2777)" onclick="kidsRoom('5-7')"><span class="kico">🌸</span><span class="kage"><bdi dir="ltr">5-7</bdi> سنوات</span></button><button style="background:linear-gradient(145deg,#38bdf8,#2563eb)" onclick="kidsRoom('8-10')"><span class="kico">🚀</span><span class="kage"><bdi dir="ltr">8-10</bdi> سنوات</span></button><button style="background:linear-gradient(145deg,#4ade80,#16a34a)" onclick="kidsRoom('11-12')"><span class="kico">🏆</span><span class="kage"><bdi dir="ltr">11-12</bdi> سنة</span></button></div></div>
 <div class="card"><h3>${ic('flag')} أطوار اللعب</h3><div class="modes">${modesList.map(([m,n])=>`<div class="mode">${modeIcon(m)}${n}</div>`).join('')}</div></div>`}
 async function createRoom(){const j=await api('createroom',{});enterRoom(j.code)}
 function setDiff(d){soloDiff=d;localStorage.setItem('s30diff',d);home()}
@@ -1610,7 +1662,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
    h+=st.solo?`<p class="muted">🤖 مباراة فردية ضد الكمبيوتر • الصعوبة: <b>${{easy:'سهل 🌱',medium:'متوسط ⚡',hard:'صعب 🔥',pro:'محترف 👑'}[st.difficulty]||st.difficulty}</b> • اختر الأطوار وابدأ متى شئت.</p>`:`<p class="muted">شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
    if(st.host===me.id){h+=`<button class="gold startbtn" id="startbtn" ${ps.length<2?'disabled':''} onclick="startMatch()">${ic('play','#3a2700')} ${st.solo?'ابدأ ضد الكمبيوتر 🤖':'ابدأ المباراة ('+ps.length+'/4)'}</button>`;
    h+='<h3>'+ic('dice')+' اختر الأطوار</h3><div class="modes">'+modesList.map(([m,n])=>`<div class="mode ${st.modes.includes(m)?'on':''}" onclick="toggleMode('${m}')">${modeIcon(m)}${n}</div>`).join('')+'</div>';
-   if(st.modes.includes('kids'))h+='<h3>'+ic('balloon','#f472b6')+' عمر الأطفال</h3><div class="kidsages">'+['5-7','8-10','11-12'].map(a=>`<button class="${(st.kidsAge||'8-10')===a?'gold':'alt'}" onclick="setKidsAge('${a}')">${a} سنة</button>`).join('')+'</div>';
+   if(st.modes.includes('kids'))h+='<h3>'+ic('balloon','#f472b6')+' عمر الأطفال</h3><div class="kidsages">'+['5-7','8-10','11-12'].map(a=>`<button class="${(st.kidsAge||'8-10')===a?'gold':'alt'}" onclick="setKidsAge('${a}')"><span class="kage"><bdi dir="ltr">${a}</bdi> ${a==='11-12'?'سنة':'سنوات'}</span></button>`).join('')+'</div>';
    }
    else h+='<p class="muted">'+ic('hourglass')+' بانتظار المضيف ليبدأ…</p>';
  }else if(st.phase==='finished'){
@@ -1695,8 +1747,8 @@ function shopView(tab){clearInterval(poll);setSection('shop');if(tab)shopTab=tab
  const TYPE_IC={avatar:'أفاتار',frame:'إطار',title:'لقب',pack:'حزمة نجوم',boost:'مساعدة ومميزات',namecolor:'لون اسم',sticker:'ملصقات',profilebg:'خلفية بروفايل'};
  const TABS=[['avatar','الأفاتارات','image','linear-gradient(145deg,#38bdf8,#1877f2)'],['frame','الإطارات','sparkles','linear-gradient(145deg,#a78bfa,#7c3aed)'],['title','الألقاب','crown','linear-gradient(145deg,#fbbf24,#b45309)'],['boost','مساعدات ومميزات','bolt','linear-gradient(145deg,#34d399,#047857)'],['pack','باقات النجوم','star','linear-gradient(145deg,#f472b6,#db2777)']];
  $('app').innerHTML=header()+`<div class="card"><h3>${ic('cart')} المتجر</h3><p class="muted">${ic('globe')} البلد: <b>${c?c.name:me.country}</b> • بعض العناصر بالنجوم وبعضها بالمال، وباقات النجوم عليها بونص.</p>
- <div class="shoptabs">${TABS.map(([t,n,icn,bg])=>`<button class="${shopTab===t?'gold':'alt'}" onclick="shopView('${t}')">${shopTabIcon(t)}${n}<small>${(t==='boost'?items.filter(i=>['boost','namecolor','sticker','profilebg'].includes(i.type)).length:items.filter(i=>i.type===t).length)} عنصر</small></button>`).join('')}</div>
- <div class="shop">${items.filter(i=>shopTab==='boost'?['boost','namecolor','sticker','profilebg'].includes(i.type):i.type===shopTab).sort((a,b)=>{const p=i=>i.excl==='stars'?((i.starPrice||Math.round((i.eur||0)*1000))/1000):(i.eur||0);return p(a)-p(b)}).map(i=>{const has=owned.includes(i.id)||me.dev;const cnt=inventory[i.id]||0;const consum=['help-fifty','help-time','help-skip','help-second','boost-x2','wheel-extra','daily-retry'].includes(i.id);return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id},0,0,1):i.type==='frame'?frameOnlyHTML(i.id):itemIcon(i)}</div>
+ <div class="shoptabs">${TABS.map(([t,n,icn,bg])=>`<button class="${shopTab===t?'gold':'alt'}" onclick="shopView('${t}')">${shopTabIcon(t)}${n}<small>${(t==='boost'?items.filter(i=>['boost','namecolor','sticker','profilebg'].includes(i.type)).length:items.filter(i=>i.type===t&&i.excl!=='award').length)} عنصر</small></button>`).join('')}</div>
+ <div class="shop">${items.filter(i=>i.excl!=='award'&&(shopTab==='boost'?['boost','namecolor','sticker','profilebg'].includes(i.type):i.type===shopTab)).sort((a,b)=>{const p=i=>i.excl==='stars'?((i.starPrice||Math.round((i.eur||0)*1000))/1000):(i.eur||0);return p(a)-p(b)}).map(i=>{const has=owned.includes(i.id)||me.dev;const cnt=inventory[i.id]||0;const consum=['help-fifty','help-time','help-skip','help-second','boost-x2','wheel-extra','daily-retry'].includes(i.id);return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id},0,0,1):i.type==='frame'?frameOnlyHTML(i.id):itemIcon(i)}</div>
  <b ${i.color?`style="color:${i.color}"`:''}>${i.name}</b><span class="rarity">${TYPE_IC[i.type]||''} • ${i.rarity}</span>${i.desc?`<div class="muted" style="font-size:12.5px;line-height:1.5">${i.desc}</div>`:''}${consum?`<div class="boostnote">عندك: ${cnt}${i.id==='boost-x2'&&inventory.boostActive?' • مفعّلة 🔥':''}</div>`:''}<div class="price">${i.starPrice?ic('star')+' '+i.starPrice+' نجمة':i.excl==='stars'?ic('star')+' '+i.price.stars+' نجمة':i.price.amount+' '+i.price.currency}</div>
  ${consum?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>${i.id==='boost-x2'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">فعّل المضاعفة 🔥</button>`:''}${i.id==='daily-retry'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">استخدمها الآن 📅</button>`:''}`:has?`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`:i.excl==='stars'?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`:`<button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button>`}</div>`}).join('')}</div>
  ${shopTab==='boost'?'<p class="muted" style="text-align:center">المساعدات تُستخدم باللعب الفردي والتحدي اليومي، مشان العدالة مع رفقاتك بالجماعي.</p>':''}
@@ -1780,6 +1832,20 @@ function settingsView(){clearInterval(poll);setSection('settings');
 /* ===== events: daily / tournament / leagues / rewards ===== */
 let hubCache=null,boardCache=null,friendsCache=null,dailyState=null;
 async function refreshHub(){try{hubCache=await api('hub')}catch(e){}return hubCache}
+
+async function awardsView(){clearInterval(poll);setSection('events');window.scrollTo({top:0,left:0,behavior:'instant'});
+ $('app').innerHTML=header()+'<div class="card"><h3>🏆 الجوائز الحصرية</h3><p class="muted">عم حمّل جوائزك…</p></div>';
+ let d;try{d=await api('awards',{})}catch(e){alert(e.message);return}
+ const art=a=>a.type==='avatar'?avatarHTML({avatar:a.item},0,0,1):a.type==='frame'?frameOnlyHTML(a.item):itemIcon(items.find(i=>i.id===a.item)||a);
+ $('app').innerHTML=header()+`<div class="card"><h3>🏆 الجوائز الحصرية</h3>
+ <p class="muted">هدول ما بينشروا لا بمصاري ولا بنجوم — بينربحوا باللعب بس: ضد الكمبيوتر بالمستويات الصعبة، ضد لاعبين، وبالبطولة والتحدي اليومي والدوريات.</p>
+ <div class="awardgrid">${d.awards.map(a=>`<div class="award ${a.unlocked?'':'locked'}"><div class="awart">${art(a)}</div><div class="awinfo">
+ <b>${a.unlocked?'✅':'🔒'} ${a.name}</b><div class="muted" style="font-size:13.5px;line-height:1.55">${a.desc}</div>
+ <div class="awbar"><div style="width:${Math.round(a.progress/a.need*100)}%"></div></div>
+ <small class="muted">${a.unlocked?'ربحتها! جهّزها من هون':'تقدمك: <bdi dir="ltr">'+a.progress+' / '+a.need+'</bdi>'}</small></div>
+ ${a.unlocked?`<button onclick="equipAward('${a.item}')">تجهيز</button>`:''}</div>`).join('')}</div>
+ <button class="alt" onclick="home()">رجوع للرئيسية</button></div>`}
+async function equipAward(id){try{await api('equip',{item:id});await loadMe();alert('تجهّزت ✅');awardsView()}catch(e){alert(e.message)}}
 function eventsView(){clearInterval(poll);setSection('events');
  const h=hubCache;
  $('app').innerHTML=header()+`<div class="card"><h3>${ic('trophy')} البطولة والدوريات والجوائز</h3>
