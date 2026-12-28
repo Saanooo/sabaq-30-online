@@ -1010,9 +1010,9 @@ button.equippedbtn{background:#22c55e!important;color:#fff!important;box-shadow:
 .profsettings{min-height:64px!important;padding:14px 20px!important;border-radius:22px!important;font-size:16.5px!important;box-shadow:none!important}
 .profsettings .profgear{width:44px;height:44px}.profsettings .profgear svg{width:26px;height:26px}
 @media(min-width:900px){
- .homelayout{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 302px;gap:18px;align-items:start}
+ .homelayout{grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
  .homemain{gap:18px}.homecard{padding:22px}
- .homemodes{position:sticky;top:104px}
+ .homemodes{position:static}.homemodes .modelist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
  .homefeats{grid-template-columns:repeat(3,1fr)}
  .diffmodes{grid-template-columns:repeat(4,1fr)}
  .homebanner h2{font-size:27px}
@@ -2098,16 +2098,15 @@ $('app').innerHTML=header()+`<div class="homelayout"><div class="homemain">
 <button class="gold homegreen" onclick="createRoom()">${ic('plus','#eef2f8')} إنشاء غرفة جديدة</button>
 <div class="row"><input id="code" placeholder="رمز الغرفة" inputmode="numeric" autocomplete="one-time-code" aria-label="رمز الغرفة"><button class="blue homeyellow" onclick="joinRoom()">${ic('door','#3a2700')} انضمام</button></div>
 ${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')} العودة لغرفتي ${roomCode}</button>`:''}</section>
-<section class="card homecard"><h3>${ic('trophy')} البطولة والجوائز</h3><div class="featgrid homefeats">${feats.map(([i,c,n,d,f])=>`<div class="feat" onclick="${f}">${flatIc(i,c,'featic')}<b>${n}</b><small>${d}</small></div>`).join('')}</div></section>
 <section class="card homecard"><h3>${ic('robot')} العب لحالك ضد الكمبيوتر</h3>
 <p class="muted">مباراة فردية كاملة ضد خصم كمبيوتر، اختر الصعوبة وكلما صعّبتها كبرت مكافأة الفوز. الأسئلة لا تتكرر عليك حتى تستنفد البنك كله.</p>
 <div class="modes diffmodes">${[['easy','سهل','مكافأة +10','#4ade80'],['medium','متوسط','مكافأة +25','#38bdf8'],['hard','صعب','مكافأة +50','#ff7a45'],['pro','محترف','مكافأة +100','#f5b301']].map(([d,n,b,c])=>`<div class="mode ${soloDiff===d?'on':''}" onclick="setDiff('${d}')">${flatIc('bolt',c)}<span>${n}<br><small class="muted">${b}</small></span></div>`).join('')}</div>
 <button class="gold homegreen" onclick="soloRoom()">${ic('robot','#eef2f8')} العب لحالك ضد الكمبيوتر</button></section>
 <section class="card homecard"><h3>${flatIc('chessqueen','#a78bfa')} الشطرنج</h3><p class="muted">شطرنج كامل داخل التطبيق: ضد الكمبيوتر بأربع مستويات، أو ضد رفيقك بغرفة ورمز.</p><button class="gold homegreen" onclick="chessView()">${ic('chessqueen','#eef2f8')} العب شطرنج</button></section>
 <section class="card homecard kidscard"><h3>${flatIc('sparkles','#f472b6')} العقول الصغيرة</h3><p class="muted">أسئلة سهلة ومبهجة لتقوية عقول الصغار: ألوان وحيوانات وأرقام وحروف… بلا وقت وبلا ضغط، يفكّر الطفل على مهله</p><div class="kidsages"><button class="alt" onclick="kidsRoom('5-7')"><span class="kico">${flatIc('tulip','#fff')}</span><span class="kage"><bdi dir="ltr">5-7</bdi> سنوات</span></button><button class="alt" onclick="kidsRoom('8-10')"><span class="kico">${flatIc('rocket','#fff')}</span><span class="kage"><bdi dir="ltr">8-10</bdi> سنوات</span></button><button class="alt" onclick="kidsRoom('11-12')"><span class="kico">${flatIc('trophy','#fff')}</span><span class="kage"><bdi dir="ltr">11-12</bdi> سنة</span></button></div></section>
-</div>
-<aside class="card homecard homemodes"><h3>${ic('flag')} أطوار اللعب</h3><div class="modelist">${modesList.map(([m,n])=>`<div class="moderow" onclick="modeInfo('${m}')" title="اكبس لشرح الطور">${modeIcon(m)}<span>${n}</span><span class="infobtn alt" style="background:rgba(255,255,255,.08)">${ic('bulb')}</span></div>`).join('')}<div class="moderow" onclick="modeInfo('chess')" title="اكبس لشرح الطور">${flatIc('chessqueen','#a78bfa')}<span>الشطرنج</span><span class="infobtn alt" style="background:rgba(255,255,255,.08)">${ic('bulb')}</span></div></div></aside>
-</div>`}
+<section class="card homecard"><h3>${ic('trophy')} البطولة والجوائز</h3><div class="featgrid homefeats">${feats.map(([i,c,n,d,f])=>`<div class="feat" onclick="${f}">${flatIc(i,c,'featic')}<b>${n}</b><small>${d}</small></div>`).join('')}</div></section>
+<section class="card homecard homemodes"><h3>${ic('flag')} أطوار اللعب</h3><div class="modelist">${modesList.map(([m,n])=>`<div class="moderow" onclick="modeInfo('${m}')" title="اكبس لشرح الطور">${modeIcon(m)}<span>${n}</span><span class="infobtn alt" style="background:rgba(255,255,255,.08)">${ic('bulb')}</span></div>`).join('')}<div class="moderow" onclick="modeInfo('chess')" title="اكبس لشرح الطور">${flatIc('chessqueen','#a78bfa')}<span>الشطرنج</span><span class="infobtn alt" style="background:rgba(255,255,255,.08)">${ic('bulb')}</span></div></div></section>
+</div></div>`}
 async function createRoom(){const j=await api('createroom',{});enterRoom(j.code)}
 function setDiff(d){soloDiff=d;localStorage.setItem('s30diff',d);home()}
 async function kidsRoom(age){try{const j=await api('solo',{difficulty:'easy',modes:['kids'],kidsAge:age});enterRoom(j.code)}catch(e){alert(e.message)}}
