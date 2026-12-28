@@ -229,7 +229,8 @@ const isEmailLike=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s||'').trim());
 const isPhoneLike=s=>/^[+\d][\d\s\-()]{6,}$/.test(String(s||'').trim());
 function displayName(u){const n=String((u&&u.name)||'').trim();if(n&&n!=='لاعب'&&n!==u.username&&!isEmailLike(n)&&!isPhoneLike(n))return n;return 'لاعب '+(u&&u.id?u.id:'')}
 function validNickname(n){n=String(n||'').trim();return n.length>=2&&n.length<=24&&!isEmailLike(n)&&!isPhoneLike(n)&&!/[<>@]/.test(n)?n:null}
-function pubUser(u){return{id:u.id,name:displayName(u),country:u.country,stars:u.stars,points:u.points,games:u.games,wins:u.wins,avatar:u.avatar,frame:u.frame,title:u.title,dev:!!u.dev,nameColor:u.name_color||'',profileBg:u.profile_bg||'',level:1+Math.floor(u.points/500)}}
+function titleName(t){t=String(t||'').trim();if(!t)return 'لاعب جديد';const it=ITEMS.find(i=>i.id===t);if(it)return it.type==='title'?it.name:'لاعب جديد';return /^[a-z0-9-]+$/i.test(t)?'لاعب جديد':t}
+function pubUser(u){return{id:u.id,name:displayName(u),country:u.country,stars:u.stars,points:u.points,games:u.games,wins:u.wins,avatar:u.avatar,frame:u.frame,title:titleName(u.title),dev:!!u.dev,nameColor:u.name_color||'',profileBg:u.profile_bg||'',level:1+Math.floor(u.points/500)}}
 const json=(code,obj)=>new Response(JSON.stringify(obj),{status:code,headers:{'Content-Type':'application/json; charset=utf-8'}});
 let DB;
 const one=async(sql,...a)=>DB.prepare(sql).bind(...a).first();
@@ -397,7 +398,7 @@ async function claimed(uid,k){await ensureFeatures();return !!(await one('SELECT
 async function claim(uid,k){await ensureFeatures();const r=await run('INSERT OR IGNORE INTO feature_claims VALUES(?,?,?)',uid,k,now());return (r.meta?.changes??r.changes??1)>0}
 async function recordWeekly(uid,pts,win){await ensureFeatures();await run('INSERT INTO weekly_scores VALUES(?,?,?,?,1) ON CONFLICT(user_id,week) DO UPDATE SET points=points+excluded.points,wins=wins+excluded.wins,games=games+1',uid,weekKey(),Math.max(0,pts||0),win?1:0)}
 async function weeklyRows(week){await ensureFeatures();const rows=await all('SELECT w.*,u.username,u.name,u.avatar,u.frame,u.title,u.points AS total_points FROM weekly_scores w JOIN users u ON u.id=w.user_id WHERE w.week=? ORDER BY w.points DESC,w.wins DESC LIMIT 20',week);
- return rows.map(r=>({id:r.user_id,name:displayName({id:r.user_id,username:r.username,name:r.name}),avatar:r.avatar,frame:r.frame,title:r.title,points:r.total_points,weeklyPoints:r.points,wins:r.wins,games:r.games,league:leagueOf(r.total_points)}))}
+ return rows.map(r=>({id:r.user_id,name:displayName({id:r.user_id,username:r.username,name:r.name}),avatar:r.avatar,frame:r.frame,title:titleName(r.title),points:r.total_points,weeklyPoints:r.points,wins:r.wins,games:r.games,league:leagueOf(r.total_points)}))}
 async function hubData(u){await ensureFeatures();const day=dayKey(),week=weekKey();
  const daily=await one('SELECT * FROM daily_results WHERE user_id=? AND day=?',u.id,day);
  const weekly=await one('SELECT * FROM weekly_scores WHERE user_id=? AND week=?',u.id,week);
@@ -545,7 +546,7 @@ const api={
   const nu=await one('SELECT * FROM users WHERE id=?',u.id);
   return json(200,{ok:true,stars:nu.stars,inventory:await getInv(u.id)})},
  async useitem(b,u){const[code,obj]=await useItemLogic(b,u);return json(code,obj)},
- async equip(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item||item.type==='pack')return json(400,{error:'لا يمكن تجهيزه'});
+ async equip(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item||!['avatar','frame','title','namecolor','profilebg'].includes(item.type))return json(400,{error:'هذه الميزة مفعّلة تلقائيًا، ما بدها تجهيز'});
   if(!u.dev&&!(await owned(u.id)).includes(item.id)&&!(item.type==='avatar'&&item.id==='phoenix'))return json(403,{error:'لا تملك هذا العنصر'});
   await ensureFeatures();
   const col=item.type==='avatar'?'avatar':item.type==='frame'?'frame':item.type==='namecolor'?'name_color':item.type==='profilebg'?'profile_bg':'title';
