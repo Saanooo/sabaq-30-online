@@ -667,7 +667,10 @@ body{overflow-x:clip}
 .profbg-galaxy{background:radial-gradient(circle at 20% 15%,rgba(167,139,250,.55),transparent 45%),radial-gradient(circle at 82% 20%,rgba(34,211,238,.4),transparent 40%),linear-gradient(160deg,#1e1b4b,#0b1026 70%)!important}
 .profbg-sunset{background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.5),transparent 55%),linear-gradient(160deg,#7c2d12,#1f1026 75%)!important}
 
-.sharebtn{background:linear-gradient(145deg,#22c55e,#0e9f6e)!important;color:#fff!important;box-shadow:0 12px 28px rgba(34,197,94,.30),inset 0 1px 0 rgba(255,255,255,.28)}
+/* زر المشاركة: كل مساحته الظاهرة قابلة للكبس */
+.sharebtn{border-radius:10px!important;display:flex!important;width:100%!important;min-height:62px;padding:16px 20px!important;position:relative;z-index:3;pointer-events:auto!important;cursor:pointer;touch-action:manipulation;background:linear-gradient(145deg,#22c55e,#0e9f6e)!important;color:#fff!important;box-shadow:0 12px 28px rgba(34,197,94,.30),inset 0 1px 0 rgba(255,255,255,.28)}
+.sharebtn *{pointer-events:none!important}
+button>*{pointer-events:none}
 .kidscard{background:linear-gradient(150deg,rgba(244,114,182,.20),rgba(56,189,248,.16),rgba(74,222,128,.16))!important;border-color:rgba(244,114,182,.45)!important}
 .kidsages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .kidsages button{min-height:74px;font-size:19px;font-weight:700;border-radius:22px}
@@ -688,7 +691,7 @@ body{overflow-x:clip}
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
 let token=localStorage.getItem('s30token')||'',me=null,items=[],owned=[],inventory={},countries=[],modesList=[],roomCode=localStorage.getItem('s30room')||'',room=null,poll=null,orderSel=[],pickSel=[],section='play';
-let lastRoomSig='',roomSeq=0,serverOffset=0,pendingAns=null,pendingBuzz=false,pendingPicks=false,optimisticBid=null;
+let lastRoomSig='',roomSeq=0,lastQScrollKey='',serverOffset=0,pendingAns=null,pendingBuzz=false,pendingPicks=false,optimisticBid=null;
 function qKey(st){if(!st)return'';const q=st.question||{};return [st.mode,st.modeIndex,st.round,st.deadline,q.q||'',q.visual?JSON.stringify(q.visual):'',st.phase==='pickcat'?'pickcat':''].join('|')}
 function updateTimers(){if(!room||!room.state||!room.state.deadline)return;const left=Math.max(0,Math.ceil((room.state.deadline-(Date.now()+serverOffset))/1000));
  document.querySelectorAll('[data-ttext]').forEach(e=>{e.textContent=left+' ثوانٍ'+(e.dataset.ttext==='know'?' • 3 أخطاء وتخرج':'')});
@@ -760,9 +763,9 @@ robot:'M12 2a1.5 1.5 0 0 1 1.5 1.5V5h5A2.5 2.5 0 0 1 21 7.5v9A2.5 2.5 0 0 1 18.5
 const ICON_COLORS={play:'#22c55e',users:'#1877f2',cart:'#ff7a45',trophy:'#f5b301',gear:'#9aa3b2',star:'#ffc531',bell:'#f5b301',bulb:'#f5b301',gavel:'#a06a3b',image:'#2f8cff',check:'#22c55e',list:'#8b5cf6',quote:'#ec4899',scroll:'#d97706',target:'#ef4444',sparkles:'#f59e0b',door:'#22c55e',key:'#f5b301',crown:'#ffc531',medal:'#f5b301',globe:'#2f8cff',music:'#ec4899',sound:'#2f8cff',palette:'#8b5cf6',gamepad:'#22c55e',flag:'#ef4444',clock:'#f5b301',flask:'#06b6d4',bank:'#d97706',leaf:'#22c55e',brush:'#ec4899',dice:'#8b5cf6'};
 function ic(name,color){return `<svg class="icn" viewBox="0 0 24 24" fill="${color||ICON_COLORS[name]||'#fff'}" aria-hidden="true"><path d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg>`}
 function icWrap(name,bg){return `<span class="icwrap" style="background:${bg||'linear-gradient(145deg,#3b82f6,#1877f2)'}"><svg viewBox="0 0 24 24" fill="#fff"><path d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg></span>`}
-const MODE_STYLE={know:['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'],auction:['gavel','linear-gradient(145deg,#c47b4a,#8a4b2a)'],bell:['bell','linear-gradient(145deg,#ffc531,#ff7a45)'],picture:['image','linear-gradient(145deg,#38bdf8,#1877f2)'],tf:['check','linear-gradient(145deg,#4ade80,#16a34a)'],order:['list','linear-gradient(145deg,#a78bfa,#7c3aed)'],quote:['quote','linear-gradient(145deg,#f472b6,#db2777)'],proverb:['scroll','linear-gradient(145deg,#fbbf24,#d97706)'],category:['target','linear-gradient(145deg,#f87171,#dc2626)'],flags:['flag','linear-gradient(145deg,#38bdf8,#2563eb)'],kids:['balloon','linear-gradient(145deg,#f472b6,#38bdf8)'],deen:['moon','linear-gradient(145deg,#10b981,#065f46)'],golden:['sparkles','linear-gradient(145deg,#fde047,#f59e0b)']};
+const MODE_STYLE={know:['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'],auction:['gavel','linear-gradient(145deg,#c47b4a,#8a4b2a)'],bell:['bell','linear-gradient(145deg,#ffc531,#ff7a45)'],picture:['image','linear-gradient(145deg,#38bdf8,#1877f2)'],tf:['check','linear-gradient(145deg,#4ade80,#16a34a)'],order:['list','linear-gradient(145deg,#a78bfa,#7c3aed)'],quote:['quote','linear-gradient(145deg,#f472b6,#db2777)'],proverb:['scroll','linear-gradient(145deg,#fbbf24,#d97706)'],category:['target','linear-gradient(145deg,#f87171,#dc2626)'],flags:['flag','linear-gradient(145deg,#38bdf8,#2563eb)'],kids:['sparkles','linear-gradient(145deg,#f472b6,#38bdf8)'],deen:['moon','linear-gradient(145deg,#10b981,#065f46)'],golden:['sparkles','linear-gradient(145deg,#fde047,#f59e0b)']};
 function modeIcon(m){const s=MODE_STYLE[m]||['dice','linear-gradient(145deg,#a78bfa,#7c3aed)'];return icWrap(s[0],s[1])}
-const CAT_STYLE={'أطفال 🎈':['balloon','linear-gradient(145deg,#f472b6,#38bdf8)'],'جغرافيا':['globe','linear-gradient(145deg,#38bdf8,#1877f2)'],'علوم':['flask','linear-gradient(145deg,#22d3ee,#0891b2)'],'تاريخ':['bank','linear-gradient(145deg,#fbbf24,#d97706)'],'طبيعة':['leaf','linear-gradient(145deg,#4ade80,#16a34a)'],'دين وقرآن':['moon','linear-gradient(145deg,#10b981,#065f46)']};
+const CAT_STYLE={'العقول الصغيرة':['sparkles','linear-gradient(145deg,#f472b6,#38bdf8)'],'جغرافيا':['globe','linear-gradient(145deg,#38bdf8,#1877f2)'],'علوم':['flask','linear-gradient(145deg,#22d3ee,#0891b2)'],'تاريخ':['bank','linear-gradient(145deg,#fbbf24,#d97706)'],'طبيعة':['leaf','linear-gradient(145deg,#4ade80,#16a34a)'],'دين وقرآن':['moon','linear-gradient(145deg,#10b981,#065f46)']};
 function catIcon(c){const s=CAT_STYLE[c]||['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'];return icWrap(s[0],s[1])}
 
 const ITEM_STYLE={
@@ -1134,7 +1137,7 @@ ${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')}
 <p class="muted">مباراة فردية كاملة ضد خصم كمبيوتر، اختر الصعوبة وكلما صعّبتها كبرت مكافأة الفوز. الأسئلة لا تتكرر عليك حتى تستنفد البنك كله.</p>
 <div class="modes">${[['easy','سهل 🌱','مكافأة +10'],['medium','متوسط ⚡','مكافأة +25'],['hard','صعب 🔥','مكافأة +50'],['pro','محترف 👑','مكافأة +100']].map(([d,n,b])=>`<div class="mode ${soloDiff===d?'on':''}" onclick="setDiff('${d}')">${n}<br><small class="muted">${b}</small></div>`).join('')}</div>
 <button class="gold" onclick="soloRoom()">${ic('robot','#3a2700')} العب لحالك ضد الكمبيوتر 🤖</button></div>
-<div class="card kidscard"><h3>${ic('balloon','#f472b6')} طور الأطفال 🎈</h3><p class="muted">أسئلة سهلة ومبهجة لتقوية عقول الصغار: ألوان وحيوانات وأرقام وحروف… بلا وقت وبلا ضغط، يفكّر الطفل على مهله 🌈</p><div class="kidsages"><button style="background:linear-gradient(145deg,#f472b6,#db2777)" onclick="kidsRoom('5-7')">🌸 5–7 سنوات</button><button style="background:linear-gradient(145deg,#38bdf8,#2563eb)" onclick="kidsRoom('8-10')">🚀 8–10 سنوات</button><button style="background:linear-gradient(145deg,#4ade80,#16a34a)" onclick="kidsRoom('11-12')">🏆 11–12 سنة</button></div></div>
+<div class="card kidscard"><h3>${ic('sparkles','#f472b6')} العقول الصغيرة</h3><p class="muted">أسئلة سهلة ومبهجة لتقوية عقول الصغار: ألوان وحيوانات وأرقام وحروف… بلا وقت وبلا ضغط، يفكّر الطفل على مهله 🌈</p><div class="kidsages"><button style="background:linear-gradient(145deg,#f472b6,#db2777)" onclick="kidsRoom('5-7')">🌸 5–7 سنوات</button><button style="background:linear-gradient(145deg,#38bdf8,#2563eb)" onclick="kidsRoom('8-10')">🚀 8–10 سنوات</button><button style="background:linear-gradient(145deg,#4ade80,#16a34a)" onclick="kidsRoom('11-12')">🏆 11–12 سنة</button></div></div>
 <div class="card"><h3>${ic('flag')} أطوار اللعب</h3><div class="modes">${modesList.map(([m,n])=>`<div class="mode">${modeIcon(m)}${n}</div>`).join('')}</div></div>`}
 async function createRoom(){const j=await api('createroom',{});enterRoom(j.code)}
 function setDiff(d){soloDiff=d;localStorage.setItem('s30diff',d);home()}
@@ -1167,7 +1170,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
    if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">'+ic('refresh','#3a2700')+' العب مجددًا</button>';
  }else{
    if(st.mode==='know'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)}</div><div class="thintimer ${left<=3?'low':''}"><div data-tbar="10" style="width:${Math.min(100,left/10*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext="know">${left} ثوانٍ • 3 أخطاء وتخرج</div>`}
-   else if(st.mode==='kids'){h+=`<div class="big">${modeIcon(st.mode)} أطفال 🎈 • سؤال ${st.round+1}</div><p style="text-align:center" class="muted">🌈 فكّر على مهلك، ما في وقت ولا عجلة</p>`}
+   else if(st.mode==='kids'){h+=`<div class="big">${modeIcon(st.mode)} سؤال ${st.round+1}</div><p style="text-align:center" class="muted">🌈 فكّر على مهلك، ما في وقت ولا عجلة</p>`}
    else if(st.mode==='bell'||st.mode==='tf'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div>`}
    else{const total=st.mode==='auction'&&!st.auctionPicking?12:30;h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div><div class="thintimer ${left<=5?'low':''}"><div data-tbar="${total}" style="width:${Math.min(100,left/total*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext>${left} ثوانٍ</div>`}
    const q=st.question||{};
@@ -1208,11 +1211,12 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
  h+='<button class="alt" onclick="leaveRoom()">'+ic('door')+' مغادرة الغرفة</button></div>';
  const chatVal=$('chatinput')?$('chatinput').value:'';const chatFocus=document.activeElement&&document.activeElement.id==='chatinput';
  $('app').innerHTML=h;updateTimers();chatSig='';updateChatDOM(true);
+ const qk=st.phase==='question'?room.code+'|'+st.modeIndex+'|'+st.mode+'|'+st.round:'';if(qk&&qk!==lastQScrollKey){lastQScrollKey=qk;window.scrollTo({top:0,left:0,behavior:'instant'})}if(st.phase==='lobby')lastQScrollKey='';
  if(chatVal&&$('chatinput')){$('chatinput').value=chatVal;if(chatFocus)$('chatinput').focus()}
 }
 async function toggleMode(m){let modes=[...room.state.modes];modes=modes.includes(m)?modes.filter(x=>x!==m):[...modes,m];await api('setmodes',{code:roomCode,modes});loadRoom()}
 async function setKidsAge(a){try{await api('setmodes',{code:roomCode,modes:room.state.modes,kidsAge:a});loadRoom()}catch(e){alert(e.message)}}
-async function startMatch(){orderSel=[];pickSel=[];try{await api('start',{code:roomCode});loadRoom()}catch(e){alert(e.message)}}
+async function startMatch(){window.scrollTo({top:0,left:0,behavior:'instant'});orderSel=[];pickSel=[];try{await api('start',{code:roomCode});loadRoom()}catch(e){alert(e.message)}}
 async function answer(choice,btn){const key=room?qKey(room.state):'';if(pendingAns&&pendingAns.key===key)return;pendingAns={key,choice};
  if(btn){btn.classList.add('sel')}document.querySelectorAll('#app .opt').forEach(b=>{b.disabled=true});sfx('click');if(navigator.vibrate)navigator.vibrate(15);
  try{const j=await api('answer',{code:roomCode,choice});if(j.retry){pendingAns=null;lastRoomSig='';alert('غلط! بس عندك فرصة ثانية 🛟 جاوب مرة تانية');loadRoom();return}if(j.flash){sfx(j.flash.correct?'good':'buzz');if(navigator.vibrate)navigator.vibrate(j.flash.correct?40:[60,40,60])}}catch(e){pendingAns=null;lastRoomSig='';if(room)renderRoom(true);alert(e.message);return}loadRoom()}
