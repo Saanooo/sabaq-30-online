@@ -870,6 +870,87 @@ button>*{pointer-events:none}
 .frame-anchor{--fc:#d97706}
 .frame-guitar{--fc:#b45309}
 .frame-rain{--fc:#38bdf8}
+
+/* ===== أيقونات متجر دائرية flat على مبدأ Google: لون واحد مسطح، بلا تدرّج ولا ظل 3D ===== */
+.flaticon{display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;box-shadow:none}
+.flaticon svg{width:44px;height:44px;filter:none}
+.flaticon.rar-epic{box-shadow:0 0 0 3px rgba(167,139,250,.85)}
+.flaticon.rar-legendary{box-shadow:0 0 0 4px #f6c453,0 0 0 7px rgba(246,196,83,.28)}
+.shop .item .icon{margin:14px auto 10px}
+.shoptabs button .tabic{border-radius:50%;box-shadow:none}
+.shoptabs button .tabic.avatar{background:rgba(66,133,244,.20)}
+.shoptabs button .tabic.frame{background:rgba(124,77,255,.20)}
+.shoptabs button .tabic.title{background:rgba(249,171,0,.20)}
+.shoptabs button .tabic.boost{background:rgba(52,168,83,.20)}
+.shoptabs button .tabic.pack{background:rgba(234,67,53,.18)}
+/* ===== تدرّج التأثيرات: عادي بلا أي تأثير، ملحمي بسيط خفيف، أسطوري خارق ===== */
+/* إطارات عادية: ثابتة تمامًا (حتى الجليد والورد والمطر) */
+.avatar.fr-common .frsvg,.frameonly.fr-common .frsvg{animation:none!important;filter:drop-shadow(0 3px 6px rgba(0,0,0,.40))!important}
+/* إطارات ملحمية: نبض هادئ واحد خفيف بدل تأثيرات الطبيعة القوية */
+.avatar.fr-epic .frsvg,.frameonly.fr-epic .frsvg{animation:frEpicSoft 3.4s ease-in-out infinite alternate!important}
+@keyframes frEpicSoft{from{transform:translate(-50%,-50%) scale(1);filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)) brightness(1)}to{transform:translate(-50%,-50.6%) scale(1.02);filter:drop-shadow(0 5px 12px rgba(167,139,250,.45)) brightness(1.14)}}
+/* إطارات أسطورية: تأثير طبيعتها القوي كما هو + هالة نابضة حولها بالمتجر */
+.frameonly.fr-legendary:before{animation:frLegHalo 1.8s ease-in-out infinite alternate}
+@keyframes frLegHalo{from{box-shadow:inset 0 0 0 1px rgba(246,196,83,.35),0 0 0 0 rgba(246,196,83,.0),0 14px 30px rgba(0,0,0,.4)}to{box-shadow:inset 0 0 0 2px rgba(246,196,83,.75),0 0 34px 6px rgba(246,196,83,.45),0 14px 30px rgba(0,0,0,.4)}}
+/* أفاتارات بالمتجر والبروفايل: عادي ثابت، ملحمي تنفّس خفيف، أسطوري هالة خارقة نابضة */
+.shop .item .avatar.av-common,.avatar.big.av-common{box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.shop .item .avatar.av-epic>img.avart,.avatar.big.av-epic>img.avart{animation:avEpicBreathe 3.2s ease-in-out infinite alternate}
+.shop .item .avatar.av-epic,.avatar.big.av-epic{box-shadow:0 0 0 2px rgba(167,139,250,.55),0 10px 26px rgba(0,0,0,.35)}
+@keyframes avEpicBreathe{from{transform:scale(1)}to{transform:scale(1.025)}}
+.shop .item .avatar.av-legendary,.avatar.big.av-legendary{animation:avLegAura 1.7s ease-in-out infinite alternate;border-radius:50%}
+.shop .item .avatar.av-legendary>img.avart,.avatar.big.av-legendary>img.avart{animation:avLegPulse 1.7s ease-in-out infinite alternate}
+@keyframes avLegAura{from{box-shadow:0 0 0 3px rgba(246,196,83,.85),0 0 18px 2px rgba(246,196,83,.35),0 16px 36px rgba(0,0,0,.4)}to{box-shadow:0 0 0 4px rgba(254,240,138,1),0 0 42px 10px rgba(246,196,83,.65),0 16px 36px rgba(0,0,0,.4)}}
+@keyframes avLegPulse{from{transform:scale(1);filter:brightness(1) saturate(1.05)}to{transform:scale(1.045);filter:brightness(1.16) saturate(1.3)}}
+@media(prefers-reduced-motion:reduce){.flaticon,.frameonly.fr-legendary:before,.shop .item .avatar.av-epic>img.avart,.avatar.big.av-epic>img.avart,.shop .item .avatar.av-legendary,.avatar.big.av-legendary,.shop .item .avatar.av-legendary>img.avart,.avatar.big.av-legendary>img.avart{animation:none!important}}
+
+/* بوكس إعدادات الصوت والخلفية بأسفل الملف: أكبر وأوضح، مسنن كبير */
+.profsettings{display:flex!important;align-items:center;justify-content:center;gap:14px;width:100%;min-height:84px;padding:20px 26px;border-radius:24px;font-size:19px;font-weight:650;line-height:1.5;color:#eef4ff;background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.045));border:1px solid rgba(199,219,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 32px rgba(0,0,0,.32)}
+.profsettings .profgear{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:none;border-radius:50%;background:rgba(246,196,83,.18)}
+.profsettings .profgear svg{width:32px;height:32px}
+.profsettings small{display:block;font-size:13.5px;font-weight:500;color:#aeb9cc;margin-top:2px}
+@media(min-width:900px){.profsettings{min-height:96px;padding:24px 32px;font-size:21px;border-radius:26px}.profsettings .profgear{width:60px;height:60px}.profsettings .profgear svg{width:37px;height:37px}.profsettings small{font-size:14.5px}}
+
+/* بار سفلي كمبيوتر: بعرض البار الفوقاني تقريبًا وبنفس أسلوبه، أزرار أكبر */
+@media(min-width:900px){
+ .nav{left:50%;right:auto;inset-inline:auto;transform:translateX(-50%);bottom:18px;width:min(1184px,calc(100% - 56px));padding:10px 14px;border:1px solid rgba(199,219,255,.16);border-radius:26px;background:linear-gradient(150deg,rgba(38,51,77,.88),rgba(20,27,45,.92));box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(20px) saturate(1.45);-webkit-backdrop-filter:blur(20px) saturate(1.45)}
+ .nav button{min-height:78px;font-size:15.5px;font-weight:600;gap:6px;border-radius:20px;padding:8px 6px}
+ .nav button svg{width:31px;height:31px}
+ .nav .navic{width:76px;height:44px;border-radius:999px}
+}
+
+/* إصلاحات قياس: بوكس الإعدادات بعرض كامل على الكمبيوتر، بار سفلي متمركز، تبويب مختار واضح */
+.shoptabs button.gold .tabic{background:#fff8e1}
+@media(min-width:900px){
+ #app>.profsettings{grid-column:1/-1}
+ .nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+}
+.profsettings{font-size:19px!important}
+@media(min-width:900px){.profsettings{font-size:21px!important}}
+/* شعارات طرق الدفع flat */
+.paylogo{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:10px;padding:5px 10px;min-height:34px;box-sizing:border-box;vertical-align:middle}
+.paylogo svg{display:block}
+.paylogo .payword{font-weight:800;font-size:15px;letter-spacing:.2px}
+.setrow .paylogo{margin-inline-end:10px}
+.payrow .pay{background:#fff;color:#20242e;border:1px solid rgba(255,255,255,.25);padding:4px 6px}
+.payrow .pay .paylogo{padding:2px 6px;min-height:28px}
+/* صفحة الأصدقاء: بوكسات على نمط واحد + أيقونة شخصين دائرية flat */
+.friendspage .sharebtn,.friendspage .row input,.friendspage .row button{border-radius:20px!important;min-height:62px}
+.friendspage .row{align-items:stretch}
+.friendspage .row input{flex:2;margin:0;padding:14px 18px;font-size:16px}
+.friendspage .row button{margin:0}
+.friendsic{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(66,133,244,.20);vertical-align:-13px;margin-inline-end:6px}
+.friendsic svg{width:24px;height:24px}
+.friendspage .empty .icwrap{border-radius:50%}
+/* لوحة الصدارة عريضة على الكمبيوتر + شريط تقدم الدوري */
+@media(min-width:900px){#app>.card.boardcard{grid-column:1/-1}}
+.leagueprog{background:rgba(255,255,255,.05);border:1px solid rgba(199,219,255,.13);border-radius:20px;padding:16px 18px;margin:12px 0}
+.leagueprog .lphead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:16px}
+.leagueprog .lpbar{height:16px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;margin:12px 0 8px}
+.leagueprog .lpbar>div{height:100%;border-radius:999px;background:linear-gradient(90deg,#6ea8ff,#34d399);transition:width .5s ease}
+.leagueprog .lpfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#aeb9cc;font-size:13.5px}
+
+/* العنصر المجهّز حاليًا: زر أخضر واضح «مجهّز ✓» */
+button.equippedbtn{background:#22c55e!important;color:#fff!important;box-shadow:0 10px 22px rgba(34,197,94,.35)!important;border:1px solid rgba(255,255,255,.25)!important;font-weight:700}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
@@ -1147,7 +1228,8 @@ const ITEM_STYLE={
  'frame-rain':['wave2','linear-gradient(145deg,#bae6fd,#38bdf8)'],
 };
 const TITLE_ICON={'كامل اليوم':'check','العقل الماسي':'gem','ملك المعلومات':'crown','سريع البديهة':'bolt','أسطورة الثلاثين':'trophy','عقل الموسوعة':'book','صيّاد الأسئلة':'target','نجم السهرة':'moon','بطل المزاد':'gavel','ملك الجرس':'bell','المذنّب الذهبي':'comet','حكيم الثلاثين':'owl','عقل العنقاء':'phoenix','سرّ أبو الهول':'sphinx','مجرّة العقول':'galaxy','عرش العبقرية':'throne','العقل اللانهائي':'infinity','فارس المعرفة':'knighthelm','قنّاص الإجابات':'crosshair','بوصلة الحكمة':'compass','خيميائي الأفكار':'potion','رائد المجرات':'rocket','سيّد الخرائط':'mappin','حارس الكنز':'chest','نسر السرعة':'eagle','ذئب الأسئلة':'wolfhead','تنين الذاكرة':'dragonhead','ملكة الشطرنج':'chessqueen','مهندس العقول':'brain','مايسترو المعلومات':'maestro','صقر الأعلام':'falcon','أسد الساحة':'lionhead','حوت المعرفة':'whale','منارة العقل':'lighthouse','نجم الصباح':'sunrise','هلال الحكمة':'crescentstar','وردة الذكاء':'tulip','فراشة الأفكار':'butterfly','نحلة المعرفة':'bee','سلحفاة الصبر':'turtleicon','أرنب السرعة':'rabbit','باندا الهدوء':'panda','قطّ الفضول':'cat','غزال الرشاقة':'deer','حصان السباق':'horse','سفينة الأسئلة':'ship','قطار الأفكار':'train','طائرة الورق':'kite','مظلة الحظ':'umbrella','قطعة الأحجية':'puzzle','المحقق الذكي':'magnifier','منبّه السرعة':'alarm','صافرة الانطلاق':'whistle','وسام الشرف':'rosette','شمعة المعرفة':'candle','مصباح الأمنيات':'genielamp','قبعة التخرج':'gradcap','نظارة الحكيم':'glasses','ريشة الكاتب':'feather','قلم الحكمة':'pennib','دفتر الملاحظات':'notebook','خريطة الكنز':'treasuremap'};
-function itemIcon(i){const s=ITEM_STYLE[i.id]||['medal','linear-gradient(145deg,#fbbf24,#d97706)'];return '<span class="icon">'+icWrap(s[0],s[1])+'</span>'}
+function flatHexA(hex,a){const n=parseInt(hex.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+function itemIcon(i){const s=ITEM_STYLE[i.id]||['medal','linear-gradient(145deg,#fbbf24,#d97706)'];const c=String(s[1]).match(/#[0-9a-f]{6}/gi)||['#fbbf24','#d97706'];const fg=c[c.length-1];const rar=i.rarity==='أسطوري'?' rar-legendary':i.rarity==='ملحمي'?' rar-epic':'';return '<span class="icon"><span class="flaticon'+rar+'" style="background:'+flatHexA(c[0],.20)+'"><svg viewBox="0 0 24 24" fill="'+fg+'"><path fill-rule="evenodd" d="'+(ICON_PATHS[s[0]]||ICON_PATHS.star)+'"/></svg></span></span>'}
 const AV_ICON={phoenix:['flame','#ff8a3d'],dragon:['flame','#4ade80'],lion:['crown','#ffc531'],wolf:['paw','#a8b6c8'],falcon:['wing','#7dd3fc'],knight:['shield','#c0c8d8'],astronaut:['helmet','#e8eef7'],emperor:['crown','#ffd54d'],robot:['robot','#7dd3fc'],gold:['frame','#ffc531'],fire:['flame','#ff5722'],ice:['snow','#7dd3fc']};
 const MODE_IC={know:'🧠',auction:'🔨',bell:'🔔',picture:'🖼️',tf:'✔️',order:'🔢',quote:'💬',proverb:'📜',category:'🎯',golden:'🌟',deen:'🕌',flags:'🚩'};
 const CAT_IC={'جغرافيا':'🌍','علوم':'🔬','تاريخ':'🏛️','طبيعة':'🌿','دين وقرآن':'🕌'};
@@ -1199,10 +1281,10 @@ function flyAvatar(el){
  if(avFlying||!el)return;const id=el.dataset.av||'phoenix';const art=AV_ART[id]||{fx:'hop',part:'✦'};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const rarity=avRarity(id);
- if(rarity==='عادي'){el.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});sfx('click');return}
+ if(rarity==='عادي'){sfx('click');return}
  const epic=rarity==='ملحمي';
  avFlying=true;sfx('good');if(navigator.vibrate)navigator.vibrate(25);
- const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight,size=epic?Math.min(210,Math.max(160,W*.55)):Math.min(340,Math.max(260,W*.86));
+ const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight,size=epic?Math.min(180,Math.max(140,W*.45)):Math.min(340,Math.max(260,W*.86));
  const fx=art.fx||'fly';
  const d=document.createElement('div');d.className='avfly fx-'+fx;d.dataset.av=id;
  d.innerHTML='<div class="avshadow"></div><canvas width="512" height="512"></canvas>';
@@ -1357,13 +1439,13 @@ function flyAvatar(el){
  else if(fx==='howl'||fx==='tails')frames=[F(0,0,.5,0),F(cx*.4,topY*.55,1,-4),F(cx,topY,1.1,-7),F(cx,topY-18,1.12,5),F(cx,topY,1.1,-6),F(cx*.3,topY*.5,1,0),F(0,0,.5,0)];
  else if(fx==='float'||fx==='hover'||fx==='rise')frames=[F(0,0,.5,0),F(cx*.4,topY*.6,1,-4),F(cx,topY,1.08,4),F(cx-W*.22,topY-30,1.05,-5),F(cx+W*.18,topY+20,1.05,5),F(0,0,.5,0)];
  else frames=[F(0,0,.5,0),F(cx*.35,topY*.45,1,-6),F(-W*.31,topY-10,1.08,-10),F(-W*.05,topY-65,1.12,3),F(W*.31,topY-10,1.08,10),F(cx*.3,topY*.5,1,5),F(0,0,.5,0)];
- const anim=d.animate(epic?[frames[0],frames[Math.floor(frames.length/2)],frames[frames.length-1]]:frames,{duration:epic?1500:3000,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
+ const anim=d.animate(epic?[frames[0],frames[Math.floor(frames.length/2)],frames[frames.length-1]]:frames,{duration:epic?1250:3000,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
  const glyph=art.part||AV_FX_PART[fx]||'✦';let n=0;
  const trail=setInterval(()=>{const b=d.getBoundingClientRect();const p=document.createElement('span');p.className='avpart';p.textContent=glyph;
   p.style.left=(b.left+b.width*(.2+Math.random()*.6))+'px';p.style.top=(b.top+b.height*(.5+Math.random()*.4))+'px';
   p.style.color=['#ffc531','#ff8a3d','#7dd3fc','#f48fb1'][n%4];document.body.appendChild(p);
   p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(Math.random()*40-20)}px,${fx==='swim'?-52:40}px) scale(.3)`,opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>p.remove();
-  if(++n>(epic?12:32))clearInterval(trail)},85);
+  if(++n>(epic?7:32))clearInterval(trail)},85);
  anim.onfinish=()=>{alive=false;clearInterval(trail);d.remove();avFlying=false};
  setTimeout(()=>{alive=false;if(d.parentNode)d.remove();avFlying=false},epic?2000:3800);
 }
@@ -1626,10 +1708,10 @@ function frameSVG(fid){if(typeof NEW_FRAMES!=='undefined'&&NEW_FRAMES[fid])retur
  return '<svg class="frsvg" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="frg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f6c453"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>'+inner+lux+'</svg>';
 }
 
-function frameRarityClass(fid){const it=(items||[]).find(i=>i.id===fid);const r=it?it.rarity:'';return r==='أسطوري'?' fr-legendary':r==='ملحمي'?' fr-epic':' fr-common'}
+function frameRarityClass(fid){const it=(items||[]).find(i=>i.id===fid);const r=it?it.rarity:'';return (r==='أسطوري'||String(r).includes('حصري')||['frame-champion','frame-stormcrown','frame-galaxychamp','frame-diamondking'].includes(fid))?' fr-legendary':r==='ملحمي'?' fr-epic':' fr-common'}
 function avatarHTML(u,small,big,fly,showFrame){const a=AV_ART[u.avatar]?u.avatar:'phoenix';
- return `<span class="avatar ${big?'big':small?'small':''}${showFrame?' frame-'+(u.frame||'frame-gold').replace('frame-','')+frameRarityClass(u.frame||'frame-gold'):''}" data-av="${a}" title="اكبسني!"${fly?` onclick="event.stopPropagation();flyAvatar(this)"`:''}><img class="avart" src="${avSrc(a)}" alt="" loading="${big?'eager':'lazy'}" decoding="async">${showFrame?frameSVG(u.frame||'frame-gold'):''}</span>`}
-function frameOnlyHTML(fid){return `<span class="frameonly ${fid}" title="إطار">${frameSVG(fid)}</span>`}
+ const _ar=avRarity(a);return `<span class="avatar ${big?'big':small?'small':''} ${_ar==='أسطوري'||String(_ar).includes('حصري')?'av-legendary':_ar==='ملحمي'?'av-epic':'av-common'}${showFrame?' frame-'+(u.frame||'frame-gold').replace('frame-','')+frameRarityClass(u.frame||'frame-gold'):''}" data-av="${a}" title="اكبسني!"${fly?` onclick="event.stopPropagation();flyAvatar(this)"`:''}><img class="avart" src="${avSrc(a)}" alt="" loading="${big?'eager':'lazy'}" decoding="async">${showFrame?frameSVG(u.frame||'frame-gold'):''}</span>`}
+function frameOnlyHTML(fid){return `<span class="frameonly ${fid}${frameRarityClass(fid)}" title="إطار">${frameSVG(fid)}</span>`}
 async function api(name,data,method){const r=await fetch('/api/'+name,{method:method||(data?'POST':'GET'),headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:data?JSON.stringify(data):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'خطأ');return j}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
@@ -1777,8 +1859,8 @@ function toggleOrder(o){if(pendingAns)return;orderSel=orderSel.includes(o)?order
 async function submitOrder(btn){const sel=[...orderSel];orderSel=[];await answer(sel,btn)}
 async function leaveRoom(){if(voiceOn)await toggleVoice();await api('leave',{code:roomCode});roomCode='';localStorage.removeItem('s30room');home()}
 async function friendsView(){clearInterval(poll);setSection('friends');const j=friendsCache||await api('friends');friendsCache=j;api('friends').then(x=>{friendsCache=x;if(section==='friends'&&JSON.stringify(x)!==JSON.stringify(j))friendsView()}).catch(()=>{});
- $('app').innerHTML=header()+`<div class="card"><h3>${ic('users')} الأصدقاء</h3><button class="sharebtn" onclick="shareGame(this)">${ic('send','#fff')} شارك اللعبة / ادعُ رفقاتك</button><p class="muted">ابعتهن الرابط واتساب أو أي تطبيق، وبعد ما يسجّلوا بيضيفوك باسمك «${me.name}» من هون.</p><div class="row"><input id="fq" placeholder="ابحث بالاسم المستعار" aria-label="ابحث بالاسم المستعار"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
- <h3>${ic('users')} أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)}${nameSpan(f.user)}</span><span>${f.status==='accepted'?'صديق '+ic('check','#4ade80'):f.incoming?`<button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<div class="empty">'+icWrap('users','var(--surface2)')+'<p>لا أصدقاء بعد<br>ابحث عن صديقك وأضفه لتلعبا معًا</p></div>'}</div>`}
+ $('app').innerHTML=header()+`<div class="card friendspage"><h3><span class="friendsic">${ic('users','#4285f4')}</span> الأصدقاء</h3><button class="sharebtn" onclick="shareGame(this)">${ic('send','#fff')} شارك اللعبة / ادعُ رفقاتك</button><p class="muted">ابعتهن الرابط واتساب أو أي تطبيق، وبعد ما يسجّلوا بيضيفوك باسمك «${me.name}» من هون.</p><div class="row"><input id="fq" placeholder="ابحث بالاسم المستعار" aria-label="ابحث بالاسم المستعار"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
+ <h3><span class="friendsic">${ic('users','#4285f4')}</span> أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)}${nameSpan(f.user)}</span><span>${f.status==='accepted'?'صديق '+ic('check','#4ade80'):f.incoming?`<button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<div class="empty">'+icWrap('users','var(--surface2)')+'<p>لا أصدقاء بعد<br>ابحث عن صديقك وأضفه لتلعبا معًا</p></div>'}</div>`}
 async function searchFriends(){const j=await api('search',{q:$('fq').value});$('fres').innerHTML=j.users.map(u=>`<div class="score"><span class="who">${avatarHTML(u,1)}${nameSpan(u)}</span><button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('request',${u.id})">${ic('plus','#fff')} إضافة</button></div>`).join('')||'<div class="empty"><p>لا نتائج مطابقة</p></div>'}
 async function friendAct(action,id){await api('friend',{action,id});friendsView()}
 let shopTab='avatar';
@@ -1790,6 +1872,17 @@ function shopTabIcon(t){
  if(t==='title')return `<span class="tabic title"><svg viewBox="0 0 48 48"><path d="M8 34L6 16l11 8 7-12 7 12 11-8-2 18z" fill="#f9ab00"/><rect x="8" y="36" width="32" height="5" rx="2.5" fill="#f9ab00"/></svg></span>`;
  return `<span class="tabic pack"><svg viewBox="0 0 48 48"><path d="M24 6l5.4 11.6L42 19.4l-9.2 8.7 2.4 12.4L24 34.4l-11.2 6.1 2.4-12.4L6 19.4l12.6-1.8z" fill="#ea4335"/></svg></span>`;
 }
+
+function payLogo(m){
+ if(m==='Visa')return '<span class="paylogo"><span class="payword" style="color:#1a1f71;font-style:italic;letter-spacing:1px">VISA</span></span>';
+ if(m==='Mastercard')return '<span class="paylogo"><svg width="38" height="24" viewBox="0 0 38 24"><circle cx="14" cy="12" r="10" fill="#eb001b"/><circle cx="24" cy="12" r="10" fill="#f79e1b" fill-opacity=".88"/></svg></span>';
+ if(m==='PayPal')return '<span class="paylogo"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M4 22L6.2 2h6.1a5.4 5.4 0 0 1 .9 10.7H8.6L7.8 22z" fill="#003087"/><path d="M8.5 22L10.4 6.5h5.2a4.6 4.6 0 0 1 .8 9.1h-3.8L12 22z" fill="#0079c1" fill-opacity=".85"/></svg><span class="payword" style="color:#003087">Pay<span style="color:#0079c1">Pal</span></span></span>';
+ if(m==='Google Pay')return '<span class="paylogo"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="#4285f4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34a853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#fbbc05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#ea4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A11.9 11.9 0 0 0 12 0 12 12 0 0 0 1.3 6.6l4.1 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg><span class="payword" style="color:#3c4043">Pay</span></span>';
+ if(m==='Apple Pay')return '<span class="paylogo"><svg width="19" height="23" viewBox="0 0 19 23"><path fill="#000" d="M15.6 12.9c0 2.9 2.5 3.9 2.6 3.9-.4 2.1-1.8 4.9-3.6 5-1.6.1-2-.9-3.9-.9s-2.4.9-3.9.9C5 21.8 2 17.3 2 13c0-2.2.9-4 2.3-5.1C5.6 7 7.2 6.5 8.7 6.6c1.4.1 2.3.9 3.6.9 1.2 0 2.5-1 4-.9 1.3.1 2.5.7 3.4 1.7-2.7 1.6-4.1 4.6-4.1 4.6zM13.3 4.6c.8-.9 1.3-2.2 1.1-3.5-1.1 0-2.4.7-3.2 1.6-.7.8-1.4 2.1-1.2 3.4 1.2.1 2.5-.6 3.3-1.5z"/></svg><span class="payword" style="color:#000">Pay</span></span>';
+ return '<span class="paylogo"><span class="payword">'+m+'</span></span>';
+}
+
+function isEquipped(i){if(!me||!i)return false;if(i.type==='avatar')return me.avatar===i.id;if(i.type==='frame')return ('frame-'+String(me.frame||'').replace('frame-',''))===i.id;if(i.type==='title')return me.title===i.id||me.title===i.name;if(i.type==='profilebg')return me.profileBg===i.id;if(i.type==='namecolor')return !!i.color&&me.nameColor===i.color;return false}
 function shopView(tab){clearInterval(poll);setSection('shop');if(tab)shopTab=tab;const c=countries.find(x=>x.code===me.country);
  const TYPE_IC={avatar:'أفاتار',frame:'إطار',title:'لقب',pack:'حزمة نجوم',boost:'مساعدة ومميزات',namecolor:'لون اسم',sticker:'ملصقات',profilebg:'خلفية بروفايل'};
  const TABS=[['avatar','الأفاتارات','image','linear-gradient(145deg,#38bdf8,#1877f2)'],['frame','الإطارات','sparkles','linear-gradient(145deg,#a78bfa,#7c3aed)'],['title','الألقاب','crown','linear-gradient(145deg,#fbbf24,#b45309)'],['boost','مساعدات ومميزات','bolt','linear-gradient(145deg,#34d399,#047857)'],['pack','باقات النجوم','star','linear-gradient(145deg,#f472b6,#db2777)']];
@@ -1797,9 +1890,9 @@ function shopView(tab){clearInterval(poll);setSection('shop');if(tab)shopTab=tab
  <div class="shoptabs">${TABS.map(([t,n,icn,bg])=>`<button class="${shopTab===t?'gold':'alt'}" onclick="shopView('${t}')">${shopTabIcon(t)}${n}<small>${(t==='boost'?items.filter(i=>['boost','namecolor','sticker','profilebg'].includes(i.type)).length:items.filter(i=>i.type===t&&i.excl!=='award').length)} عنصر</small></button>`).join('')}</div>
  <div class="shop">${items.filter(i=>i.excl!=='award'&&(shopTab==='boost'?['boost','namecolor','sticker','profilebg'].includes(i.type):i.type===shopTab)).sort((a,b)=>{const p=i=>i.excl==='stars'?((i.starPrice||Math.round((i.eur||0)*1000))/1000):(i.eur||0);return p(a)-p(b)}).map(i=>{const has=owned.includes(i.id)||me.dev;const cnt=inventory[i.id]||0;const consum=['help-fifty','help-time','help-skip','help-second','boost-x2','wheel-extra','daily-retry'].includes(i.id);return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id},0,0,1):i.type==='frame'?frameOnlyHTML(i.id):itemIcon(i)}</div>
  <b ${i.color?`style="color:${i.color}"`:''}>${i.name}</b><span class="rarity">${TYPE_IC[i.type]||''} • ${i.rarity}</span>${i.desc?`<div class="muted" style="font-size:12.5px;line-height:1.5">${i.desc}</div>`:''}${consum?`<div class="boostnote">عندك: ${cnt}${i.id==='boost-x2'&&inventory.boostActive?' • مفعّلة 🔥':''}</div>`:''}<div class="price">${i.starPrice?ic('star')+' '+i.starPrice+' نجمة':i.excl==='stars'?ic('star')+' '+i.price.stars+' نجمة':i.price.amount+' '+i.price.currency}</div>
- ${consum?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>${i.id==='boost-x2'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">فعّل المضاعفة 🔥</button>`:''}${i.id==='daily-retry'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">استخدمها الآن 📅</button>`:''}`:has?(i.type==='sticker'?`<button class="alt" disabled>${ic('check')} مفعّلة تلقائيًا</button>`:`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`):i.excl==='stars'?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`:`<button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button>`}</div>`}).join('')}</div>
+ ${consum?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>${i.id==='boost-x2'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">فعّل المضاعفة 🔥</button>`:''}${i.id==='daily-retry'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">استخدمها الآن 📅</button>`:''}`:has?(i.type==='sticker'?`<button class="alt" disabled>${ic('check')} مفعّلة تلقائيًا</button>`:isEquipped(i)?`<button class="equippedbtn" disabled>${ic('check','#fff')} مجهّز ✓</button>`:`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`):i.excl==='stars'?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`:`<button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button>`}</div>`}).join('')}</div>
  ${shopTab==='boost'?'<p class="muted" style="text-align:center">المساعدات تُستخدم باللعب الفردي والتحدي اليومي، مشان العدالة مع رفقاتك بالجماعي.</p>':''}
- <div class="payrow"><span class="pay"><i style="background:#1a1f71"></i>Visa</span><span class="pay"><i style="background:#eb001b"></i>Mastercard</span><span class="pay"><i style="background:#0070ba"></i>PayPal</span><span class="pay"><i style="background:#4285f4"></i>Google Pay</span><span class="pay"><i style="background:#e8eef7"></i>Apple Pay</span></div>
+ <div class="payrow">${['Visa','Mastercard','PayPal','Google Pay','Apple Pay'].map(m=>'<span class="pay">'+payLogo(m)+'</span>').join('')}</div>
  <p class="muted" style="text-align:center">الدفع الحقيقي يُفعّل عند ربط حساب التاجر، ولا يُخصم شيء الآن.</p></div>`}
 async function buy(id){try{await api('buy',{item:id});await loadMe();shopView()}catch(e){alert(e.message)}}
 async function useBoost(id){try{const j=await api('useitem',{item:id});if(j.inventory)inventory=j.inventory;await loadMe();alert(j.message||'تم ✅');if(id==='daily-retry')dailyView();else shopView('boost')}catch(e){alert(e.message)}}
@@ -1844,19 +1937,21 @@ function profileView(){clearInterval(poll);setSection('profile');const prog=Math
  <p class="muted">عند تغييرها تُسجَّل الخروج من الجلسات الأخرى وتبقى جلستك الحالية.</p></div>
  <div class="card"><h3>${ic('cart')} طرق الدفع والبطاقات</h3>
  <p class="muted">الدفع الحقيقي غير مفعّل بعد، لأنه لم يُربط حساب تاجر (PayPal/Stripe) باللعبة. لا تُدخل رقم بطاقتك هنا أبدًا: اللعبة لا تخزّن أرقام بطاقات خام، وعند تفعيل الدفع سيكون الربط والدفع عبر صفحة مزوّد الدفع الآمنة فقط.</p>
- ${['Visa','Mastercard','PayPal','Google Pay','Apple Pay'].map(m=>`<div class="setrow"><div><b>${m}</b><span class="muted">غير مربوطة • تُفعّل مع حساب التاجر</span></div><button class="alt" style="width:auto;min-height:44px;padding:8px 16px" onclick="payLinkInfo('${m}')">ربط</button></div>`).join('')}
+ ${['Visa','Mastercard','PayPal','Google Pay','Apple Pay'].map(m=>`<div class="setrow"><div><b>${payLogo(m)} ${m}</b><span class="muted">غير مربوطة • تُفعّل مع حساب التاجر</span></div><button class="alt" style="width:auto;min-height:44px;padding:8px 16px" onclick="payLinkInfo('${m}')">ربط</button></div>`).join('')}
  <label class="muted">طريقة الدفع المفضلة عند التفعيل</label>
  <select id="paypref">${['Visa','Mastercard','PayPal','Google Pay','Apple Pay'].map(m=>`<option ${payPref===m?'selected':''}>${m}</option>`).join('')}</select>
  <button class="alt" onclick="savePayPref()">${ic('save')} حفظ الطريقة المفضلة</button>
  <p class="muted">لا توجد بطاقات محفوظة في حسابك.</p></div>
-<button class="alt" onclick="settingsView()">${ic('gear')} الإعدادات: الصوت والخلفية والبلد</button>`}
+<button class="alt profsettings" onclick="settingsView()"><span class="profgear">${ic('gear','#f6c453')}</span><span>الإعدادات: الصوت والخلفية والبلد<small>صوت الخلفية والمؤثرات وصورة الخلفية وبلد التسعير</small></span></button>`}
 async function setCountry(){await api('setcountry',{country:$('pcountry').value});await loadMe();section==='settings'?settingsView():profileView()}
 async function devMode(){try{await api('developer',{code:$('devcode').value.trim()});await loadMe();section==='settings'?settingsView():profileView();alert('تم تفعيل وضع المطوّر، كل شيء مفتوح')}catch(e){alert(e.message)}}
 function logout(){token='';localStorage.removeItem('s30token');loginView()}
 let boardLeague='';
 async function boardView(league){clearInterval(poll);setSection('board');if(league!==undefined)boardLeague=league;
  const render=j=>{const medal=['#ffc531','#c0c8d8','#d98a4a'];
-  $('app').innerHTML=header()+'<div class="card"><h3>'+ic('trophy')+' لوحة الصدارة والدوريات</h3><p class="muted">دوريك: <b>'+(j.myLeague?j.myLeague.icon+' '+j.myLeague.name:'')+'</b> • الصعود حسب نقاطك الكلية</p><div class="leaguetabs"><button class="'+(!boardLeague?'gold':'alt')+'" onclick="boardView(\'\')">الكل</button>'+(j.leagues||[]).map(l=>'<button class="'+(boardLeague===l.id?'gold':'alt')+'" onclick="boardView(\''+l.id+'\')">'+l.icon+' '+l.name+'</button>').join('')+'</div>'+(j.users.length?j.users.map((u,i)=>`<div class="score"><span class="who">${medal[i]?'<span class="medal" style="background:'+medal[i]+'">'+(i+1)+'</span>':(i+1)+'.'} ${avatarHTML(u,1)}${nameSpan(u)} <small>${u.league?u.league.icon+' '+u.league.name:''}</small></span><span class="pts">${ic('trophy')} ${u.points}</span></div>`).join(''):'<p class="muted">لا لاعبين بهذا الدوري بعد</p>')+'</div>'};
+  const _lg=j.myLeague||{name:'البرونزي',icon:'🥉',min:0};const _next=(j.leagues||[]).find(l=>l.min>me.points);const _pct=_next?Math.max(0,Math.min(100,Math.round((me.points-_lg.min)/(_next.min-_lg.min)*100))):100;
+  const _lp='<div class="leagueprog"><div class="lphead"><span>دوريك الحالي: <b>'+_lg.icon+' '+_lg.name+'</b></span><span><b>'+me.points+'</b> نقطة</span></div><div class="lpbar"><div style="width:'+_pct+'%"></div></div><div class="lpfoot"><span>'+(_next?'ضايل <b>'+(_next.min-me.points)+' نقطة</b> لتصعد للدوري '+_next.icon+' '+_next.name:'أنت بأعلى دوري، حافظ على القمة! 🏆')+'</span><span>'+_pct+'%'+(_next?' نحو '+_next.name:'')+'</span></div></div>';
+  $('app').innerHTML=header()+'<div class="card boardcard"><h3>'+ic('trophy')+' لوحة الصدارة والدوريات</h3>'+_lp+'<div class="leaguetabs"><button class="'+(!boardLeague?'gold':'alt')+'" onclick="boardView(\'\')">الكل</button>'+(j.leagues||[]).map(l=>'<button class="'+(boardLeague===l.id?'gold':'alt')+'" onclick="boardView(\''+l.id+'\')">'+l.icon+' '+l.name+'</button>').join('')+'</div>'+(j.users.length?j.users.map((u,i)=>`<div class="score"><span class="who">${medal[i]?'<span class="medal" style="background:'+medal[i]+'">'+(i+1)+'</span>':(i+1)+'.'} ${avatarHTML(u,1)}${nameSpan(u)} <small>${u.league?u.league.icon+' '+u.league.name:''}</small></span><span class="pts">${ic('trophy')} ${u.points}</span></div>`).join(''):'<p class="muted">لا لاعبين بهذا الدوري بعد</p>')+'</div>'};
  if(boardCache&&boardCache._league===boardLeague)render(boardCache);
  try{const j=await api('leaderboard'+(boardLeague?'?league='+boardLeague:''));j._league=boardLeague;boardCache=j;if(section==='board')render(j)}catch(e){if(!boardCache)alert(e.message)}}
 function switchHTML(key){return `<button class="switch ${settings[key]?'on':''}" onclick="toggleSetting('${key}')" aria-label="تبديل"><i></i></button>`}
@@ -1890,7 +1985,7 @@ async function awardsView(){clearInterval(poll);setSection('events');window.scro
  <b>${a.unlocked?'✅':'🔒'} ${a.name}</b><div class="muted" style="font-size:13.5px;line-height:1.55">${a.desc}</div>
  <div class="awbar"><div style="width:${Math.round(a.progress/a.need*100)}%"></div></div>
  <small class="muted">${a.unlocked?'ربحتها! جهّزها من هون':'تقدمك: <bdi dir="ltr">'+a.progress+' / '+a.need+'</bdi>'}</small></div>
- ${a.unlocked?`<button onclick="equipAward('${a.item}')">تجهيز</button>`:''}</div>`).join('')}</div>
+ ${a.unlocked?(isEquipped(items.find(i=>i.id===a.item)||{id:a.item,type:a.type})?`<button class="equippedbtn" disabled>مجهّز ✓</button>`:`<button onclick="equipAward('${a.item}')">تجهيز</button>`):''}</div>`).join('')}</div>
  <button class="alt" onclick="home()">رجوع للرئيسية</button></div>`}
 async function equipAward(id){try{await api('equip',{item:id});await loadMe();alert('تجهّزت ✅');awardsView()}catch(e){alert(e.message)}}
 function eventsView(){clearInterval(poll);setSection('events');
