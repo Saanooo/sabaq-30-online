@@ -757,6 +757,7 @@ const ITEM_STYLE={
  'frame-rose':['rose','linear-gradient(145deg,#f9a8d4,#be185d)'],
  'frame-ocean':['wave2','linear-gradient(145deg,#38bdf8,#075985)'],
  'frame-rainbow':['rainbow','linear-gradient(145deg,#f87171,#f59e0b 35%,#22c55e 65%,#3b82f6)'],
+ 'pack-990':['bolt','linear-gradient(145deg,#6ee7b7,#059669)'],
  'pack-5500':['sparkles','linear-gradient(145deg,#f0abfc,#9333ea)'],
  'pack-11500':['star','linear-gradient(145deg,#fde047,#ca8a04)'],
  'pack-24000':['gem','linear-gradient(145deg,#67e8f9,#0369a1)'],
@@ -1186,9 +1187,9 @@ function shopTabIcon(t){
 function shopView(tab){clearInterval(poll);setSection('shop');if(tab)shopTab=tab;const c=countries.find(x=>x.code===me.country);
  const TYPE_IC={avatar:'أفاتار',frame:'إطار',title:'لقب',pack:'حزمة نجوم'};
  const TABS=[['avatar','الأفاتارات','image','linear-gradient(145deg,#38bdf8,#1877f2)'],['frame','الإطارات','sparkles','linear-gradient(145deg,#a78bfa,#7c3aed)'],['title','الألقاب','crown','linear-gradient(145deg,#fbbf24,#b45309)'],['pack','باقات النجوم','star','linear-gradient(145deg,#f472b6,#db2777)']];
- $('app').innerHTML=header()+`<div class="card"><h3>${ic('cart')} المتجر</h3><p class="muted">${ic('globe')} بلد التسعير: <b>${c?c.name:me.country}</b> • بعض العناصر بالنجوم وبعضها بالمال، وباقات النجوم عليها بونص. الأسعار تناسب مستوى المعيشة في بلدك.</p>
+ $('app').innerHTML=header()+`<div class="card"><h3>${ic('cart')} المتجر</h3><p class="muted">${ic('globe')} البلد: <b>${c?c.name:me.country}</b> • بعض العناصر بالنجوم وبعضها بالمال، وباقات النجوم عليها بونص.</p>
  <div class="shoptabs">${TABS.map(([t,n,icn,bg])=>`<button class="${shopTab===t?'gold':'alt'}" onclick="shopView('${t}')">${shopTabIcon(t)}${n}<small>${items.filter(i=>i.type===t).length} عنصر</small></button>`).join('')}</div>
- <div class="shop">${items.filter(i=>i.type===shopTab).map(i=>{const has=owned.includes(i.id)||me.dev;return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id},0,0,1):i.type==='frame'?frameOnlyHTML(i.id):itemIcon(i)}</div>
+ <div class="shop">${items.filter(i=>i.type===shopTab).sort((a,b)=>shopTab==='pack'?(a.eur||0)-(b.eur||0):0).map(i=>{const has=owned.includes(i.id)||me.dev;return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id},0,0,1):i.type==='frame'?frameOnlyHTML(i.id):itemIcon(i)}</div>
  <b>${i.name}</b><span class="rarity">${TYPE_IC[i.type]||''} • ${i.rarity}</span><div class="price">${i.excl==='stars'?ic('star')+' '+i.price.stars+' نجمة':i.excl==='eur'?i.price.amount+' '+i.price.currency+' ':ic('star')+' '+i.price.stars+' <span class="muted">أو</span> '+i.price.amount+' '+i.price.currency}</div>
  ${i.type!=='pack'&&has?`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`:i.excl==='stars'?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`:`<button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button>`}</div>`}).join('')}</div>
  <div class="payrow"><span class="pay"><i style="background:#1a1f71"></i>Visa</span><span class="pay"><i style="background:#eb001b"></i>Mastercard</span><span class="pay"><i style="background:#0070ba"></i>PayPal</span><span class="pay"><i style="background:#4285f4"></i>Google Pay</span><span class="pay"><i style="background:#e8eef7"></i>Apple Pay</span></div>
@@ -1231,7 +1232,7 @@ function profileView(){clearInterval(poll);setSection('profile');const prog=Math
  <select id="paypref">${['Visa','Mastercard','PayPal','Google Pay','Apple Pay'].map(m=>`<option ${payPref===m?'selected':''}>${m}</option>`).join('')}</select>
  <button class="alt" onclick="savePayPref()">${ic('save')} حفظ الطريقة المفضلة</button>
  <p class="muted">لا توجد بطاقات محفوظة في حسابك.</p></div>
-<button class="alt" onclick="settingsView()">${ic('gear')} الإعدادات: الصوت والخلفية وبلد التسعير</button>`}
+<button class="alt" onclick="settingsView()">${ic('gear')} الإعدادات: الصوت والخلفية والبلد</button>`}
 async function setCountry(){await api('setcountry',{country:$('pcountry').value});await loadMe();section==='settings'?settingsView():profileView()}
 async function devMode(){try{await api('developer',{code:$('devcode').value.trim()});await loadMe();section==='settings'?settingsView():profileView();alert('تم تفعيل وضع المطوّر، كل شيء مفتوح')}catch(e){alert(e.message)}}
 function logout(){token='';localStorage.removeItem('s30token');loginView()}
@@ -1253,7 +1254,7 @@ function settingsView(){clearInterval(poll);setSection('settings');
  <div class="setrow"><div><b>${ic('sound')} المؤثرات الصوتية</b><span class="muted">أصوات الأزرار والإجابات والجرس</span></div>${switchHTML('sfx')}</div>
  <div class="setrow"><div><b>${ic('palette')} خلفية متغيرة تلقائيًا</b><span class="muted">تتبدل الخلفية بهدوء كل فترة</span></div>${switchHTML('autoBg')}</div>
  <h3>${ic('image')} صورة الخلفية</h3><div class="bgs">${BGS.map(b=>`<div class="bgsw ${settings.bg===b.id?'on':''}" style="background:${b.css}" onclick="pickBg('${b.id}')">${b.name}</div>`).join('')}</div>
- <label class="muted">${ic('globe')} بلد التسعير</label><select id="pcountry">${countries.map(c=>`<option value="${c.code}" ${c.code===me.country?'selected':''}>${c.name}</option>`).join('')}</select>
+ <label class="muted">${ic('globe')} البلد</label><select id="pcountry">${countries.map(c=>`<option value="${c.code}" ${c.code===me.country?'selected':''}>${c.name}</option>`).join('')}</select>
  <button onclick="setCountry()">${ic('save','#fff')} حفظ البلد</button>
  <h3>${ic('tools')} وضع المطوّر</h3>${me.dev?'<p>مفعّل، كل شيء مفتوح لك مجانًا</p>':'<input id="devcode" placeholder="كود المطوّر"><button class="gold" onclick="devMode()">'+ic('key','#3a2700')+' تفعيل</button>'}
  <button class="alt" onclick="logout()">${ic('door')} تسجيل الخروج</button></div>`}
