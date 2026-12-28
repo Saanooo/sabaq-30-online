@@ -58,8 +58,8 @@ const ITEMS=[
 {id:'pack-24000',type:'pack',name:'حزمة 23990 نجمة',icon:'sparkles',rarity:'بونص +20%',eur:19.99,stars:23990,excl:'eur'},
 {id:'pack-65000',type:'pack',name:'حزمة 64990 نجمة',icon:'star',rarity:'بونص +30%',eur:49.99,stars:64990,excl:'eur'},
 ];
-const MODES=[['know','ماذا تعرف؟'],['auction','المزاد'],['bell','الجرس'],['picture','الصورة والكلمة'],['tf','صح أم خطأ'],['order','رتّبها'],['quote','من القائل؟'],['proverb','أكمل المثل'],['category','تحدي الفئة'],['flags','أعلام ومعالم'],['deen','دين وقرآن'],['golden','الجولة الذهبية']];
-const ROUNDS={know:1,auction:3,bell:5,picture:4,tf:5,order:3,quote:4,proverb:4,category:4,flags:5,deen:5,golden:3};
+const MODES=[['know','ماذا تعرف؟'],['auction','المزاد'],['bell','الجرس'],['picture','الصورة والكلمة'],['tf','صح أم خطأ'],['order','رتّبها'],['quote','من القائل؟'],['proverb','أكمل المثل'],['category','تحدي الفئة'],['flags','أعلام ومعالم'],['deen','دين وقرآن'],['kids','أطفال 🎈'],['golden','الجولة الذهبية']];
+const ROUNDS={know:1,auction:3,bell:5,picture:4,tf:5,order:3,quote:4,proverb:4,category:4,flags:5,deen:5,kids:8,golden:3};
 const BOT_ID=-1;
 const DIFFS={easy:{name:'سهل 🌱',acc:.45,delay:[3500,7000],bell:[3000,6500],bid:.45,bonus:10},medium:{name:'متوسط ⚡',acc:.65,delay:[2200,4500],bell:[1800,4000],bid:.65,bonus:25},hard:{name:'صعب 🔥',acc:.82,delay:[1400,3000],bell:[1000,2500],bid:.85,bonus:50},pro:{name:'محترف 👑',acc:.93,delay:[800,1800],bell:[600,1500],bid:.95,bonus:100}};
 const diffOf=st=>DIFFS[st.difficulty]||DIFFS.medium;
@@ -99,11 +99,11 @@ async function loadSeen(st){await ensureSeen();const humans=humansOf(st);
   st.seen=rows.map(r=>r.qkey)}
 async function freshQuestion(st,mode,cat){
   if(!st.seen)await loadSeen(st);
-  let q=Q.newQuestion(mode,cat,new Set(st.seen),st.difficulty||'medium');
+  let q=Q.newQuestion(mode,cat,new Set(st.seen),mode==='kids'?(st.kidsAge||'8-10'):(st.difficulty||'medium'));
   if(q.exhausted){ // استُنفد البنك: إعادة خلط من جديد
     await ensureSeen();const humans=humansOf(st);
     if(humans.length)await run(`DELETE FROM seen_questions WHERE qkey LIKE ? AND user_id IN (${humans.map(()=>'?').join(',')})`,mode+'|%',...humans);st.seen=st.seen.filter(k=>!k.startsWith(mode+'|'));
-    q=Q.newQuestion(mode,cat,new Set(st.seen),st.difficulty||'medium');
+    q=Q.newQuestion(mode,cat,new Set(st.seen),mode==='kids'?(st.kidsAge||'8-10'):(st.difficulty||'medium'));
   }
   st.seen.push(q.key);await ensureSeen();try{await run('INSERT OR IGNORE INTO generated_questions VALUES(?,?,?,?,?,?)',q.key,q.cat||mode,q.q,JSON.stringify(q.options||[]),q.answer??-1,now())}catch(e){}
   for(const id of humansOf(st))await run('INSERT OR IGNORE INTO seen_questions VALUES(?,?,?)',id,q.key,now());
@@ -115,7 +115,7 @@ async function startRound(st){
   st.mode=mode;st.phase='question';st.answers={};st.buzz=null;st.bids={};st.passed={};st.currentBid=0;st.bidder=null;st.picks=[];st.reveal=null;st.auctionPicking=false;st.knowFlash=null;st.knowWinner=null;
   if(mode==='category'&&st.round===0&&!st.category){st.phase='pickcat';st.question=null;st.deadline=now()+15000;st.catPicks={};scheduleBot(st);return}
   st.question=await freshQuestion(st,mode,st.category);
-  st.deadline=now()+(mode==='auction'||mode==='tf'?20000:mode==='know'?KNOW_TIME:30000);
+  st.deadline=mode==='kids'?now()+7*24*3600*1000:now()+(mode==='auction'||mode==='tf'?20000:mode==='know'?KNOW_TIME:30000);
   if(mode==='know'){st.knowErrors={};st.players.forEach(id=>st.knowErrors[id]=0);st.knowTurn=st.players[0]}
   scheduleBot(st);
 }
@@ -165,7 +165,7 @@ function reveal(st){
     correctText=q.correct.join(' ← ');
   }else{
     const base=mode==='golden'?30:mode==='category'?20:10;
-    for(const id of st.players){const a=st.answers[id];if(a&&a.choice===q.answer){const speed=Math.max(0,Math.round((st.deadline-a.at)/3000));st.scores[id]=(st.scores[id]||0)+base+speed}else if(mode==='bell'&&a&&a.choice!==undefined)st.scores[id]=(st.scores[id]||0)-5}
+    for(const id of st.players){const a=st.answers[id];if(a&&a.choice===q.answer){const speed=mode==='kids'?0:Math.max(0,Math.round((st.deadline-a.at)/3000));st.scores[id]=(st.scores[id]||0)+base+speed}else if(mode==='bell'&&a&&a.choice!==undefined)st.scores[id]=(st.scores[id]||0)-5}
     correctText=q.options[q.answer];
   }
   st.phase='reveal';st.reveal={correctText,answer:q.answer};st.deadline=now()+(mode==='tf'?1200:3500);
@@ -194,6 +194,7 @@ function botTick(st){
     st.botAt=now()+randIn(d.delay);return;
   }
   if(st.mode==='bell'){if(!st.buzz){st.buzz=BOT_ID;st.answers[BOT_ID]={choice:botChoice(st),at:now()};reveal(st)}return}
+  if(st.mode==='kids'&&!st.players.some(id=>id>0&&st.answers[id]))return; // بلا ضغط: الكمبيوتر ينتظر الطفل
   if(st.answers[BOT_ID])return;
   if(st.mode==='order'){st.answers[BOT_ID]=Math.random()<d.acc?[...st.question.correct]:Q.shuffle(st.question.items);return}
   st.answers[BOT_ID]={choice:botChoice(st),at:now()};
@@ -214,6 +215,7 @@ async function tick(st){
   if(st.phase==='question'&&st.mode==='know'){knowJudge(st,null);return}
   if(st.phase==='pickcat'){const picks=Object.values(st.catPicks||{});st.category=picks[0]||'جغرافيا';st.question=await freshQuestion(st,'category',st.category);st.phase='question';st.deadline=now()+30000;scheduleBot(st);return}
   if(st.phase==='question'){
+    if(st.mode==='kids')return; // أطفال: بلا مهلة نهائيًا
     if(st.mode==='auction'&&st.bidder&&!st.auctionPicking){st.auctionPicking=true;st.deadline=now()+30000;return}
     reveal(st);return;
   }
@@ -374,13 +376,13 @@ const api={
   return json(200,{friends:out})},
  async leaderboard(b,u){const rows=await all('SELECT * FROM users ORDER BY points DESC LIMIT 100');let users=rows.map(x=>({...pubUser(x),league:leagueOf(x.points)}));if(b.league)users=users.filter(x=>x.league.id===b.league);return json(200,{users:users.slice(0,20),leagues:LEAGUES,myLeague:leagueOf(u.points)})},
  async createroom(b,u){let code;do{code=String(Math.floor(1000+Math.random()*9000))}while(await getRoom(code));
-  const st={host:u.id,players:[u.id],modes:['know','auction','bell'],phase:'lobby',scores:{[u.id]:0},modeIndex:0,round:0,chat:[],signals:[],teamMode:false,teams:{[u.id]:0}};
+  const st={host:u.id,players:[u.id],modes:['know','auction','bell'],phase:'lobby',scores:{[u.id]:0},kidsAge:'8-10',modeIndex:0,round:0,chat:[],signals:[],teamMode:false,teams:{[u.id]:0}};
   await run('INSERT INTO rooms VALUES(?,?,?,?)',code,u.id,JSON.stringify(st),now());return json(200,{code})},
  async solo(b,u){let code;do{code=String(Math.floor(1000+Math.random()*9000))}while(await getRoom(code));
   const difficulty=DIFFS[b.difficulty]?b.difficulty:'medium';
   let modes=(b.modes||[]).filter(m=>MODES.some(x=>x[0]===m));if(!modes.length)modes=['know','bell','tf','auction'];
   modes=modes.filter(m=>m!=='golden');if((b.modes||[]).includes('golden'))modes.push('golden');
-  const st={host:u.id,players:[u.id,BOT_ID],modes,phase:'lobby',scores:{[u.id]:0,[BOT_ID]:0},modeIndex:0,round:0,solo:true,difficulty,chat:[],signals:[],teamMode:false,teams:{}};
+  const st={host:u.id,players:[u.id,BOT_ID],modes,phase:'lobby',scores:{[u.id]:0,[BOT_ID]:0},modeIndex:0,round:0,solo:true,difficulty,kidsAge:['5-7','8-10','11-12'].includes(b.kidsAge)?b.kidsAge:'8-10',chat:[],signals:[],teamMode:false,teams:{}};
   await run('INSERT INTO rooms VALUES(?,?,?,?)',code,u.id,JSON.stringify(st),now());return json(200,{code,difficulty})},
  async joinroom(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});
   if(r.state.solo)return json(400,{error:'هذه غرفة فردية ضد الكمبيوتر'});
@@ -392,7 +394,7 @@ const api={
  async setmodes(b,u){const r=await getRoom(b.code);if(!r||r.state.host!==u.id)return json(403,{error:'المضيف فقط'});
   let modes=(b.modes||[]).filter(m=>MODES.some(x=>x[0]===m));if(!modes.length)modes=['know'];
   modes=modes.filter(m=>m!=='golden');if((b.modes||[]).includes('golden'))modes.push('golden');
-  r.state.modes=modes;await saveRoom(r);return json(200,{ok:true})},
+  r.state.modes=modes;if(['5-7','8-10','11-12'].includes(b.kidsAge))r.state.kidsAge=b.kidsAge;await saveRoom(r);return json(200,{ok:true})},
  async start(b,u){const r=await getRoom(b.code);if(!r||r.state.host!==u.id)return json(403,{error:'المضيف فقط'});
   if(r.state.players.length<2)return json(400,{error:'تحتاج لاعبين على الأقل'});if(r.state.teamMode&&(r.state.players.length!==4||[0,1].some(t=>r.state.players.filter(id=>r.state.teams?.[id]===t).length!==2)))return json(400,{error:'فرق 2 ضد 2 تحتاج 4 لاعبين، لاعبين بكل فريق'});
   r.state.scores={};r.state.players.forEach(id=>r.state.scores[id]=0);r.state.modeIndex=0;r.state.round=0;r.state.category=null;await loadSeen(r.state);await startRound(r.state);await saveRoom(r);return json(200,{ok:true})},
