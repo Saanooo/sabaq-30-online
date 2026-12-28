@@ -3,17 +3,17 @@ import Q from './questions.js';
 const COUNTRIES={SY:{name:'سوريا',cur:'ل.س',factor:0.18,rate:2500},EG:{name:'مصر',cur:'ج.م',factor:0.35,rate:54},JO:{name:'الأردن',cur:'د.أ',factor:0.6,rate:0.77},LB:{name:'لبنان',cur:'ل.ل',factor:0.25,rate:95000},IQ:{name:'العراق',cur:'د.ع',factor:0.4,rate:1450},MA:{name:'المغرب',cur:'د.م.',factor:0.45,rate:10.8},DZ:{name:'الجزائر',cur:'د.ج',factor:0.4,rate:145},TN:{name:'تونس',cur:'د.ت',factor:0.45,rate:3.4},SA:{name:'السعودية',cur:'ر.س',factor:1,rate:4.1},AE:{name:'الإمارات',cur:'د.إ',factor:1,rate:4},QA:{name:'قطر',cur:'ر.ق',factor:1,rate:4},KW:{name:'الكويت',cur:'د.ك',factor:1,rate:0.34},DE:{name:'ألمانيا',cur:'€',factor:1,rate:1},EU:{name:'أوروبا',cur:'€',factor:1,rate:1},US:{name:'أمريكا',cur:'$',factor:1.1,rate:1.08},TR:{name:'تركيا',cur:'₺',factor:0.5,rate:38}};
 const ITEMS=[
 {id:'phoenix',type:'avatar',name:'العنقاء النارية',icon:'phoenix',rarity:'أسطوري',eur:4.99},
-{id:'dragon',type:'avatar',name:'التنين الذهبي',icon:'dragon',rarity:'أسطوري',eur:4.99},
+{id:'dragon',type:'avatar',name:'التنين الذهبي',icon:'dragon',rarity:'أسطوري',eur:4.99,excl:'eur'},
 {id:'lion',type:'avatar',name:'الأسد الملك',icon:'lion',rarity:'ملحمي',eur:2.99},
 {id:'wolf',type:'avatar',name:'ذئب الليل',icon:'wolf',rarity:'ملحمي',eur:2.99},
 {id:'falcon',type:'avatar',name:'الصقر الحر',icon:'falcon',rarity:'نادر',eur:1.99},
 {id:'knight',type:'avatar',name:'الفارس',icon:'knight',rarity:'نادر',eur:1.99},
 {id:'astronaut',type:'avatar',name:'رائد الفضاء',icon:'astronaut',rarity:'ملحمي',eur:2.99},
-{id:'emperor',type:'avatar',name:'الإمبراطور',icon:'emperor',rarity:'أسطوري',eur:5.99},
+{id:'emperor',type:'avatar',name:'الإمبراطور',icon:'emperor',rarity:'أسطوري',eur:5.99,excl:'eur'},
 {id:'griffin',type:'avatar',name:'الغريفن الأسطوري',icon:'griffin',rarity:'أسطوري',eur:5.99},
-{id:'unicorn',type:'avatar',name:'اليونيكورن',icon:'unicorn',rarity:'أسطوري',eur:5.99},
+{id:'unicorn',type:'avatar',name:'اليونيكورن',icon:'unicorn',rarity:'أسطوري',eur:5.99,excl:'stars'},
 {id:'kraken',type:'avatar',name:'الكراكن',icon:'kraken',rarity:'أسطوري',eur:6.99},
-{id:'kitsune',type:'avatar',name:'ثعلب التسعة ذيول',icon:'kitsune',rarity:'أسطوري',eur:6.99},
+{id:'kitsune',type:'avatar',name:'ثعلب التسعة ذيول',icon:'kitsune',rarity:'أسطوري',eur:6.99,excl:'stars'},
 {id:'moonwolf',type:'avatar',name:'ذئب القمر',icon:'moonwolf',rarity:'أسطوري',eur:5.49},
 {id:'icedragon',type:'avatar',name:'التنين الجليدي',icon:'icedragon',rarity:'أسطوري',eur:5.99},
 {id:'pegasus',type:'avatar',name:'الحصان المجنّح',icon:'pegasus',rarity:'أسطوري',eur:6.49},
@@ -21,24 +21,24 @@ const ITEMS=[
 {id:'hydra',type:'avatar',name:'الهيدرا',icon:'hydra',rarity:'أسطوري',eur:6.99},
 {id:'cerberus',type:'avatar',name:'السيربيروس',icon:'cerberus',rarity:'أسطوري',eur:6.99},
 {id:'turtle',type:'avatar',name:'السلحفاة البحرية',icon:'turtle',rarity:'ملحمي',eur:2.99},
-{id:'frame-gold',type:'frame',name:'إطار ذهبي متوهج',icon:'gold',rarity:'ملحمي',eur:1.99},
-{id:'frame-fire',type:'frame',name:'إطار اللهب',icon:'fire',rarity:'أسطوري',eur:3.99},
+{id:'frame-gold',type:'frame',name:'إطار ذهبي متوهج',icon:'gold',rarity:'ملحمي',eur:1.99,excl:'eur'},
+{id:'frame-fire',type:'frame',name:'إطار اللهب',icon:'fire',rarity:'أسطوري',eur:3.99,excl:'eur'},
 {id:'frame-ice',type:'frame',name:'إطار الجليد',icon:'ice',rarity:'نادر',eur:0.99},
-{id:'title-king',type:'title',name:'ملك المعلومات',icon:'crown',rarity:'أسطوري',eur:2.99},
-{id:'title-fast',type:'title',name:'سريع البديهة',icon:'bolt',rarity:'نادر',eur:0.99},
-{id:'title-legend',type:'title',name:'أسطورة الثلاثين',icon:'trophy',rarity:'أسطوري',eur:3.99},
+{id:'title-king',type:'title',name:'ملك المعلومات',icon:'crown',rarity:'أسطوري',eur:1.95},
+{id:'title-fast',type:'title',name:'سريع البديهة',icon:'bolt',rarity:'نادر',eur:1.00},
+{id:'title-legend',type:'title',name:'أسطورة الثلاثين',icon:'trophy',rarity:'أسطوري',eur:1.99},
 {id:'frame-emerald',type:'frame',name:'إطار الزمرد',icon:'leaf',rarity:'نادر',eur:1.49},
-{id:'frame-violet',type:'frame',name:'إطار البنفسج الملكي',icon:'gem',rarity:'ملحمي',eur:2.49},
+{id:'frame-violet',type:'frame',name:'إطار البنفسج الملكي',icon:'gem',rarity:'ملحمي',eur:2.49,excl:'stars'},
 {id:'frame-rose',type:'frame',name:'إطار الورد',icon:'rose',rarity:'نادر',eur:1.29},
 {id:'frame-ocean',type:'frame',name:'إطار موج البحر',icon:'wave2',rarity:'ملحمي',eur:2.29},
-{id:'frame-rainbow',type:'frame',name:'إطار قوس قزح',icon:'rainbow',rarity:'أسطوري',eur:4.49},
+{id:'frame-rainbow',type:'frame',name:'إطار قوس قزح',icon:'rainbow',rarity:'أسطوري',eur:4.49,excl:'stars'},
 {id:'title-encyclopedia',type:'title',name:'عقل الموسوعة',icon:'book',rarity:'ملحمي',eur:1.99},
 {id:'title-hunter',type:'title',name:'صيّاد الأسئلة',icon:'target',rarity:'نادر',eur:1.29},
 {id:'title-nightstar',type:'title',name:'نجم السهرة',icon:'moon',rarity:'ملحمي',eur:1.79},
-{id:'title-auction',type:'title',name:'بطل المزاد',icon:'gavel',rarity:'ملحمي',eur:2.29},
-{id:'title-bell',type:'title',name:'ملك الجرس',icon:'bell',rarity:'أسطوري',eur:3.49},
-{id:'title-comet',type:'title',name:'المذنّب الذهبي',icon:'comet',rarity:'أسطوري',eur:4.49},
-{id:'title-sage',type:'title',name:'حكيم الثلاثين',icon:'owl',rarity:'أسطوري',eur:4.99},
+{id:'title-auction',type:'title',name:'بطل المزاد',icon:'gavel',rarity:'ملحمي',eur:1.89},
+{id:'title-bell',type:'title',name:'ملك الجرس',icon:'bell',rarity:'أسطوري',eur:1.92},
+{id:'title-comet',type:'title',name:'المذنّب الذهبي',icon:'comet',rarity:'أسطوري',eur:1.98,excl:'stars'},
+{id:'title-sage',type:'title',name:'حكيم الثلاثين',icon:'owl',rarity:'أسطوري',eur:2.00,excl:'stars'},
 {id:'pack-1000',type:'pack',name:'حزمة 1000 نجمة',icon:'star',rarity:'حزمة',eur:1,stars:1000},
 {id:'pack-5500',type:'pack',name:'حزمة 5500 نجمة',icon:'sparkles',rarity:'حزمة',eur:5,stars:5500},
 ];
@@ -53,7 +53,12 @@ const now=()=>Date.now();
 async function hash(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sabaq30:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const token=()=>[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
 function priceFor(item,country){const c=COUNTRIES[country]||COUNTRIES.EU;let v=item.eur*c.factor*c.rate;v=c.rate>=100?Math.round(v/500)*500:Math.round(v*100)/100;return{amount:v,currency:c.cur,eur:item.eur,stars:Math.round(item.eur*1000)}}
-function pubUser(u){return{id:u.id,username:u.username,name:u.name,country:u.country,stars:u.stars,points:u.points,games:u.games,wins:u.wins,avatar:u.avatar,frame:u.frame,title:u.title,dev:!!u.dev,level:1+Math.floor(u.points/500)}}
+
+const isEmailLike=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s||'').trim());
+const isPhoneLike=s=>/^[+\d][\d\s\-()]{6,}$/.test(String(s||'').trim());
+function displayName(u){const n=String((u&&u.name)||'').trim();if(n&&n!=='لاعب'&&n!==u.username&&!isEmailLike(n)&&!isPhoneLike(n))return n;return 'لاعب '+(u&&u.id?u.id:'')}
+function validNickname(n){n=String(n||'').trim();return n.length>=2&&n.length<=24&&!isEmailLike(n)&&!isPhoneLike(n)&&!/[<>@]/.test(n)?n:null}
+function pubUser(u){return{id:u.id,name:displayName(u),country:u.country,stars:u.stars,points:u.points,games:u.games,wins:u.wins,avatar:u.avatar,frame:u.frame,title:u.title,dev:!!u.dev,level:1+Math.floor(u.points/500)}}
 const json=(code,obj)=>new Response(JSON.stringify(obj),{status:code,headers:{'Content-Type':'application/json; charset=utf-8'}});
 let DB;
 const one=async(sql,...a)=>DB.prepare(sql).bind(...a).first();
@@ -67,7 +72,7 @@ async function playersOf(st){const humans=st.players.filter(id=>id!==BOT_ID);
   const rows=humans.length?await all(`SELECT * FROM users WHERE id IN (${humans.map(()=>'?').join(',')})`,...humans):[];
   const byId={};rows.forEach(u=>byId[u.id]=u);
   return st.players.map(id=>id===BOT_ID
-    ?{id:BOT_ID,username:'computer',name:'الكمبيوتر 🤖 '+(diffOf(st).name),country:'',stars:0,points:0,games:0,wins:0,avatar:'robot',frame:'frame-ice',title:'خصمك',dev:false,level:5,score:st.scores[id]||0,ready:true,bot:true}
+    ?{id:BOT_ID,name:'الكمبيوتر 🤖 '+(diffOf(st).name),country:'',stars:0,points:0,games:0,wins:0,avatar:'robot',frame:'frame-ice',title:'خصمك',dev:false,level:5,score:st.scores[id]||0,ready:true,bot:true}
     :(byId[id]?{...pubUser(byId[id]),score:st.scores[id]||0,ready:!!st.ready?.[id]}:null)).filter(Boolean)}
 let seenReady=false;
 async function ensureSeen(){if(seenReady)return;await run('CREATE TABLE IF NOT EXISTS seen_questions(user_id INTEGER,qkey TEXT,seen_at INTEGER,PRIMARY KEY(user_id,qkey))');await run('CREATE TABLE IF NOT EXISTS generated_questions(qkey TEXT PRIMARY KEY,cat TEXT,q TEXT,options TEXT,answer INTEGER,created INTEGER)');seenReady=true}
@@ -94,7 +99,7 @@ async function startRound(st){
   st.mode=mode;st.phase='question';st.answers={};st.buzz=null;st.bids={};st.passed={};st.currentBid=0;st.bidder=null;st.picks=[];st.reveal=null;st.auctionPicking=false;st.knowFlash=null;st.knowWinner=null;
   if(mode==='category'&&st.round===0&&!st.category){st.phase='pickcat';st.question=null;st.deadline=now()+15000;st.catPicks={};scheduleBot(st);return}
   st.question=await freshQuestion(st,mode,st.category);
-  st.deadline=now()+(mode==='auction'?20000:mode==='know'?KNOW_TIME:30000);
+  st.deadline=now()+(mode==='auction'||mode==='tf'?20000:mode==='know'?KNOW_TIME:30000);
   if(mode==='know'){st.knowErrors={};st.players.forEach(id=>st.knowErrors[id]=0);st.knowTurn=st.players[0]}
   scheduleBot(st);
 }
@@ -145,7 +150,7 @@ function reveal(st){
     for(const id of st.players){const a=st.answers[id];if(a&&a.choice===q.answer){const speed=Math.max(0,Math.round((st.deadline-a.at)/3000));st.scores[id]=(st.scores[id]||0)+base+speed}else if(mode==='bell'&&a&&a.choice!==undefined)st.scores[id]=(st.scores[id]||0)-5}
     correctText=q.options[q.answer];
   }
-  st.phase='reveal';st.reveal={correctText,answer:q.answer};st.deadline=now()+3500;
+  st.phase='reveal';st.reveal={correctText,answer:q.answer};st.deadline=now()+(mode==='tf'?1200:3500);
 }
 function botChoice(st){const q=st.question,d=diffOf(st);
   if(Math.random()<d.acc)return q.answer;
@@ -215,7 +220,7 @@ async function claimed(uid,k){await ensureFeatures();return !!(await one('SELECT
 async function claim(uid,k){await ensureFeatures();const r=await run('INSERT OR IGNORE INTO feature_claims VALUES(?,?,?)',uid,k,now());return (r.meta?.changes??r.changes??1)>0}
 async function recordWeekly(uid,pts,win){await ensureFeatures();await run('INSERT INTO weekly_scores VALUES(?,?,?,?,1) ON CONFLICT(user_id,week) DO UPDATE SET points=points+excluded.points,wins=wins+excluded.wins,games=games+1',uid,weekKey(),Math.max(0,pts||0),win?1:0)}
 async function weeklyRows(week){await ensureFeatures();const rows=await all('SELECT w.*,u.username,u.name,u.avatar,u.frame,u.title,u.points AS total_points FROM weekly_scores w JOIN users u ON u.id=w.user_id WHERE w.week=? ORDER BY w.points DESC,w.wins DESC LIMIT 20',week);
- return rows.map(r=>({id:r.user_id,username:r.username,name:r.name,avatar:r.avatar,frame:r.frame,title:r.title,points:r.total_points,weeklyPoints:r.points,wins:r.wins,games:r.games,league:leagueOf(r.total_points)}))}
+ return rows.map(r=>({id:r.user_id,name:displayName({id:r.user_id,username:r.username,name:r.name}),avatar:r.avatar,frame:r.frame,title:r.title,points:r.total_points,weeklyPoints:r.points,wins:r.wins,games:r.games,league:leagueOf(r.total_points)}))}
 async function hubData(u){await ensureFeatures();const day=dayKey(),week=weekKey();
  const daily=await one('SELECT * FROM daily_results WHERE user_id=? AND day=?',u.id,day);
  const weekly=await one('SELECT * FROM weekly_scores WHERE user_id=? AND week=?',u.id,week);
@@ -228,22 +233,22 @@ const BAD_WORDS=['كس','طيز','شرموط','قحبة','منيوك','fuck','sh
 const cleanChat=s=>{let t=String(s||'').trim().slice(0,160);for(const w of BAD_WORDS)t=t.split(w).join('***');return t};
 function teamScores(st){const t=[0,0];if(st.teams)for(const id of st.players){const tm=st.teams[id];if(tm===0||tm===1)t[tm]+=st.scores[id]||0}return t}
 
-async function dailyStandings(day){await ensureFeatures();const rows=await all('SELECT d.*,u.name,u.avatar,u.frame FROM daily_results d JOIN users u ON u.id=d.user_id WHERE d.day=? ORDER BY d.score DESC,d.correct DESC LIMIT 10',day);
- return rows.map(r=>({id:r.user_id,name:r.name,avatar:r.avatar,frame:r.frame,score:r.score,correct:r.correct,total:r.total}))}
+async function dailyStandings(day){await ensureFeatures();const rows=await all('SELECT d.*,u.username,u.name,u.avatar,u.frame FROM daily_results d JOIN users u ON u.id=d.user_id WHERE d.day=? ORDER BY d.score DESC,d.correct DESC LIMIT 10',day);
+ return rows.map(r=>({id:r.user_id,name:displayName({id:r.user_id,username:r.username,name:r.name}),avatar:r.avatar,frame:r.frame,score:r.score,correct:r.correct,total:r.total}))}
 
 const api={
  async register(b){const{username,password,name,country}=b;if(!username||!password)return json(400,{error:'أدخل اسم المستخدم وكلمة السر'});
   if(await one('SELECT id FROM users WHERE username=?',username))return json(400,{error:'اسم المستخدم مستخدم'});
-  const info=await run('INSERT INTO users(username,pass,name,country,created) VALUES(?,?,?,?,?)',username,await hash(password),name||username,COUNTRIES[country]?country:'SY',now());
+  const nick=validNickname(name);if(name&&!nick)return json(400,{error:'اختر اسمًا مستعارًا من حرفين إلى 24 حرفًا، بلا إيميل أو رقم هاتف'});const info=await run('INSERT INTO users(username,pass,name,country,created) VALUES(?,?,?,?,?)',username,await hash(password),nick||'لاعب',COUNTRIES[country]?country:'SY',now());
   const t=token();await run('INSERT INTO sessions VALUES(?,?)',t,info.meta.last_row_id);
   return json(200,{token:t,user:pubUser(await one('SELECT * FROM users WHERE id=?',info.meta.last_row_id))})},
  async login(b){const u=await one('SELECT * FROM users WHERE username=? AND pass=?',b.username,await hash(b.password||''));if(!u)return json(401,{error:'بيانات الدخول غير صحيحة'});
   const t=token();await run('INSERT INTO sessions VALUES(?,?)',t,u.id);return json(200,{token:t,user:pubUser(u)})},
- async me(b,u){return json(200,{user:pubUser(u),owned:await owned(u.id),items:ITEMS.map(i=>({...i,price:priceFor(i,u.country)})),countries:Object.entries(COUNTRIES).map(([k,v])=>({code:k,name:v.name})),modes:MODES})},
+ async me(b,u){return json(200,{user:pubUser(u),account:{nickname:displayName(u),nicknameIsDefault:displayName(u).startsWith('لاعب ')},owned:await owned(u.id),items:ITEMS.map(i=>({...i,price:priceFor(i,u.country)})),countries:Object.entries(COUNTRIES).map(([k,v])=>({code:k,name:v.name})),modes:MODES})},
  async setcountry(b,u){if(COUNTRIES[b.country])await run('UPDATE users SET country=? WHERE id=?',b.country,u.id);return json(200,{ok:true})},
  async developer(b,u){if(b.code!=='BO-HASSAN-2026')return json(403,{error:'كود غير صحيح'});await run('UPDATE users SET dev=1 WHERE id=?',u.id);
   for(const i of ITEMS)if(i.type!=='pack')await run('INSERT OR IGNORE INTO purchases VALUES(?,?)',u.id,i.id);return json(200,{ok:true})},
- async buy(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});
+ async buy(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});if(item.excl==='eur')return json(403,{error:'هذا العنصر حصري باليورو فقط'});
   const stars=Math.round(item.eur*1000);
   if(!u.dev&&u.stars<stars)return json(400,{error:'نجومك لا تكفي'});
   if(!u.dev)await run('UPDATE users SET stars=stars-? WHERE id=?',stars,u.id);
@@ -254,11 +259,13 @@ const api={
   if(!u.dev&&!(await owned(u.id)).includes(item.id)&&!(item.type==='avatar'&&item.id==='phoenix'))return json(403,{error:'لا تملك هذا العنصر'});
   const col=item.type==='avatar'?'avatar':item.type==='frame'?'frame':'title';
   await run(`UPDATE users SET ${col}=? WHERE id=?`,item.type==='title'?item.name:item.id,u.id);return json(200,{ok:true})},
- async checkout(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});
+ async checkout(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});if(item.excl==='stars')return json(403,{error:'هذا العنصر حصري بالنجوم فقط'});
   const p=priceFor(item,u.country);
   await run('INSERT INTO orders(user_id,item,amount,currency,method,status,created) VALUES(?,?,?,?,?,?,?)',u.id,item.id,p.amount,p.currency,b.method||'card','pending_setup',now());
   return json(200,{ok:true,message:'الدفع الحقيقي سيُفعّل عند ربط حساب التاجر (PayPal/Stripe). لم يُخصم أي مبلغ.'})},
- async search(b,u){const rows=await all('SELECT * FROM users WHERE username LIKE ? AND id!=? LIMIT 20','%'+(b.q||'')+'%',u.id);return json(200,{users:rows.map(pubUser)})},
+ async search(b,u){const rows=await all('SELECT * FROM users WHERE name LIKE ? AND id!=? LIMIT 20','%'+(b.q||'')+'%',u.id);return json(200,{users:rows.map(pubUser)})},
+ async updatenickname(b,u){const nick=validNickname(b.nickname);if(!nick)return json(400,{error:'اختر اسمًا مستعارًا من حرفين إلى 24 حرفًا، بلا إيميل أو رقم هاتف'});const taken=await one('SELECT id FROM users WHERE lower(name)=lower(?) AND id!=?',nick,u.id);if(taken)return json(400,{error:'هذا الاسم المستعار مستخدم، جرّب اسمًا آخر'});await run('UPDATE users SET name=? WHERE id=?',nick,u.id);return json(200,{ok:true,user:pubUser(await one('SELECT * FROM users WHERE id=?',u.id))})},
+ async changepassword(b,u,req){if(!b.current||await hash(b.current)!==u.pass)return json(400,{error:'كلمة السر الحالية غير صحيحة'});if(!b.next||String(b.next).length<6)return json(400,{error:'كلمة السر الجديدة 6 أحرف على الأقل'});await run('UPDATE users SET pass=? WHERE id=?',await hash(b.next),u.id);const t=((req&&req.headers.get('authorization'))||'').replace('Bearer ','');await run('DELETE FROM sessions WHERE user_id=? AND token!=?',u.id,t);return json(200,{ok:true})},
  async friend(b,u){if(b.action==='request')await run('INSERT OR IGNORE INTO friends VALUES(?,?,?)',u.id,b.id,'pending');
   else if(b.action==='accept')await run("UPDATE friends SET status='accepted' WHERE a=? AND b=?",b.id,u.id);
   else if(b.action==='reject'||b.action==='remove')await run('DELETE FROM friends WHERE (a=? AND b=?) OR (a=? AND b=?)',u.id,b.id,b.id,u.id);
@@ -298,6 +305,7 @@ const api={
   else if(st.phase==='question'){
     if(st.mode==='bell'){if(st.buzz&&st.buzz!==u.id)return json(400,{error:'سبقك لاعب آخر'});st.buzz=u.id;st.answers[u.id]={choice:b.choice,at:now()};reveal(st)}
     else if(st.mode==='order'){st.answers[u.id]=b.choice}
+    else if(st.mode==='tf'){st.answers[u.id]={choice:b.choice,at:now()};if(st.solo&&!st.answers[BOT_ID])st.answers[BOT_ID]={choice:botChoice(st),at:now()};if(st.players.every(id=>st.answers[id]))reveal(st)}
     else if(st.mode!=='auction'){st.answers[u.id]={choice:b.choice,at:now()}}
   }
   await tick(st);await saveRoom(r);return json(200,{ok:true})},
@@ -327,10 +335,10 @@ const api={
   if(!sess){const seen=new Set();const qs=[];
    for(let i=0;i<5;i++){const mode=i===4?'flags':i===3?'picture':'know';let q=Q.newQuestion(mode,null,seen,'medium');let guard=0;
     while((q.exhausted||seen.has(q.key))&&guard++<20)q=Q.newQuestion('know',null,seen,'medium');
-    seen.add(q.key);qs.push({q:q.q,options:q.options,answer:q.answer,cat:q.cat})}
+    seen.add(q.key);qs.push({q:q.q,options:q.options,answer:q.answer,cat:q.cat,visual:q.visual||null})}
    sess={qs,idx:0,correct:0,score:0};await kvSet(u.id,'daily:'+day,sess)}
   const cur=sess.qs[sess.idx];
-  return json(200,{done:false,idx:sess.idx,total:sess.qs.length,correct:sess.correct,score:sess.score,question:cur?{q:cur.q,options:cur.options,cat:cur.cat}:null})},
+  return json(200,{done:false,idx:sess.idx,total:sess.qs.length,correct:sess.correct,score:sess.score,question:cur?{q:cur.q,options:cur.options,cat:cur.cat,visual:cur.visual||null}:null})},
  async dailyanswer(b,u){const day=dayKey();let sess=await kvGet(u.id,'daily:'+day);
   if(!sess||sess.idx>=sess.qs.length)return json(400,{error:'لا تحدي جارٍ'});
   const cur=sess.qs[sess.idx];const correct=b.choice===cur.answer;
@@ -341,7 +349,7 @@ const api={
    await run('UPDATE users SET stars=stars+?,points=points+? WHERE id=?',reward,sess.score,u.id);
    await recordWeekly(u.id,sess.score,sess.correct===sess.qs.length)}
   return json(200,{ok:true,correct,answer:cur.answer,correctText:cur.options[cur.answer],idx:sess.idx,total:sess.qs.length,score:sess.score,finished,reward,
-   question:!finished?{q:sess.qs[sess.idx].q,options:sess.qs[sess.idx].options,cat:sess.qs[sess.idx].cat}:null,
+   question:!finished?{q:sess.qs[sess.idx].q,options:sess.qs[sess.idx].options,cat:sess.qs[sess.idx].cat,visual:sess.qs[sess.idx].visual||null}:null,
    standings:finished?await dailyStandings(day):undefined})},
  async tournament(b,u){const week=weekKey();const prev=weekKey(now()-7*86400000);
   return json(200,{week,standings:await weeklyRows(week),previousWinners:(await weeklyRows(prev)).slice(0,3),hub:await hubData(u)})},
@@ -350,7 +358,7 @@ const api={
   const text=cleanChat(b.text);if(!text)return json(400,{error:'رسالة فارغة'});
   st.chat=st.chat||[];const last=[...st.chat].reverse().find(m=>m.from===u.id);
   if(last&&now()-last.at<700)return json(429,{error:'على مهلك شوي'});
-  st.chat.push({id:now()+'-'+u.id,from:u.id,name:u.name,text,at:now()});st.chat=st.chat.slice(-60);
+  st.chat.push({id:now()+'-'+u.id,from:u.id,name:displayName(u),text,at:now()});st.chat=st.chat.slice(-60);
   await saveRoom(r);return json(200,{ok:true,chat:st.chat})},
  async signal(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;
   if(!st.players.includes(u.id)||!st.players.includes(b.to))return json(403,{error:'مو بالغرفة'});
@@ -380,7 +388,7 @@ export default{
   try{
     if(name==='register'||name==='login')return await fn(b);
     const u=await auth(req);if(!u)return json(401,{error:'سجّل دخولك أولًا'});
-    return await fn(b,u);
+    return await fn(b,u,req);
   }catch(e){console.error(e);return json(500,{error:'خطأ في الخادم'})}
  }
 };
