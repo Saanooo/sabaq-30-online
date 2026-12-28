@@ -657,10 +657,19 @@ body{overflow-x:clip}
  .shop .item .price{font-size:13px;padding-inline:4px}
  .frameonly{width:min(82px,70%)}
 }
+.shoptabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.shoptabs button .tabic.boost{background:rgba(52,211,153,.18)}
+.helpbar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.helpbar button{flex:1;min-width:70px;width:auto;min-height:44px;padding:7px 4px;font-size:12.5px;border-radius:14px}
+.helpbar button small{display:block;font-size:10.5px;opacity:.8}
+.opt.removed,.opt:disabled{ } .helpbar button:disabled{opacity:.45}
+.boostnote{text-align:center;color:#6ee7b7;font-weight:600;margin:6px 0}
+.profbg-galaxy{background:radial-gradient(circle at 20% 15%,rgba(167,139,250,.55),transparent 45%),radial-gradient(circle at 82% 20%,rgba(34,211,238,.4),transparent 40%),linear-gradient(160deg,#1e1b4b,#0b1026 70%)!important}
+.profbg-sunset{background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.5),transparent 55%),linear-gradient(160deg,#7c2d12,#1f1026 75%)!important}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
-let token=localStorage.getItem('s30token')||'',me=null,items=[],owned=[],countries=[],modesList=[],roomCode=localStorage.getItem('s30room')||'',room=null,poll=null,orderSel=[],pickSel=[],section='play';
+let token=localStorage.getItem('s30token')||'',me=null,items=[],owned=[],inventory={},countries=[],modesList=[],roomCode=localStorage.getItem('s30room')||'',room=null,poll=null,orderSel=[],pickSel=[],section='play';
 let lastRoomSig='',roomSeq=0,serverOffset=0,pendingAns=null,pendingBuzz=false,pendingPicks=false,optimisticBid=null;
 function qKey(st){if(!st)return'';const q=st.question||{};return [st.mode,st.modeIndex,st.round,st.deadline,q.q||'',q.visual?JSON.stringify(q.visual):'',st.phase==='pickcat'?'pickcat':''].join('|')}
 function updateTimers(){if(!room||!room.state||!room.state.deadline)return;const left=Math.max(0,Math.ceil((room.state.deadline-(Date.now()+serverOffset))/1000));
@@ -757,6 +766,19 @@ const ITEM_STYLE={
  'frame-rose':['rose','linear-gradient(145deg,#f9a8d4,#be185d)'],
  'frame-ocean':['wave2','linear-gradient(145deg,#38bdf8,#075985)'],
  'frame-rainbow':['rainbow','linear-gradient(145deg,#f87171,#f59e0b 35%,#22c55e 65%,#3b82f6)'],
+ 'help-fifty':['target','linear-gradient(145deg,#34d399,#047857)'],
+ 'help-time':['hourglass','linear-gradient(145deg,#38bdf8,#0369a1)'],
+ 'help-skip':['bolt','linear-gradient(145deg,#facc15,#ea580c)'],
+ 'help-second':['refresh','linear-gradient(145deg,#4ade80,#15803d)'],
+ 'boost-x2':['sparkles','linear-gradient(145deg,#e879f9,#7e22ce)'],
+ 'wheel-extra':['dice','linear-gradient(145deg,#fb7185,#be123c)'],
+ 'daily-retry':['refresh','linear-gradient(145deg,#2dd4bf,#0f766e)'],
+ 'color-cyan':['sparkles','linear-gradient(145deg,#67e8f9,#0891b2)'],
+ 'color-pink':['rose','linear-gradient(145deg,#f9a8d4,#db2777)'],
+ 'color-gold':['crown','linear-gradient(145deg,#fde68a,#d97706)'],
+ 'sticker-pack':['chat','linear-gradient(145deg,#a78bfa,#6d28d9)'],
+ 'bg-sunset':['sun','linear-gradient(145deg,#fdba74,#c2410c)'],
+ 'bg-galaxy':['moon','linear-gradient(145deg,#818cf8,#312e81)'],
  'pack-990':['bolt','linear-gradient(145deg,#6ee7b7,#059669)'],
  'pack-5500':['sparkles','linear-gradient(145deg,#f0abfc,#9333ea)'],
  'pack-11500':['star','linear-gradient(145deg,#fde047,#ca8a04)'],
@@ -1058,7 +1080,7 @@ function questionVisualHTML(q){const v=q&&q.visual;if(!v)return'';
  return `<div class="qvisual"><div class="qvfallback"><span class="qvglyph">${glyph}</span><span>${label}</span></div><img src="${src}" ${srcset?`srcset="${srcset}" sizes="262px"`:''} alt="" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" style="object-position:${pos}" onload="this.classList.add('on')" onerror="this.remove()"></div>${credit}`}
 
 async function boot(){applyTheme();if(token){try{await loadMe();return home()}catch{token='';localStorage.removeItem('s30token')}}loginView()}
-async function loadMe(){const j=await api('me');me=j.user;account=j.account||null;items=j.items;owned=j.owned;countries=j.countries;modesList=j.modes}
+async function loadMe(){const j=await api('me');me=j.user;account=j.account||null;items=j.items;owned=j.owned;inventory=j.inventory||{};countries=j.countries;modesList=j.modes}
 function loginView(){setSection('login');$('app').innerHTML=`<div class="hero"><div class="herologo">${ic('clock','#fff')}</div><div class="big">MindRace – سباق العقول</div><p>معلومات متنوعة بلا رياضة • العب مع أصدقائك أونلاين</p></div>
 <div class="card"><h3>${ic('wave')} أهلًا بك</h3>
 <input id="username" placeholder="اسم المستخدم" autocomplete="username" aria-label="اسم المستخدم"><input id="password" type="password" placeholder="كلمة السر" autocomplete="current-password" aria-label="كلمة السر">
@@ -1068,9 +1090,10 @@ function loginView(){setSection('login');$('app').innerHTML=`<div class="hero"><
 <p class="muted">كل من يفتح هذا الرابط يلعب على نفس الخادم وقاعدة البيانات.</p></div>`}
 async function doLogin(){try{const j=await api('login',{username:$('username').value.trim(),password:$('password').value});token=j.token;localStorage.setItem('s30token',token);await loadMe();home()}catch(e){alert(e.message)}}
 async function doRegister(){try{const j=await api('register',{username:$('username').value.trim(),password:$('password').value,name:$('name').value.trim(),country:$('country').value});token=j.token;localStorage.setItem('s30token',token);await loadMe();home()}catch(e){alert(e.message)}}
+function nameSpan(p,extra=''){return `<span class="nm" ${p&&p.nameColor?`style="color:${p.nameColor}"`:''}>${esc(p?p.name:'')}${extra}</span>`}
 function header(){const prog=Math.min(100,Math.round((me.points%500)/5));return `<div class="topbar">
 <button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button>
-<button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}<span class="who"><span class="nm">${esc(me.name)}${me.dev?' • المطوّر':''}</span><span class="lvlrow"><span class="lvlnum">${me.level}</span><span class="lvlbar"><div style="width:${prog}%"></div></span><span class="lvlpct">${prog}%</span></span></span></button>
+<button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}<span class="who">${nameSpan(me,me.dev?' • المطوّر':'')}<span class="lvlrow"><span class="lvlnum">${me.level}</span><span class="lvlbar"><div style="width:${prog}%"></div></span><span class="lvlpct">${prog}%</span></span></span></button>
 <div class="curchips"><button class="curchip" onclick="shopView('pack')" title="شراء النجوم">${ic('star')} ${me.stars} <span class="plusmini">${ic('plus','#fff')}</span></button>
 <button class="curchip" onclick="boardView()">${ic('trophy')} ${me.points}</button></div></div>
 <div class="nav">
@@ -1105,7 +1128,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
  const stSig={...st};delete stSig.chat;delete stSig.signals;const sig=JSON.stringify([room.code,room.players,stSig,me&&me.stars,me&&me.points,pendingAns,pendingBuzz,pendingPicks,voiceOn]);
  if(!force&&sig===lastRoomSig&&$('app').firstChild){updateTimers();updateChatDOM();return}
  lastRoomSig=sig;
- let h=header()+`<div class="card"><div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score ${st.mode==='know'&&st.knowTurn===p.id&&st.phase!=='reveal'?'turn':''}"><span class="who">${avatarHTML(p,1)}<span class="nm">${esc(p.name)}</span> ${p.id===st.host?ic('crown'):''} ${st.teamMode?`<span class="teambadge team${st.teams?.[p.id]??0}">فريق ${(st.teams?.[p.id]??0)+1}</span>`:''} ${st.teamMode&&st.phase==='lobby'&&st.host===me.id?`<button style="width:auto;min-height:32px;padding:4px 10px;font-size:12px" onclick="switchTeam(${p.id})">بدّل فريق</button>`:''} ${st.mode==='know'&&st.knowErrors?`<span class="hearts">${'❤️'.repeat(Math.max(0,3-(st.knowErrors[p.id]||0)))}${'🖤'.repeat(Math.min(3,st.knowErrors[p.id]||0))}</span>`:''} ${st.mode==='auction'&&st.passed&&st.passed[p.id]?'<span class="passbadge">انسحب</span>':''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join('');
+ let h=header()+`<div class="card"><div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score ${st.mode==='know'&&st.knowTurn===p.id&&st.phase!=='reveal'?'turn':''}"><span class="who">${avatarHTML(p,1)}${nameSpan(p)} ${p.id===st.host?ic('crown'):''} ${st.teamMode?`<span class="teambadge team${st.teams?.[p.id]??0}">فريق ${(st.teams?.[p.id]??0)+1}</span>`:''} ${st.teamMode&&st.phase==='lobby'&&st.host===me.id?`<button style="width:auto;min-height:32px;padding:4px 10px;font-size:12px" onclick="switchTeam(${p.id})">بدّل فريق</button>`:''} ${st.mode==='know'&&st.knowErrors?`<span class="hearts">${'❤️'.repeat(Math.max(0,3-(st.knowErrors[p.id]||0)))}${'🖤'.repeat(Math.min(3,st.knowErrors[p.id]||0))}</span>`:''} ${st.mode==='auction'&&st.passed&&st.passed[p.id]?'<span class="passbadge">انسحب</span>':''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join('');
  if(st.teamMode)h+=`<div class="teamscore"><div class="t0">🔵 فريق 1: ${st.teamScores?st.teamScores[0]:0}</div><div class="t1">🔴 فريق 2: ${st.teamScores?st.teamScores[1]:0}</div></div>`;
  if(st.phase==='lobby'){
    h+=st.solo?`<p class="muted">🤖 مباراة فردية ضد الكمبيوتر • الصعوبة: <b>${{easy:'سهل 🌱',medium:'متوسط ⚡',hard:'صعب 🔥',pro:'محترف 👑'}[st.difficulty]||st.difficulty}</b> • اختر الأطوار وابدأ متى شئت.</p>`:`<p class="muted">شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
@@ -1113,7 +1136,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
    h+=`<button class="gold" ${ps.length<2?'disabled':''} onclick="startMatch()">${ic('play','#3a2700')} ${st.solo?'ابدأ ضد الكمبيوتر 🤖':'ابدأ المباراة ('+ps.length+'/4)'}</button>`}
    else h+='<p class="muted">'+ic('hourglass')+' بانتظار المضيف ليبدأ…</p>';
  }else if(st.phase==='finished'){
-   const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} ${st.teamMode?(st.winnerTeam===null?'تعادل الفريقين!':'الفريق الفائز: فريق '+(st.winnerTeam+1)):'الفائز: '+esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حسابك.${st.soloBonus?' مكافأة الصعوبة +'+st.soloBonus+' ⭐':''}</p>`;
+   const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} ${st.teamMode?(st.winnerTeam===null?'تعادل الفريقين!':'الفريق الفائز: فريق '+(st.winnerTeam+1)):'الفائز: '+esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حسابك.${st.soloBonus?' مكافأة الصعوبة +'+st.soloBonus+' ⭐':''}${st.boostUsed&&st.boostUsed[me.id]?' • مضاعفة x2 انطبقت 🔥':''}</p>`;
    if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">'+ic('refresh','#3a2700')+' العب مجددًا</button>';
  }else{
    if(st.mode==='know'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)}</div><div class="thintimer ${left<=3?'low':''}"><div data-tbar="10" style="width:${Math.min(100,left/10*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext="know">${left} ثوانٍ • 3 أخطاء وتخرج</div>`}
@@ -1133,7 +1156,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
      h+=`<div class="turnbanner">${fl?(fl.correct?'✅ صح!':'❌ خطأ'):(pendingAns?'تم تسجيل إجابتك ✓':myTurn?'🎯 دورك! جاوب بسرعة':'⏳ دور '+esc(turnP?turnP.name:''))}</div>`;
      if(fl)h+=`<div class="${fl.correct?'flashok':'flashbad'}">${fl.timeout?'انتهى الوقت! ':''}الإجابة الصحيحة: ${esc(fl.correctText)}${!fl.correct?' • أخطاء: '+fl.errors+'/3':''}</div>`;
      h+=`${q.visual&&(q.visual.kind==='flag'||q.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div>`}${questionVisualHTML(q)}<div class="big">${esc(q.q)}</div>`;
-     h+=(q.options||[]).map((o,i)=>`<button class="opt ${fl&&i===fl.answer?'correct':fl&&i===fl.choice&&!fl.correct?'wrong':pendingAns&&pendingAns.choice===i?'sel':''}" ${!myTurn||fl||pendingAns?'disabled':''} onclick="answer(${i},this)"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
+     h+=(q.options||[]).map((o,i)=>`<button class="opt ${fl&&i===fl.answer?'correct':fl&&i===fl.choice&&!fl.correct?'wrong':pendingAns&&pendingAns.choice===i?'sel':''}" ${!myTurn||fl||pendingAns?'disabled':''} onclick="answer(${i},this)" ${st.help&&st.help.removed&&st.help.removed.includes(i)?'disabled':''}><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
      if(!myTurn&&!fl)h+='<p class="muted" style="text-align:center">سؤالك بيجي بعد ما يجاوب، خليك جاهز 👀</p>';
    }else if(st.mode==='order'){
      h+=`<div class="big">${esc(q.q)}</div><p><b>اضغط بالترتيب الصحيح:</b></p>`+q.items.map(o=>`<button class="opt ${orderSel.includes(o)?'sel':''}" ${pendingAns?'disabled':''} onclick="toggleOrder('${esc(o)}')">${orderSel.includes(o)?'<span class="letter" style="background:#f59e0b">'+(orderSel.indexOf(o)+1)+'</span>':''}${esc(o)}</button>`).join('');
@@ -1142,15 +1165,16 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
    }else if(st.mode==='bell'){
      h+=`${q.visual&&(q.visual.kind==='flag'||q.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div>`}${questionVisualHTML(q)}<div class="big">${esc(q.q)}</div>`;
      if(!st.buzz)h+=pendingBuzz?'<button class="bellbtn" disabled>'+ic('bell','#3a2700')+' كبست الجرس! ✓</button>':'<button class="bellbtn" onclick="buzz(this)">'+ic('bell','#3a2700')+' الجرس</button>';
-     else if(st.buzz===me.id)h+=q.options.map((o,i)=>`<button class="opt ${pendingAns&&pendingAns.choice===i?'sel':''}" ${pendingAns?'disabled':''} onclick="answer(${i},this)"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
+     else if(st.buzz===me.id)h+=q.options.map((o,i)=>`<button class="opt ${pendingAns&&pendingAns.choice===i?'sel':''}" ${pendingAns?'disabled':''} onclick="answer(${i},this)" ${st.help&&st.help.removed&&st.help.removed.includes(i)?'disabled':''}><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
      else h+='<p class="muted">'+(st.solo?'🤖 الكمبيوتر كبس الجرس قبلك…':'سبقك لاعب آخر إلى الجرس…')+'</p>';
    }else{
      h+=`${q.visual&&(q.visual.kind==='flag'||q.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div>`}${questionVisualHTML(q)}<div class="big">${esc(q.q)}</div>`;
      const myAns=st.answers&&st.answers[me.id],myChoice=pendingAns?pendingAns.choice:(myAns?myAns.choice:undefined);
-     h+=(q.options||[]).map((o,i)=>`<button class="opt ${myChoice===i?'sel':''}" ${myChoice!==undefined?'disabled':''} onclick="answer(${i},this)"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
+     h+=(q.options||[]).map((o,i)=>`<button class="opt ${myChoice===i?'sel':''}" ${myChoice!==undefined?'disabled':''} onclick="answer(${i},this)" ${st.help&&st.help.removed&&st.help.removed.includes(i)?'disabled':''}><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
      if(myChoice!==undefined)h+='<p style="text-align:center"><b>تم تسجيل إجابتك ✓ بانتظار البقية…</b></p>';
    }
  }
+ if(st.solo&&st.phase==='question'&&!['auction','order'].includes(st.mode))h+=helpBarHTML('room');
  h+=chatHTML(st);
  h+='<button class="alt" onclick="leaveRoom()">'+ic('door')+' مغادرة الغرفة</button></div>';
  const chatVal=$('chatinput')?$('chatinput').value:'';const chatFocus=document.activeElement&&document.activeElement.id==='chatinput';
@@ -1161,7 +1185,7 @@ async function toggleMode(m){let modes=[...room.state.modes];modes=modes.include
 async function startMatch(){orderSel=[];pickSel=[];try{await api('start',{code:roomCode});loadRoom()}catch(e){alert(e.message)}}
 async function answer(choice,btn){const key=room?qKey(room.state):'';if(pendingAns&&pendingAns.key===key)return;pendingAns={key,choice};
  if(btn){btn.classList.add('sel')}document.querySelectorAll('#app .opt').forEach(b=>{b.disabled=true});sfx('click');if(navigator.vibrate)navigator.vibrate(15);
- try{const j=await api('answer',{code:roomCode,choice});if(j.flash){sfx(j.flash.correct?'good':'buzz');if(navigator.vibrate)navigator.vibrate(j.flash.correct?40:[60,40,60])}}catch(e){pendingAns=null;lastRoomSig='';if(room)renderRoom(true);alert(e.message);return}loadRoom()}
+ try{const j=await api('answer',{code:roomCode,choice});if(j.retry){pendingAns=null;lastRoomSig='';alert('غلط! بس عندك فرصة ثانية 🛟 جاوب مرة تانية');loadRoom();return}if(j.flash){sfx(j.flash.correct?'good':'buzz');if(navigator.vibrate)navigator.vibrate(j.flash.correct?40:[60,40,60])}}catch(e){pendingAns=null;lastRoomSig='';if(room)renderRoom(true);alert(e.message);return}loadRoom()}
 async function buzz(btn){if(pendingBuzz)return;pendingBuzz=true;if(btn){btn.disabled=true;btn.innerHTML='كبست الجرس! ✓'}sfx('buzz');if(navigator.vibrate)navigator.vibrate(30);
  try{await api('buzz',{code:roomCode})}catch(e){pendingBuzz=false;lastRoomSig=''}loadRoom()}
 async function bid(n){optimisticBid={amount:n,until:Date.now()+2000};if(room&&room.state){room.state.currentBid=n;room.state.bidder=me.id;room.state.deadline=Date.now()+serverOffset+12000;renderRoom(true)}sfx('buzz');if(navigator.vibrate)navigator.vibrate(30);try{const j=await api('bid',{code:roomCode,amount:n});if(room&&room.state){room.state.currentBid=j.currentBid;room.state.bidder=j.bidder;room.state.passed=j.passed;room.state.auctionPicking=j.auctionPicking;room.state.deadline=j.deadline;room.serverNow=j.serverNow;renderRoom()}}catch(e){}loadRoom()}
@@ -1173,28 +1197,40 @@ async function submitOrder(btn){const sel=[...orderSel];orderSel=[];await answer
 async function leaveRoom(){if(voiceOn)await toggleVoice();await api('leave',{code:roomCode});roomCode='';localStorage.removeItem('s30room');home()}
 async function friendsView(){clearInterval(poll);setSection('friends');const j=friendsCache||await api('friends');friendsCache=j;api('friends').then(x=>{friendsCache=x;if(section==='friends'&&JSON.stringify(x)!==JSON.stringify(j))friendsView()}).catch(()=>{});
  $('app').innerHTML=header()+`<div class="card"><h3>${ic('users')} الأصدقاء</h3><div class="row"><input id="fq" placeholder="ابحث بالاسم المستعار" aria-label="ابحث بالاسم المستعار"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
- <h3>${ic('users')} أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)}<span class="nm">${esc(f.user.name)}</span></span><span>${f.status==='accepted'?'صديق '+ic('check','#4ade80'):f.incoming?`<button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<div class="empty">'+icWrap('users','var(--surface2)')+'<p>لا أصدقاء بعد<br>ابحث عن صديقك وأضفه لتلعبا معًا</p></div>'}</div>`}
-async function searchFriends(){const j=await api('search',{q:$('fq').value});$('fres').innerHTML=j.users.map(u=>`<div class="score"><span class="who">${avatarHTML(u,1)}<span class="nm">${esc(u.name)}</span></span><button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('request',${u.id})">${ic('plus','#fff')} إضافة</button></div>`).join('')||'<div class="empty"><p>لا نتائج مطابقة</p></div>'}
+ <h3>${ic('users')} أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)}${nameSpan(f.user)}</span><span>${f.status==='accepted'?'صديق '+ic('check','#4ade80'):f.incoming?`<button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<div class="empty">'+icWrap('users','var(--surface2)')+'<p>لا أصدقاء بعد<br>ابحث عن صديقك وأضفه لتلعبا معًا</p></div>'}</div>`}
+async function searchFriends(){const j=await api('search',{q:$('fq').value});$('fres').innerHTML=j.users.map(u=>`<div class="score"><span class="who">${avatarHTML(u,1)}${nameSpan(u)}</span><button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('request',${u.id})">${ic('plus','#fff')} إضافة</button></div>`).join('')||'<div class="empty"><p>لا نتائج مطابقة</p></div>'}
 async function friendAct(action,id){await api('friend',{action,id});friendsView()}
 let shopTab='avatar';
 
 function shopTabIcon(t){
  if(t==='avatar')return `<span class="tabic avatar"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8" fill="#4285f4"/><path d="M8 40c1.6-8.4 8-13 16-13s14.4 4.6 16 13z" fill="#4285f4"/></svg></span>`;
  if(t==='frame')return `<span class="tabic frame"><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="30" rx="9" fill="none" stroke="#7c4dff" stroke-width="5"/><circle cx="24" cy="24" r="6" fill="#7c4dff"/></svg></span>`;
+ if(t==='boost')return `<span class="tabic boost"><svg viewBox="0 0 48 48"><path d="M26 4L10 28h11l-3 16 18-26H24z" fill="#34a853"/></svg></span>`;
  if(t==='title')return `<span class="tabic title"><svg viewBox="0 0 48 48"><path d="M8 34L6 16l11 8 7-12 7 12 11-8-2 18z" fill="#f9ab00"/><rect x="8" y="36" width="32" height="5" rx="2.5" fill="#f9ab00"/></svg></span>`;
  return `<span class="tabic pack"><svg viewBox="0 0 48 48"><path d="M24 6l5.4 11.6L42 19.4l-9.2 8.7 2.4 12.4L24 34.4l-11.2 6.1 2.4-12.4L6 19.4l12.6-1.8z" fill="#ea4335"/></svg></span>`;
 }
 function shopView(tab){clearInterval(poll);setSection('shop');if(tab)shopTab=tab;const c=countries.find(x=>x.code===me.country);
- const TYPE_IC={avatar:'أفاتار',frame:'إطار',title:'لقب',pack:'حزمة نجوم'};
- const TABS=[['avatar','الأفاتارات','image','linear-gradient(145deg,#38bdf8,#1877f2)'],['frame','الإطارات','sparkles','linear-gradient(145deg,#a78bfa,#7c3aed)'],['title','الألقاب','crown','linear-gradient(145deg,#fbbf24,#b45309)'],['pack','باقات النجوم','star','linear-gradient(145deg,#f472b6,#db2777)']];
+ const TYPE_IC={avatar:'أفاتار',frame:'إطار',title:'لقب',pack:'حزمة نجوم',boost:'مساعدة ومميزات',namecolor:'لون اسم',sticker:'ملصقات',profilebg:'خلفية بروفايل'};
+ const TABS=[['avatar','الأفاتارات','image','linear-gradient(145deg,#38bdf8,#1877f2)'],['frame','الإطارات','sparkles','linear-gradient(145deg,#a78bfa,#7c3aed)'],['title','الألقاب','crown','linear-gradient(145deg,#fbbf24,#b45309)'],['boost','مساعدات ومميزات','bolt','linear-gradient(145deg,#34d399,#047857)'],['pack','باقات النجوم','star','linear-gradient(145deg,#f472b6,#db2777)']];
  $('app').innerHTML=header()+`<div class="card"><h3>${ic('cart')} المتجر</h3><p class="muted">${ic('globe')} البلد: <b>${c?c.name:me.country}</b> • بعض العناصر بالنجوم وبعضها بالمال، وباقات النجوم عليها بونص.</p>
- <div class="shoptabs">${TABS.map(([t,n,icn,bg])=>`<button class="${shopTab===t?'gold':'alt'}" onclick="shopView('${t}')">${shopTabIcon(t)}${n}<small>${items.filter(i=>i.type===t).length} عنصر</small></button>`).join('')}</div>
- <div class="shop">${items.filter(i=>i.type===shopTab).sort((a,b)=>shopTab==='pack'?(a.eur||0)-(b.eur||0):0).map(i=>{const has=owned.includes(i.id)||me.dev;return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id},0,0,1):i.type==='frame'?frameOnlyHTML(i.id):itemIcon(i)}</div>
- <b>${i.name}</b><span class="rarity">${TYPE_IC[i.type]||''} • ${i.rarity}</span><div class="price">${i.excl==='stars'?ic('star')+' '+i.price.stars+' نجمة':i.excl==='eur'?i.price.amount+' '+i.price.currency+' ':ic('star')+' '+i.price.stars+' <span class="muted">أو</span> '+i.price.amount+' '+i.price.currency}</div>
- ${i.type!=='pack'&&has?`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`:i.excl==='stars'?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`:`<button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button>`}</div>`}).join('')}</div>
+ <div class="shoptabs">${TABS.map(([t,n,icn,bg])=>`<button class="${shopTab===t?'gold':'alt'}" onclick="shopView('${t}')">${shopTabIcon(t)}${n}<small>${(t==='boost'?items.filter(i=>['boost','namecolor','sticker','profilebg'].includes(i.type)).length:items.filter(i=>i.type===t).length)} عنصر</small></button>`).join('')}</div>
+ <div class="shop">${items.filter(i=>shopTab==='boost'?['boost','namecolor','sticker','profilebg'].includes(i.type):i.type===shopTab).sort((a,b)=>shopTab==='pack'?(a.eur||0)-(b.eur||0):shopTab==='boost'?(a.starPrice||0)-(b.starPrice||0):0).map(i=>{const has=owned.includes(i.id)||me.dev;const cnt=inventory[i.id]||0;const consum=['help-fifty','help-time','help-skip','help-second','boost-x2','wheel-extra','daily-retry'].includes(i.id);return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id},0,0,1):i.type==='frame'?frameOnlyHTML(i.id):itemIcon(i)}</div>
+ <b ${i.color?`style="color:${i.color}"`:''}>${i.name}</b><span class="rarity">${TYPE_IC[i.type]||''} • ${i.rarity}</span>${i.desc?`<div class="muted" style="font-size:12.5px;line-height:1.5">${i.desc}</div>`:''}${consum?`<div class="boostnote">عندك: ${cnt}${i.id==='boost-x2'&&inventory.boostActive?' • مفعّلة 🔥':''}</div>`:''}<div class="price">${i.starPrice?ic('star')+' '+i.starPrice+' نجمة':i.excl==='stars'?ic('star')+' '+i.price.stars+' نجمة':i.price.amount+' '+i.price.currency}</div>
+ ${consum?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>${i.id==='boost-x2'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">فعّل المضاعفة 🔥</button>`:''}${i.id==='daily-retry'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">استخدمها الآن 📅</button>`:''}`:has?`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`:i.excl==='stars'?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`:`<button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button>`}</div>`}).join('')}</div>
+ ${shopTab==='boost'?'<p class="muted" style="text-align:center">المساعدات تُستخدم باللعب الفردي والتحدي اليومي، مشان العدالة مع رفقاتك بالجماعي.</p>':''}
  <div class="payrow"><span class="pay"><i style="background:#1a1f71"></i>Visa</span><span class="pay"><i style="background:#eb001b"></i>Mastercard</span><span class="pay"><i style="background:#0070ba"></i>PayPal</span><span class="pay"><i style="background:#4285f4"></i>Google Pay</span><span class="pay"><i style="background:#e8eef7"></i>Apple Pay</span></div>
  <p class="muted" style="text-align:center">الدفع الحقيقي يُفعّل عند ربط حساب التاجر، ولا يُخصم شيء الآن.</p></div>`}
 async function buy(id){try{await api('buy',{item:id});await loadMe();shopView()}catch(e){alert(e.message)}}
+async function useBoost(id){try{const j=await api('useitem',{item:id});if(j.inventory)inventory=j.inventory;await loadMe();alert(j.message||'تم ✅');if(id==='daily-retry')dailyView();else shopView('boost')}catch(e){alert(e.message)}}
+function helpBarHTML(context){const c=id=>inventory[id]||0;
+ const btn=(id,label)=>`<button class="alt" ${c(id)?'':'disabled'} onclick="useHelp('${id}','${context}')">${label}<small>عندك ${c(id)}</small></button>`;
+ return `<div class="helpbar">${btn('help-fifty','🎯 حذف إجابتين')}${context==='room'?btn('help-time','⏳ +5 ثوانٍ'):''}${btn('help-skip','⏭️ تخطي')}${btn('help-second','🛟 فرصة ثانية')}</div>`}
+async function useHelp(id,context){try{const j=await api('useitem',context==='daily'?{item:id,context:'daily'}:{item:id,code:roomCode});
+ if(j.inventory)inventory=j.inventory;
+ if(context==='daily'){if(j.finished!==undefined&&(id==='help-skip')){dailyState=j.finished?{done:true,score:j.score,correct:undefined,total:j.total,standings:j.standings}:{done:false,idx:j.idx,total:j.total,score:j.score,question:j.question};if(j.finished){await loadMe();refreshHub()}renderDaily();return}
+  if(dailyState){if(j.removed)dailyState.removed=j.removed;if(id==='help-second')dailyState.secondArmed=true;renderDaily()}}
+ else{pendingAns=null;lastRoomSig='';loadRoom()}
+ if(j.message)alert(j.message)}catch(e){alert(e.message)}}
 async function equip(id){try{await api('equip',{item:id});await loadMe();shopView()}catch(e){alert(e.message)}}
 async function checkout(id){const m=prompt('طريقة الدفع: Visa / Mastercard / PayPal / Google Pay / Apple Pay','PayPal');if(!m)return;const j=await api('checkout',{item:id,method:m});alert(j.message)}
 
@@ -1204,8 +1240,8 @@ async function changePassword(){if($('newpass').value!==$('newpass2').value)retu
 function payLinkInfo(m){alert(m+': الربط غير متاح بعد لأن الدفع الحقيقي غير مفعّل ولم يُربط حساب تاجر. لا تُدخل رقم بطاقتك في اللعبة؛ عند التفعيل سيتم الربط عبر صفحة مزوّد الدفع الآمنة.')}
 function savePayPref(){payPref=$('paypref').value;localStorage.setItem('s30paypref',payPref);alert('طريقتك المفضلة: '+payPref+' (تُستخدم عند تفعيل الدفع)')}
 function profileView(){clearInterval(poll);setSection('profile');const prog=Math.min(100,(me.points%500)/5);
- $('app').innerHTML=header()+`<div class="card" style="text-align:center"><h3 style="justify-content:center">${ic('user')} ملفي</h3>${avatarHTML(me,0,1,1,1)}<div class="muted" style="margin-top:6px">👆 اكبس أفاتارك وشوفه يطلع من الإطار!</div>
- <div class="pname" style="margin-top:10px">${esc(me.name)} ${me.dev?'<span class="badge">المطوّر</span>':''}</div>
+ $('app').innerHTML=header()+`<div class="card ${me.profileBg==='bg-galaxy'?'profbg-galaxy':me.profileBg==='bg-sunset'?'profbg-sunset':''}" style="text-align:center"><h3 style="justify-content:center">${ic('user')} ملفي</h3>${avatarHTML(me,0,1,1,1)}<div class="muted" style="margin-top:6px">👆 اكبس أفاتارك وشوفه يطلع من الإطار!</div>
+ <div class="pname" style="margin-top:10px;${me.nameColor?'color:'+me.nameColor:''}">${esc(me.name)} ${me.dev?'<span class="badge">المطوّر</span>':''}</div>
  <div class="ptitle">${ic(TITLE_ICON[me.title]||'medal')} ${esc(me.title)} • مستوى ${me.level}</div>
  <div class="lvlbar"><div style="width:${prog}%"></div></div><div class="muted">${me.points%500}/500 نقطة للمستوى التالي</div>
  <div class="stats"><div class="stat"><div class="v">${ic('star')} ${me.stars}</div><div class="k">نجمة</div></div>
@@ -1239,7 +1275,7 @@ function logout(){token='';localStorage.removeItem('s30token');loginView()}
 let boardLeague='';
 async function boardView(league){clearInterval(poll);setSection('board');if(league!==undefined)boardLeague=league;
  const render=j=>{const medal=['#ffc531','#c0c8d8','#d98a4a'];
-  $('app').innerHTML=header()+'<div class="card"><h3>'+ic('trophy')+' لوحة الصدارة والدوريات</h3><p class="muted">دوريك: <b>'+(j.myLeague?j.myLeague.icon+' '+j.myLeague.name:'')+'</b> • الصعود حسب نقاطك الكلية</p><div class="leaguetabs"><button class="'+(!boardLeague?'gold':'alt')+'" onclick="boardView(\'\')">الكل</button>'+(j.leagues||[]).map(l=>'<button class="'+(boardLeague===l.id?'gold':'alt')+'" onclick="boardView(\''+l.id+'\')">'+l.icon+' '+l.name+'</button>').join('')+'</div>'+(j.users.length?j.users.map((u,i)=>`<div class="score"><span class="who">${medal[i]?'<span class="medal" style="background:'+medal[i]+'">'+(i+1)+'</span>':(i+1)+'.'} ${avatarHTML(u,1)}<span class="nm">${esc(u.name)}</span> <small>${u.league?u.league.icon+' '+u.league.name:''}</small></span><span class="pts">${ic('trophy')} ${u.points}</span></div>`).join(''):'<p class="muted">لا لاعبين بهذا الدوري بعد</p>')+'</div>'};
+  $('app').innerHTML=header()+'<div class="card"><h3>'+ic('trophy')+' لوحة الصدارة والدوريات</h3><p class="muted">دوريك: <b>'+(j.myLeague?j.myLeague.icon+' '+j.myLeague.name:'')+'</b> • الصعود حسب نقاطك الكلية</p><div class="leaguetabs"><button class="'+(!boardLeague?'gold':'alt')+'" onclick="boardView(\'\')">الكل</button>'+(j.leagues||[]).map(l=>'<button class="'+(boardLeague===l.id?'gold':'alt')+'" onclick="boardView(\''+l.id+'\')">'+l.icon+' '+l.name+'</button>').join('')+'</div>'+(j.users.length?j.users.map((u,i)=>`<div class="score"><span class="who">${medal[i]?'<span class="medal" style="background:'+medal[i]+'">'+(i+1)+'</span>':(i+1)+'.'} ${avatarHTML(u,1)}${nameSpan(u)} <small>${u.league?u.league.icon+' '+u.league.name:''}</small></span><span class="pts">${ic('trophy')} ${u.points}</span></div>`).join(''):'<p class="muted">لا لاعبين بهذا الدوري بعد</p>')+'</div>'};
  if(boardCache&&boardCache._league===boardLeague)render(boardCache);
  try{const j=await api('leaderboard'+(boardLeague?'?league='+boardLeague:''));j._league=boardLeague;boardCache=j;if(section==='board')render(j)}catch(e){if(!boardCache)alert(e.message)}}
 function switchHTML(key){return `<button class="switch ${settings[key]?'on':''}" onclick="toggleSetting('${key}')" aria-label="تبديل"><i></i></button>`}
@@ -1279,9 +1315,10 @@ async function dailyView(){clearInterval(poll);setSection('events');
  try{dailyState=await api('daily');renderDaily()}catch(e){alert(e.message);eventsView()}}
 function renderDaily(){const d=dailyState;let h=header()+'<div class="card"><h3>📅 التحدي اليومي</h3>';
  if(d.done){h+=`<div class="big">خلصت تحدي اليوم ✅</div><p style="text-align:center">نتيجتك <b>${d.score}</b> نقطة • صح ${d.correct}/${d.total}</p>`;
-  if(d.standings&&d.standings.length)h+='<h3>🏅 أبطال اليوم</h3>'+d.standings.map((s,i)=>`<div class="score"><span class="who">${i+1}. ${avatarHTML(s,1)}<span class="nm">${esc(s.name)}</span></span><span class="pts">${s.score}</span></div>`).join('');
+  if(d.standings&&d.standings.length)h+='<h3>🏅 أبطال اليوم</h3>'+d.standings.map((s,i)=>`<div class="score"><span class="who">${i+1}. ${avatarHTML(s,1)}${nameSpan(s)}</span><span class="pts">${s.score}</span></div>`).join('');
  }else if(d.question){h+=`<p class="muted">سؤال ${d.idx+1}/${d.total} • نقاطك ${d.score}</p>${d.question.visual&&(d.question.visual.kind==='flag'||d.question.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${esc(d.question.cat||'')}</div>`}${questionVisualHTML(d.question)}<div class="big">${esc(d.question.q)}</div>`;
-  h+=d.question.options.map((o,i)=>`<button class="opt" onclick="dailyAnswer(${i},this)"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]}">${['أ','ب','ج','د'][i]}</span>${esc(o)}</button>`).join('');
+  h+=helpBarHTML('daily');if(d.secondArmed)h+='<div class="boostnote">🛟 فرصة ثانية مفعّلة</div>';
+  h+=d.question.options.map((o,i)=>`<button class="opt ${(d.removed||[]).includes(i)?'removed':''}" ${(d.removed||[]).includes(i)?'disabled':''} onclick="dailyAnswer(${i},this)"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]}">${['أ','ب','ج','د'][i]}</span>${esc(o)}</button>`).join('');
  }
  h+='<button class="alt" onclick="eventsView()">رجوع</button></div>';$('app').innerHTML=h}
 let dailyBusy=false;
@@ -1290,6 +1327,7 @@ async function dailyAnswer(i,btn){if(dailyBusy)return;dailyBusy=true;btn.classLi
  try{const j=await api('dailyanswer',{choice:i});sfx(j.correct?'good':'buzz');
   btn.classList.add(j.correct?'correct':'wrong');
   await new Promise(r=>setTimeout(r,650));
+  if(j.retry){alert('غلط! بس عندك فرصة ثانية 🛟 جاوب مرة تانية');dailyState={done:false,idx:j.idx,total:j.total,score:j.score,question:j.question,removed:j.removed};renderDaily();dailyBusy=false;return}
   dailyState=j.finished?{done:true,score:j.score,correct:undefined,total:j.total,standings:j.standings}:{done:false,idx:j.idx,total:j.total,score:j.score,question:j.question};
   if(j.finished){await loadMe();refreshHub()}
   renderDaily();
@@ -1299,9 +1337,9 @@ async function tournamentView(){clearInterval(poll);setSection('events');
  try{const j=await api('tournament');hubCache=j.hub;
   $('app').innerHTML=header()+`<div class="card"><h3>🏆 بطولة الأسبوع</h3>
   <p class="muted">أسبوع ${j.week} • دوريك ${j.hub.league.icon} ${j.hub.league.name} • نقاطك الأسبوعية ${j.hub.weeklyPoints}<br>${j.hub.promotion}</p>
-  ${j.previousWinners.length?'<h3>👑 فائزو الأسبوع الماضي</h3>'+j.previousWinners.map((s,i)=>`<div class="score"><span class="who">${['🥇','🥈','🥉'][i]} ${avatarHTML(s,1)}<span class="nm">${esc(s.name)}</span></span><span class="pts">${s.weeklyPoints}</span></div>`).join(''):''}
+  ${j.previousWinners.length?'<h3>👑 فائزو الأسبوع الماضي</h3>'+j.previousWinners.map((s,i)=>`<div class="score"><span class="who">${['🥇','🥈','🥉'][i]} ${avatarHTML(s,1)}${nameSpan(s)}</span><span class="pts">${s.weeklyPoints}</span></div>`).join(''):''}
   <h3>📊 صدارة هذا الأسبوع</h3>
-  ${j.standings.length?j.standings.map((s,i)=>`<div class="score"><span class="who">${i+1}. ${avatarHTML(s,1)}<span class="nm">${esc(s.name)}</span> <small>${s.league.icon} ${s.league.name}</small></span><span class="pts">${s.weeklyPoints} • ${s.wins} فوز</span></div>`).join(''):'<p class="muted">لسا ما حدا لعب هذا الأسبوع، كون أول بطل!</p>'}
+  ${j.standings.length?j.standings.map((s,i)=>`<div class="score"><span class="who">${i+1}. ${avatarHTML(s,1)}${nameSpan(s)} <small>${s.league.icon} ${s.league.name}</small></span><span class="pts">${s.weeklyPoints} • ${s.wins} فوز</span></div>`).join(''):'<p class="muted">لسا ما حدا لعب هذا الأسبوع، كون أول بطل!</p>'}
   <button class="alt" onclick="eventsView()">رجوع</button></div>`;
  }catch(e){alert(e.message);eventsView()}}
 function rewardsView(){clearInterval(poll);setSection('events');const h=hubCache;
@@ -1309,7 +1347,7 @@ function rewardsView(){clearInterval(poll);setSection('events');const h=hubCache
  <p>سلسلة دخولك: <b>${h?h.loginStreak:0} يوم 🔥</b></p>
  <button class="gold" ${h&&h.loginClaimed?'disabled':''} onclick="claimLogin()">${h&&h.loginClaimed?'استلمت جائزة اليوم ✅':'استلم جائزة الدخول اليومية ⭐'}</button>
  <div class="wheel" id="wheel"></div>
- <button ${h&&h.wheelSpun?'disabled':''} onclick="spinWheel(this)">${h&&h.wheelSpun?'دوّرت اليوم، ارجع بكرا 🎡':'دوّر عجلة الحظ 🎡'}</button>
+ <button ${h&&h.wheelSpun?'disabled':''} onclick="spinWheel(this)">${h&&h.wheelSpun?(inventory['wheel-extra']?'دوّر لفة إضافية 🎡 (عندك '+inventory['wheel-extra']+')':'دوّرت اليوم، ارجع بكرا 🎡'):'دوّر عجلة الحظ 🎡'}</button>
  <p class="muted" id="wheelmsg"></p>
  <button class="alt" onclick="eventsView()">رجوع</button></div>`;
  if(!h)refreshHub().then(()=>{if(document.getElementById('wheel'))rewardsView()})}
@@ -1318,7 +1356,7 @@ let wheelBusy=false;
 async function spinWheel(btn){if(wheelBusy)return;wheelBusy=true;btn.disabled=true;
  try{const j=await api('spinwheel',{});const w=$('wheel');
   w.style.transform=`rotate(${1440+(7-j.index)*45+22}deg)`;
-  setTimeout(async()=>{$('wheelmsg').textContent='مبروك! ربحت '+j.reward+' نجمة ⭐';await loadMe();refreshHub();wheelBusy=false},3300);
+  setTimeout(async()=>{$('wheelmsg').textContent='مبروك! ربحت '+j.reward+' نجمة ⭐';if(j.inventory)inventory=j.inventory;await loadMe();refreshHub();wheelBusy=false;rewardsView()},3300);
  }catch(e){alert(e.message);wheelBusy=false;btn.disabled=false}}
 /* ===== room chat + voice (WebRTC mesh, signaling via server polling) ===== */
 let voiceOn=false,voiceStream=null,peers={},seenSignals=new Set(),chatSig='';
@@ -1327,14 +1365,14 @@ async function sendChat(text){const inp=$('chatinput');const t=(text||(inp?inp.v
  try{const j=await api('chat',{code:roomCode,text:t});if(room){room.state.chat=j.chat;updateChatDOM(true)}}catch(e){alert(e.message)}}
 function chatHTML(st){const msgs=st.chat||[];
  return `<div class="chatbox"><h3>💬 دردشة الغرفة</h3>
- <div class="quickchat">${['أهلًا! 👋','أحسنت! 👏','قربت! 🔥','حظ أوفر 🍀','يلا نبدأ! 🚀','😂'].map(q=>`<button class="alt" onclick="sendChat('${q}')">${q}</button>`).join('')}</div>
- <div class="chatmsgs" id="chatmsgs">${msgs.map(m=>`<div class="chatmsg ${m.from===me.id?'mine':''}"><b>${esc(m.name)}</b>${esc(m.text)}</div>`).join('')||'<p class="muted">لسا ما في رسائل، سلّم على رفقاتك 👋</p>'}</div>
+ <div class="quickchat">${[...['أهلًا! 👋','أحسنت! 👏','قربت! 🔥','حظ أوفر 🍀','يلا نبدأ! 🚀','😂'],...(owned.includes('sticker-pack')||me.dev?['🦁👑','🐉🔥','🦅💨','🏆✨','🧠⚡','😎🎯']:[])].map(q=>`<button class="alt" onclick="sendChat('${q}')">${q}</button>`).join('')}</div>
+ <div class="chatmsgs" id="chatmsgs">${msgs.map(m=>`<div class="chatmsg ${m.from===me.id?'mine':''}"><b ${m.color?`style="color:${m.color}"`:''}>${esc(m.name)}</b>${esc(m.text)}</div>`).join('')||'<p class="muted">لسا ما في رسائل، سلّم على رفقاتك 👋</p>'}</div>
  <div class="row"><input id="chatinput" maxlength="160" placeholder="اكتب رسالة…" aria-label="رسالة دردشة" onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">إرسال</button></div>
  <button class="alt micbtn ${voiceOn?'on':''}" id="micbtn" onclick="toggleVoice()">${voiceOn?'🎙️ المايك شغال، اكبس للكتم':'🎙️ افتح المايك واحكي مع رفقاتك'}</button>
  <p class="muted" id="voicestatus">${voiceOn?'الصوت شغال بينك وبين من فتح مايكه بالغرفة':'الحكي الصوتي اختياري، بيطلب إذن المايك من متصفحك'}</p></div>`}
 function updateChatDOM(force){const box=$('chatmsgs');if(!box||!room)return;
  const sig=JSON.stringify(room.state.chat||[]);if(!force&&sig===chatSig)return;chatSig=sig;
- box.innerHTML=(room.state.chat||[]).map(m=>`<div class="chatmsg ${m.from===me.id?'mine':''}"><b>${esc(m.name)}</b>${esc(m.text)}</div>`).join('')||'<p class="muted">لسا ما في رسائل</p>';
+ box.innerHTML=(room.state.chat||[]).map(m=>`<div class="chatmsg ${m.from===me.id?'mine':''}"><b ${m.color?`style="color:${m.color}"`:''}>${esc(m.name)}</b>${esc(m.text)}</div>`).join('')||'<p class="muted">لسا ما في رسائل</p>';
  box.scrollTop=box.scrollHeight}
 async function signal(to,type,data){try{await api('signal',{code:roomCode,to,type,data})}catch(e){}}
 function peerFor(id){if(peers[id])return peers[id];
