@@ -666,7 +666,25 @@ body{overflow-x:clip}
 .boostnote{text-align:center;color:#6ee7b7;font-weight:600;margin:6px 0}
 .profbg-galaxy{background:radial-gradient(circle at 20% 15%,rgba(167,139,250,.55),transparent 45%),radial-gradient(circle at 82% 20%,rgba(34,211,238,.4),transparent 40%),linear-gradient(160deg,#1e1b4b,#0b1026 70%)!important}
 .profbg-sunset{background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.5),transparent 55%),linear-gradient(160deg,#7c2d12,#1f1026 75%)!important}
-</style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+
+.sharebtn{background:linear-gradient(145deg,#22c55e,#0e9f6e)!important;color:#fff!important;box-shadow:0 12px 28px rgba(34,197,94,.30),inset 0 1px 0 rgba(255,255,255,.28)}
+.kidscard{background:linear-gradient(150deg,rgba(244,114,182,.20),rgba(56,189,248,.16),rgba(74,222,128,.16))!important;border-color:rgba(244,114,182,.45)!important}
+.kidsages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kidsages button{min-height:74px;font-size:19px;font-weight:700;border-radius:22px}
+.kidsmode .big{font-size:31px;line-height:1.5}
+.kidsmode .opt{min-height:78px;font-size:22px;font-weight:650;border-radius:24px;padding:16px}
+.kidsmode .opt:nth-of-type(odd){border-color:rgba(56,189,248,.55)}
+.kidsmode .opt:nth-of-type(even){border-color:rgba(244,114,182,.55)}
+.kidscheer{text-align:center;font-size:26px;font-weight:700;margin:12px 0}
+/* شريط سفلي ثابت دائمًا: خارج حاوية الصفحة حتى لا يتأثر بتمريرها أو حركتها */
+#bottomnav{display:contents}
+.nav{position:fixed!important;bottom:0;left:0;right:0;inset-inline:0;z-index:900;transform:none}
+.wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+@media(min-width:900px){
+ .nav{left:50%;right:auto;inset-inline:auto;transform:translateX(-50%);bottom:16px}
+ .wrap{padding-bottom:128px}
+}
+</style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
 let token=localStorage.getItem('s30token')||'',me=null,items=[],owned=[],inventory={},countries=[],modesList=[],roomCode=localStorage.getItem('s30room')||'',room=null,poll=null,orderSel=[],pickSel=[],section='play';
@@ -737,14 +755,14 @@ dice:'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-
 hand:'M12 2a2 2 0 0 1 2 2v6h1V4a2 2 0 1 1 4 0v7h1V6a2 2 0 1 1 4 0v8a9 9 0 0 1-9 9h-1.6A7 7 0 0 1 8 19.7L3.4 14a2 2 0 0 1 3-2.6L8 13V4a2 2 0 0 1 2-2h2z',
 hourglass:'M6 2h12v4l-4 4 4 4v8H6v-8l4-4-4-4zm2 14.2V20h8v-3.8L12 12zM8 4v3.8L12 12l4-4.2V4z',
 back:'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z',refresh:'M17.7 6.3A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h7V4z',
-send:'M3 20v-6l8-2-8-2V4l19 8z',wave:'M7 11.5V20a1 1 0 0 0 2 0v-6h2v6a1 1 0 0 0 2 0v-7h2v6a1 1 0 0 0 2 0v-8a1 1 0 0 0-2 0V8a1 1 0 0 0-2 0V4a1 1 0 0 0-2 0v7H9V6a1 1 0 0 0-2 0v5.5z',
+send:'M3 20v-6l8-2-8-2V4l19 8z',balloon:'M12 2a6 7 0 0 1 6 7c0 4-3.4 7-5 8l1 2h-4l1-2C9.4 16 6 13 6 9a6 7 0 0 1 6-7zm0 17l-1.5 3h3z',wave:'M7 11.5V20a1 1 0 0 0 2 0v-6h2v6a1 1 0 0 0 2 0v-7h2v6a1 1 0 0 0 2 0v-8a1 1 0 0 0-2 0V8a1 1 0 0 0-2 0V4a1 1 0 0 0-2 0v7H9V6a1 1 0 0 0-2 0v5.5z',
 robot:'M12 2a1.5 1.5 0 0 1 1.5 1.5V5h5A2.5 2.5 0 0 1 21 7.5v9A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9A2.5 2.5 0 0 1 5.5 5h5V3.5A1.5 1.5 0 0 1 12 2zM8 10a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 8 10zm8 0a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 16 10zM8 16.5h8V15H8z'};
 const ICON_COLORS={play:'#22c55e',users:'#1877f2',cart:'#ff7a45',trophy:'#f5b301',gear:'#9aa3b2',star:'#ffc531',bell:'#f5b301',bulb:'#f5b301',gavel:'#a06a3b',image:'#2f8cff',check:'#22c55e',list:'#8b5cf6',quote:'#ec4899',scroll:'#d97706',target:'#ef4444',sparkles:'#f59e0b',door:'#22c55e',key:'#f5b301',crown:'#ffc531',medal:'#f5b301',globe:'#2f8cff',music:'#ec4899',sound:'#2f8cff',palette:'#8b5cf6',gamepad:'#22c55e',flag:'#ef4444',clock:'#f5b301',flask:'#06b6d4',bank:'#d97706',leaf:'#22c55e',brush:'#ec4899',dice:'#8b5cf6'};
 function ic(name,color){return `<svg class="icn" viewBox="0 0 24 24" fill="${color||ICON_COLORS[name]||'#fff'}" aria-hidden="true"><path d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg>`}
 function icWrap(name,bg){return `<span class="icwrap" style="background:${bg||'linear-gradient(145deg,#3b82f6,#1877f2)'}"><svg viewBox="0 0 24 24" fill="#fff"><path d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg></span>`}
-const MODE_STYLE={know:['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'],auction:['gavel','linear-gradient(145deg,#c47b4a,#8a4b2a)'],bell:['bell','linear-gradient(145deg,#ffc531,#ff7a45)'],picture:['image','linear-gradient(145deg,#38bdf8,#1877f2)'],tf:['check','linear-gradient(145deg,#4ade80,#16a34a)'],order:['list','linear-gradient(145deg,#a78bfa,#7c3aed)'],quote:['quote','linear-gradient(145deg,#f472b6,#db2777)'],proverb:['scroll','linear-gradient(145deg,#fbbf24,#d97706)'],category:['target','linear-gradient(145deg,#f87171,#dc2626)'],flags:['flag','linear-gradient(145deg,#38bdf8,#2563eb)'],deen:['moon','linear-gradient(145deg,#10b981,#065f46)'],golden:['sparkles','linear-gradient(145deg,#fde047,#f59e0b)']};
+const MODE_STYLE={know:['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'],auction:['gavel','linear-gradient(145deg,#c47b4a,#8a4b2a)'],bell:['bell','linear-gradient(145deg,#ffc531,#ff7a45)'],picture:['image','linear-gradient(145deg,#38bdf8,#1877f2)'],tf:['check','linear-gradient(145deg,#4ade80,#16a34a)'],order:['list','linear-gradient(145deg,#a78bfa,#7c3aed)'],quote:['quote','linear-gradient(145deg,#f472b6,#db2777)'],proverb:['scroll','linear-gradient(145deg,#fbbf24,#d97706)'],category:['target','linear-gradient(145deg,#f87171,#dc2626)'],flags:['flag','linear-gradient(145deg,#38bdf8,#2563eb)'],kids:['balloon','linear-gradient(145deg,#f472b6,#38bdf8)'],deen:['moon','linear-gradient(145deg,#10b981,#065f46)'],golden:['sparkles','linear-gradient(145deg,#fde047,#f59e0b)']};
 function modeIcon(m){const s=MODE_STYLE[m]||['dice','linear-gradient(145deg,#a78bfa,#7c3aed)'];return icWrap(s[0],s[1])}
-const CAT_STYLE={'جغرافيا':['globe','linear-gradient(145deg,#38bdf8,#1877f2)'],'علوم':['flask','linear-gradient(145deg,#22d3ee,#0891b2)'],'تاريخ':['bank','linear-gradient(145deg,#fbbf24,#d97706)'],'طبيعة':['leaf','linear-gradient(145deg,#4ade80,#16a34a)'],'دين وقرآن':['moon','linear-gradient(145deg,#10b981,#065f46)']};
+const CAT_STYLE={'أطفال 🎈':['balloon','linear-gradient(145deg,#f472b6,#38bdf8)'],'جغرافيا':['globe','linear-gradient(145deg,#38bdf8,#1877f2)'],'علوم':['flask','linear-gradient(145deg,#22d3ee,#0891b2)'],'تاريخ':['bank','linear-gradient(145deg,#fbbf24,#d97706)'],'طبيعة':['leaf','linear-gradient(145deg,#4ade80,#16a34a)'],'دين وقرآن':['moon','linear-gradient(145deg,#10b981,#065f46)']};
 function catIcon(c){const s=CAT_STYLE[c]||['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'];return icWrap(s[0],s[1])}
 
 const ITEM_STYLE={
@@ -1081,7 +1099,7 @@ function questionVisualHTML(q){const v=q&&q.visual;if(!v)return'';
 
 async function boot(){applyTheme();if(token){try{await loadMe();return home()}catch{token='';localStorage.removeItem('s30token')}}loginView()}
 async function loadMe(){const j=await api('me');me=j.user;account=j.account||null;items=j.items;owned=j.owned;inventory=j.inventory||{};countries=j.countries;modesList=j.modes}
-function loginView(){setSection('login');$('app').innerHTML=`<div class="hero"><div class="herologo">${ic('clock','#fff')}</div><div class="big">MindRace – سباق العقول</div><p>معلومات متنوعة بلا رياضة • العب مع أصدقائك أونلاين</p></div>
+function loginView(){setSection('login');renderNav();$('app').innerHTML=`<div class="hero"><div class="herologo">${ic('clock','#fff')}</div><div class="big">MindRace – سباق العقول</div><p>معلومات متنوعة بلا رياضة • العب مع أصدقائك أونلاين</p></div>
 <div class="card"><h3>${ic('wave')} أهلًا بك</h3>
 <input id="username" placeholder="اسم المستخدم" autocomplete="username" aria-label="اسم المستخدم"><input id="password" type="password" placeholder="كلمة السر" autocomplete="current-password" aria-label="كلمة السر">
 <input id="name" maxlength="24" placeholder="الاسم المستعار الظاهر للاعبين (عند إنشاء حساب)" autocomplete="name" aria-label="اسم العرض">
@@ -1091,28 +1109,36 @@ function loginView(){setSection('login');$('app').innerHTML=`<div class="hero"><
 async function doLogin(){try{const j=await api('login',{username:$('username').value.trim(),password:$('password').value});token=j.token;localStorage.setItem('s30token',token);await loadMe();home()}catch(e){alert(e.message)}}
 async function doRegister(){try{const j=await api('register',{username:$('username').value.trim(),password:$('password').value,name:$('name').value.trim(),country:$('country').value});token=j.token;localStorage.setItem('s30token',token);await loadMe();home()}catch(e){alert(e.message)}}
 function nameSpan(p,extra=''){return `<span class="nm" ${p&&p.nameColor?`style="color:${p.nameColor}"`:''}>${esc(p?p.name:'')}${extra}</span>`}
-function header(){const prog=Math.min(100,Math.round((me.points%500)/5));return `<div class="topbar">
-<button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button>
-<button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}<span class="who">${nameSpan(me,me.dev?' • المطوّر':'')}<span class="lvlrow"><span class="lvlnum">${me.level}</span><span class="lvlbar"><div style="width:${prog}%"></div></span><span class="lvlpct">${prog}%</span></span></span></button>
-<div class="curchips"><button class="curchip" onclick="shopView('pack')" title="شراء النجوم">${ic('star')} ${me.stars} <span class="plusmini">${ic('plus','#fff')}</span></button>
-<button class="curchip" onclick="boardView()">${ic('trophy')} ${me.points}</button></div></div>
-<div class="nav">
+function renderNav(){const n=$('bottomnav');if(!n)return;if(!me||section==='login'){n.innerHTML='';return}n.innerHTML=`<div class="nav">
 <button class="${section==='play'?'on':''}" onclick="home()"><span class="navic">${ic('gamepad',section==='play'?'#fff':'#8b93a5')}</span>اللعب</button>
 <button class="${section==='friends'?'on':''}" onclick="friendsView()"><span class="navic">${ic('users',section==='friends'?'#fff':'#8b93a5')}</span>الأصدقاء</button>
 <button class="${section==='shop'?'on':''}" onclick="shopView()"><span class="navic">${ic('cart',section==='shop'?'#fff':'#8b93a5')}</span>المتجر</button>
 <button class="${section==='board'?'on':''}" onclick="boardView()"><span class="navic">${ic('trophy',section==='board'?'#fff':'#8b93a5')}</span>الصدارة</button></div>`}
+function header(){renderNav();const prog=Math.min(100,Math.round((me.points%500)/5));return `<div class="topbar">
+<button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button>
+<button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}<span class="who">${nameSpan(me,me.dev?' • المطوّر':'')}<span class="lvlrow"><span class="lvlnum">${me.level}</span><span class="lvlbar"><div style="width:${prog}%"></div></span><span class="lvlpct">${prog}%</span></span></span></button>
+<div class="curchips"><button class="curchip" onclick="shopView('pack')" title="شراء النجوم">${ic('star')} ${me.stars} <span class="plusmini">${ic('plus','#fff')}</span></button>
+<button class="curchip" onclick="boardView()">${ic('trophy')} ${me.points}</button></div></div>
+`}
+async function shareGame(btn){const url='https://sabaq-30-online.hassanalasali3.workers.dev';const text='🎮 تعال العب معي MindRace – سباق العقول!\nلعبة أسئلة ومعلومات متنوعة أونلاين، كل واحد من جواله.\n\n1) افتح الرابط وسجّل حسابك:\n'+url+'\n2) روح لقسم «الأصدقاء» وابحث عن اسمي «'+(me?me.name:'')+'» وضيفني صديق.\n3) بنعمل غرفة وبنلعب مع بعض 🏆';
+ if(navigator.share){try{await navigator.share({title:'MindRace – سباق العقول',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}
+ if(btn){const old=btn.innerHTML;btn.innerHTML=ok?'✅ اننسخ! الصقه وابعته لرفقاتك':'انسخ الرابط: '+url;setTimeout(()=>{btn.innerHTML=old},2600)}}
 function home(){clearInterval(poll);setSection('play');$('app').innerHTML=header()+`<div class="banner"><h2>${ic('clock','#fff')} MindRace – سباق العقول</h2><p>معلومات متنوعة بلا رياضة، العب مع أصدقائك أونلاين من لاعبين إلى 4</p>
 <button class="gold" onclick="createRoom()">${ic('plus','#3a2700')} إنشاء غرفة جديدة</button>
 <div class="row"><input id="code" placeholder="رمز الغرفة" inputmode="numeric" autocomplete="one-time-code" aria-label="رمز الغرفة"><button class="blue" onclick="joinRoom()">${ic('door','#fff')} انضمام</button></div>
+<button class="sharebtn" onclick="shareGame(this)">${ic('send','#fff')} شارك اللعبة / ادعُ رفقاتك</button>
 ${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')} العودة لغرفتي ${roomCode}</button>`:''}</div>
 <div class="card"><h3>${ic('trophy')} البطولة والجوائز</h3><div class="featgrid"><div class="feat" onclick="eventsView()">📅<b>التحدي اليومي</b><small>أسئلة اليوم ونجوم</small></div><div class="feat" onclick="eventsView()">🏆<b>بطولة الأسبوع</b><small>دوريات وصدارة</small></div><div class="feat" onclick="rewardsView()">🎡<b>عجلة الحظ</b><small>جوائز يومية</small></div><div class="feat" onclick="boardView()">💎<b>الدوريات</b><small>اصعد للماسي</small></div></div></div>
 <div class="card"><h3>${ic('robot')} العب لحالك ضد الكمبيوتر 🤖</h3>
 <p class="muted">مباراة فردية كاملة ضد خصم كمبيوتر، اختر الصعوبة وكلما صعّبتها كبرت مكافأة الفوز. الأسئلة لا تتكرر عليك حتى تستنفد البنك كله.</p>
 <div class="modes">${[['easy','سهل 🌱','مكافأة +10'],['medium','متوسط ⚡','مكافأة +25'],['hard','صعب 🔥','مكافأة +50'],['pro','محترف 👑','مكافأة +100']].map(([d,n,b])=>`<div class="mode ${soloDiff===d?'on':''}" onclick="setDiff('${d}')">${n}<br><small class="muted">${b}</small></div>`).join('')}</div>
 <button class="gold" onclick="soloRoom()">${ic('robot','#3a2700')} العب لحالك ضد الكمبيوتر 🤖</button></div>
+<div class="card kidscard"><h3>${ic('balloon','#f472b6')} طور الأطفال 🎈</h3><p class="muted">أسئلة سهلة ومبهجة لتقوية عقول الصغار: ألوان وحيوانات وأرقام وحروف… بلا وقت وبلا ضغط، يفكّر الطفل على مهله 🌈</p><div class="kidsages"><button style="background:linear-gradient(145deg,#f472b6,#db2777)" onclick="kidsRoom('5-7')">🌸 5–7 سنوات</button><button style="background:linear-gradient(145deg,#38bdf8,#2563eb)" onclick="kidsRoom('8-10')">🚀 8–10 سنوات</button><button style="background:linear-gradient(145deg,#4ade80,#16a34a)" onclick="kidsRoom('11-12')">🏆 11–12 سنة</button></div></div>
 <div class="card"><h3>${ic('flag')} أطوار اللعب</h3><div class="modes">${modesList.map(([m,n])=>`<div class="mode">${modeIcon(m)}${n}</div>`).join('')}</div></div>`}
 async function createRoom(){const j=await api('createroom',{});enterRoom(j.code)}
 function setDiff(d){soloDiff=d;localStorage.setItem('s30diff',d);home()}
+async function kidsRoom(age){try{const j=await api('solo',{difficulty:'easy',modes:['kids'],kidsAge:age});enterRoom(j.code)}catch(e){alert(e.message)}}
 async function soloRoom(){try{const j=await api('solo',{difficulty:soloDiff});enterRoom(j.code)}catch(e){alert(e.message)}}
 async function joinRoom(){try{const j=await api('joinroom',{code:$('code').value.trim()});enterRoom(j.code)}catch(e){alert(e.message)}}
 function enterRoom(code){roomCode=code;localStorage.setItem('s30room',code);setSection('play');lastRoomSig='';pendingAns=null;pendingBuzz=false;pendingPicks=false;orderSel=[];pickSel=[];clearTimeout(poll);loadRoom()}
@@ -1128,11 +1154,12 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
  const stSig={...st};delete stSig.chat;delete stSig.signals;const sig=JSON.stringify([room.code,room.players,stSig,me&&me.stars,me&&me.points,pendingAns,pendingBuzz,pendingPicks,voiceOn]);
  if(!force&&sig===lastRoomSig&&$('app').firstChild){updateTimers();updateChatDOM();return}
  lastRoomSig=sig;
- let h=header()+`<div class="card"><div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score ${st.mode==='know'&&st.knowTurn===p.id&&st.phase!=='reveal'?'turn':''}"><span class="who">${avatarHTML(p,1)}${nameSpan(p)} ${p.id===st.host?ic('crown'):''} ${st.teamMode?`<span class="teambadge team${st.teams?.[p.id]??0}">فريق ${(st.teams?.[p.id]??0)+1}</span>`:''} ${st.teamMode&&st.phase==='lobby'&&st.host===me.id?`<button style="width:auto;min-height:32px;padding:4px 10px;font-size:12px" onclick="switchTeam(${p.id})">بدّل فريق</button>`:''} ${st.mode==='know'&&st.knowErrors?`<span class="hearts">${'❤️'.repeat(Math.max(0,3-(st.knowErrors[p.id]||0)))}${'🖤'.repeat(Math.min(3,st.knowErrors[p.id]||0))}</span>`:''} ${st.mode==='auction'&&st.passed&&st.passed[p.id]?'<span class="passbadge">انسحب</span>':''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join('');
+ let h=header()+`<div class="card ${st.mode==='kids'?'kidsmode kidscard':''}"><div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score ${st.mode==='know'&&st.knowTurn===p.id&&st.phase!=='reveal'?'turn':''}"><span class="who">${avatarHTML(p,1)}${nameSpan(p)} ${p.id===st.host?ic('crown'):''} ${st.teamMode?`<span class="teambadge team${st.teams?.[p.id]??0}">فريق ${(st.teams?.[p.id]??0)+1}</span>`:''} ${st.teamMode&&st.phase==='lobby'&&st.host===me.id?`<button style="width:auto;min-height:32px;padding:4px 10px;font-size:12px" onclick="switchTeam(${p.id})">بدّل فريق</button>`:''} ${st.mode==='know'&&st.knowErrors?`<span class="hearts">${'❤️'.repeat(Math.max(0,3-(st.knowErrors[p.id]||0)))}${'🖤'.repeat(Math.min(3,st.knowErrors[p.id]||0))}</span>`:''} ${st.mode==='auction'&&st.passed&&st.passed[p.id]?'<span class="passbadge">انسحب</span>':''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join('');
  if(st.teamMode)h+=`<div class="teamscore"><div class="t0">🔵 فريق 1: ${st.teamScores?st.teamScores[0]:0}</div><div class="t1">🔴 فريق 2: ${st.teamScores?st.teamScores[1]:0}</div></div>`;
  if(st.phase==='lobby'){
    h+=st.solo?`<p class="muted">🤖 مباراة فردية ضد الكمبيوتر • الصعوبة: <b>${{easy:'سهل 🌱',medium:'متوسط ⚡',hard:'صعب 🔥',pro:'محترف 👑'}[st.difficulty]||st.difficulty}</b> • اختر الأطوار وابدأ متى شئت.</p>`:`<p class="muted">شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
    if(st.host===me.id){h+='<h3>'+ic('dice')+' اختر الأطوار</h3><div class="modes">'+modesList.map(([m,n])=>`<div class="mode ${st.modes.includes(m)?'on':''}" onclick="toggleMode('${m}')">${modeIcon(m)}${n}</div>`).join('')+'</div>';
+   if(st.modes.includes('kids'))h+='<h3>'+ic('balloon','#f472b6')+' عمر الأطفال</h3><div class="kidsages">'+['5-7','8-10','11-12'].map(a=>`<button class="${(st.kidsAge||'8-10')===a?'gold':'alt'}" onclick="setKidsAge('${a}')">${a} سنة</button>`).join('')+'</div>';
    h+=`<button class="gold" ${ps.length<2?'disabled':''} onclick="startMatch()">${ic('play','#3a2700')} ${st.solo?'ابدأ ضد الكمبيوتر 🤖':'ابدأ المباراة ('+ps.length+'/4)'}</button>`}
    else h+='<p class="muted">'+ic('hourglass')+' بانتظار المضيف ليبدأ…</p>';
  }else if(st.phase==='finished'){
@@ -1140,11 +1167,13 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
    if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">'+ic('refresh','#3a2700')+' العب مجددًا</button>';
  }else{
    if(st.mode==='know'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)}</div><div class="thintimer ${left<=3?'low':''}"><div data-tbar="10" style="width:${Math.min(100,left/10*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext="know">${left} ثوانٍ • 3 أخطاء وتخرج</div>`}
+   else if(st.mode==='kids'){h+=`<div class="big">${modeIcon(st.mode)} أطفال 🎈 • سؤال ${st.round+1}</div><p style="text-align:center" class="muted">🌈 فكّر على مهلك، ما في وقت ولا عجلة</p>`}
    else if(st.mode==='bell'||st.mode==='tf'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div>`}
    else{const total=st.mode==='auction'&&!st.auctionPicking?12:30;h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div><div class="thintimer ${left<=5?'low':''}"><div data-tbar="${total}" style="width:${Math.min(100,left/total*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext>${left} ثوانٍ</div>`}
    const q=st.question||{};
    if(st.phase==='pickcat'){h+='<p><b>اختر فئتك لنقاط مضاعفة:</b></p>'+['جغرافيا','علوم','تاريخ','طبيعة','دين وقرآن','حساب'].map(c=>`<button class="opt catbtn ${pendingAns&&pendingAns.choice===c?'sel':''}" ${pendingAns?'disabled':''} onclick="answer('${c}',this)">${catIcon(c)}${c}</button>`).join('')+(pendingAns?'<p style="text-align:center"><b>تم تسجيل اختيارك ✓</b></p>':'')}
-   else if(st.phase==='reveal'){if(st.mode==='know'&&st.reveal?.knowWinner){const kw=ps.find(p=>p.id===st.reveal.knowWinner);h+=`<div class="big">${ic('trophy')} الفائز: ${esc(kw?kw.name:'')}</div><p style="text-align:center"><b>+30 نقطة</b> راحت للفائز 🏆</p>`}else h+=`<div class="big">${ic('check','#4ade80')} الإجابة: ${esc(st.reveal?.correctText||'')}</div>`}
+   else if(st.phase==='reveal'){if(st.mode==='know'&&st.reveal?.knowWinner){const kw=ps.find(p=>p.id===st.reveal.knowWinner);h+=`<div class="big">${ic('trophy')} الفائز: ${esc(kw?kw.name:'')}</div><p style="text-align:center"><b>+30 نقطة</b> راحت للفائز 🏆</p>`}else if(st.mode==='kids'){const mine=st.answers&&st.answers[me.id];h+=`<div class="kidscheer">${mine&&mine.choice===st.reveal?.answer?'🌟 أحسنت يا بطل! 🎉':'💪 محاولة حلوة! الإجابة الصحيحة: '+esc(st.reveal?.correctText||'')}</div>`}
+     else h+=`<div class="big">${ic('check','#4ade80')} الإجابة: ${esc(st.reveal?.correctText||'')}</div>`}
    else if(st.mode==='auction'){
      const maxBid=Math.min(10,(q.options||[]).length||10),mine=st.bidder===me.id,passedMe=st.passed&&st.passed[me.id];
      h+=`<div class="big">${esc(q.q)}</div><div class="bidhero"><span class="bidnum" key="${st.currentBid}">${st.currentBid}</span><div class="bidwho">${st.bidder?(mine?'🔥 أنت الأعلى!':'الأعلى: '+esc((ps.find(p=>p.id===st.bidder)||{}).name||'')):'ابدأ المزايدة!'}</div></div>`;
@@ -1174,7 +1203,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
      if(myChoice!==undefined)h+='<p style="text-align:center"><b>تم تسجيل إجابتك ✓ بانتظار البقية…</b></p>';
    }
  }
- if(st.solo&&st.phase==='question'&&!['auction','order'].includes(st.mode))h+=helpBarHTML('room');
+ if(st.solo&&st.phase==='question'&&!['auction','order','kids'].includes(st.mode))h+=helpBarHTML('room');
  h+=chatHTML(st);
  h+='<button class="alt" onclick="leaveRoom()">'+ic('door')+' مغادرة الغرفة</button></div>';
  const chatVal=$('chatinput')?$('chatinput').value:'';const chatFocus=document.activeElement&&document.activeElement.id==='chatinput';
@@ -1182,6 +1211,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
  if(chatVal&&$('chatinput')){$('chatinput').value=chatVal;if(chatFocus)$('chatinput').focus()}
 }
 async function toggleMode(m){let modes=[...room.state.modes];modes=modes.includes(m)?modes.filter(x=>x!==m):[...modes,m];await api('setmodes',{code:roomCode,modes});loadRoom()}
+async function setKidsAge(a){try{await api('setmodes',{code:roomCode,modes:room.state.modes,kidsAge:a});loadRoom()}catch(e){alert(e.message)}}
 async function startMatch(){orderSel=[];pickSel=[];try{await api('start',{code:roomCode});loadRoom()}catch(e){alert(e.message)}}
 async function answer(choice,btn){const key=room?qKey(room.state):'';if(pendingAns&&pendingAns.key===key)return;pendingAns={key,choice};
  if(btn){btn.classList.add('sel')}document.querySelectorAll('#app .opt').forEach(b=>{b.disabled=true});sfx('click');if(navigator.vibrate)navigator.vibrate(15);
@@ -1196,7 +1226,7 @@ function toggleOrder(o){if(pendingAns)return;orderSel=orderSel.includes(o)?order
 async function submitOrder(btn){const sel=[...orderSel];orderSel=[];await answer(sel,btn)}
 async function leaveRoom(){if(voiceOn)await toggleVoice();await api('leave',{code:roomCode});roomCode='';localStorage.removeItem('s30room');home()}
 async function friendsView(){clearInterval(poll);setSection('friends');const j=friendsCache||await api('friends');friendsCache=j;api('friends').then(x=>{friendsCache=x;if(section==='friends'&&JSON.stringify(x)!==JSON.stringify(j))friendsView()}).catch(()=>{});
- $('app').innerHTML=header()+`<div class="card"><h3>${ic('users')} الأصدقاء</h3><div class="row"><input id="fq" placeholder="ابحث بالاسم المستعار" aria-label="ابحث بالاسم المستعار"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
+ $('app').innerHTML=header()+`<div class="card"><h3>${ic('users')} الأصدقاء</h3><button class="sharebtn" onclick="shareGame(this)">${ic('send','#fff')} شارك اللعبة / ادعُ رفقاتك</button><p class="muted">ابعتهن الرابط واتساب أو أي تطبيق، وبعد ما يسجّلوا بيضيفوك باسمك «${me.name}» من هون.</p><div class="row"><input id="fq" placeholder="ابحث بالاسم المستعار" aria-label="ابحث بالاسم المستعار"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
  <h3>${ic('users')} أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)}${nameSpan(f.user)}</span><span>${f.status==='accepted'?'صديق '+ic('check','#4ade80'):f.incoming?`<button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<div class="empty">'+icWrap('users','var(--surface2)')+'<p>لا أصدقاء بعد<br>ابحث عن صديقك وأضفه لتلعبا معًا</p></div>'}</div>`}
 async function searchFriends(){const j=await api('search',{q:$('fq').value});$('fres').innerHTML=j.users.map(u=>`<div class="score"><span class="who">${avatarHTML(u,1)}${nameSpan(u)}</span><button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('request',${u.id})">${ic('plus','#fff')} إضافة</button></div>`).join('')||'<div class="empty"><p>لا نتائج مطابقة</p></div>'}
 async function friendAct(action,id){await api('friend',{action,id});friendsView()}
