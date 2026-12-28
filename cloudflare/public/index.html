@@ -1010,9 +1010,9 @@ button.equippedbtn{background:#22c55e!important;color:#fff!important;box-shadow:
 .profsettings{min-height:64px!important;padding:14px 20px!important;border-radius:22px!important;font-size:16.5px!important;box-shadow:none!important}
 .profsettings .profgear{width:44px;height:44px}.profsettings .profgear svg{width:26px;height:26px}
 @media(min-width:900px){
- .homelayout{grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
- .homemain{gap:18px}.homecard{padding:22px}
- .homemodes{position:static}.homemodes .modelist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .homelayout{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 302px;gap:18px;align-items:start}
+ .homemain{gap:18px;min-width:0}.homecard{padding:22px}
+ .homemodes{position:sticky;top:118px;max-height:calc(100vh - 212px);overflow-y:auto;scrollbar-width:thin}.homemodes .modelist{display:flex;flex-direction:column;gap:8px}
  .homefeats{grid-template-columns:repeat(3,1fr)}
  .diffmodes{grid-template-columns:repeat(4,1fr)}
  .homebanner h2{font-size:27px}
@@ -1233,6 +1233,15 @@ button.homegreen{background:#16a34a!important;border-color:#16a34a!important;col
 button.homegreen:hover{background:#15803d!important}
 button.homeyellow{background:#facc15!important;border-color:#facc15!important;color:#3a2700!important}
 button.homeyellow:hover{background:#eab308!important}
+/* أزرار أعمار العقول الصغيرة: رجوع ألوانها متل ما كانت ملونة */
+.kidsages button:nth-child(1){background:#db2777!important;border-color:#db2777!important;color:#fff!important}
+.kidsages button:nth-child(2){background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+.kidsages button:nth-child(3){background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+.kidsages button:nth-child(1):hover{background:#be185d!important}
+.kidsages button:nth-child(2):hover{background:#1d4ed8!important}
+.kidsages button:nth-child(3):hover{background:#15803d!important}
+.kidsages button.gold{border-color:#fff!important;box-shadow:0 0 0 2px rgba(255,255,255,.85) inset!important}
+.kidsages .kico .flatic{background:rgba(255,255,255,.22)!important;color:#fff!important}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
@@ -2105,8 +2114,8 @@ ${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')}
 <section class="card homecard"><h3>${flatIc('chessqueen','#a78bfa')} الشطرنج</h3><p class="muted">شطرنج كامل داخل التطبيق: ضد الكمبيوتر بأربع مستويات، أو ضد رفيقك بغرفة ورمز.</p><button class="gold homegreen" onclick="chessView()">${ic('chessqueen','#eef2f8')} العب شطرنج</button></section>
 <section class="card homecard kidscard"><h3>${flatIc('sparkles','#f472b6')} العقول الصغيرة</h3><p class="muted">أسئلة سهلة ومبهجة لتقوية عقول الصغار: ألوان وحيوانات وأرقام وحروف… بلا وقت وبلا ضغط، يفكّر الطفل على مهله</p><div class="kidsages"><button class="alt" onclick="kidsRoom('5-7')"><span class="kico">${flatIc('tulip','#fff')}</span><span class="kage"><bdi dir="ltr">5-7</bdi> سنوات</span></button><button class="alt" onclick="kidsRoom('8-10')"><span class="kico">${flatIc('rocket','#fff')}</span><span class="kage"><bdi dir="ltr">8-10</bdi> سنوات</span></button><button class="alt" onclick="kidsRoom('11-12')"><span class="kico">${flatIc('trophy','#fff')}</span><span class="kage"><bdi dir="ltr">11-12</bdi> سنة</span></button></div></section>
 <section class="card homecard"><h3>${ic('trophy')} البطولة والجوائز</h3><div class="featgrid homefeats">${feats.map(([i,c,n,d,f])=>`<div class="feat" onclick="${f}">${flatIc(i,c,'featic')}<b>${n}</b><small>${d}</small></div>`).join('')}</div></section>
-<section class="card homecard homemodes"><h3>${ic('flag')} أطوار اللعب</h3><div class="modelist">${modesList.map(([m,n])=>`<div class="moderow" onclick="modeInfo('${m}')" title="اكبس لشرح الطور">${modeIcon(m)}<span>${n}</span><span class="infobtn alt" style="background:rgba(255,255,255,.08)">${ic('bulb')}</span></div>`).join('')}<div class="moderow" onclick="modeInfo('chess')" title="اكبس لشرح الطور">${flatIc('chessqueen','#a78bfa')}<span>الشطرنج</span><span class="infobtn alt" style="background:rgba(255,255,255,.08)">${ic('bulb')}</span></div></div></section>
-</div></div>`}
+</div><section class="card homecard homemodes"><h3>${ic('flag')} أطوار اللعب</h3><div class="modelist">${modesList.map(([m,n])=>`<div class="moderow" onclick="modeInfo('${m}')" title="اكبس لشرح الطور">${modeIcon(m)}<span>${n}</span><span class="infobtn alt" style="background:rgba(255,255,255,.08)">${ic('bulb')}</span></div>`).join('')}<div class="moderow" onclick="modeInfo('chess')" title="اكبس لشرح الطور">${flatIc('chessqueen','#a78bfa')}<span>الشطرنج</span><span class="infobtn alt" style="background:rgba(255,255,255,.08)">${ic('bulb')}</span></div></div></section>
+</div>`}
 async function createRoom(){const j=await api('createroom',{});enterRoom(j.code)}
 function setDiff(d){soloDiff=d;localStorage.setItem('s30diff',d);home()}
 async function kidsRoom(age){try{const j=await api('solo',{difficulty:'easy',modes:['kids'],kidsAge:age});enterRoom(j.code)}catch(e){alert(e.message)}}
