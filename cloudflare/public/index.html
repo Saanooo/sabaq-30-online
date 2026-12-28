@@ -1200,6 +1200,34 @@ button.equippedbtn{background:#22c55e!important;color:#fff!important;box-shadow:
  .chessside button{min-height:44px;font-size:11.5px;padding:5px 2px;border-radius:12px}
  .chessside .turnbanner{font-size:12.5px;padding:7px 3px}
 }
+
+/* أزرار طبيعية: إلغاء ألوان الأزرار الخاصة كلها والرجوع للأسلوب الداكن الأصلي */
+button:not(.chsq),button.gold,button.blue,button.alt,.sharebtn,.homecard .sharebtn,.friendspage .sharebtn,.shareiconbtn,.bellbtn,.kidsages button,.chessside button,.quickchat button,.leaguetabs button,.shoptabs button,.mode,.opt{background:rgba(255,255,255,.07)!important;color:var(--ink)!important;border:1px solid rgba(199,219,255,.16)!important;box-shadow:none!important}
+button:not(.chsq):hover,.mode:hover,.opt:hover{background:rgba(255,255,255,.11)!important;box-shadow:none!important;filter:none!important}
+button.gold,button.blue,.sharebtn,.bellbtn{background:rgba(255,255,255,.13)!important}
+.mode.on,.opt.sel,.shoptabs button.gold,.leaguetabs button.gold,.kidsages button.gold{background:rgba(255,255,255,.20)!important;border-color:rgba(255,255,255,.48)!important;color:#fff!important}
+.opt.correct{border-color:rgba(129,201,149,.75)!important;background:linear-gradient(150deg,rgba(52,168,83,.25),rgba(52,168,83,.11))!important;color:#d8f5df!important}
+.opt.wrong{border-color:rgba(242,139,130,.75)!important;background:linear-gradient(150deg,rgba(217,48,37,.24),rgba(217,48,37,.10))!important;color:#ffe0dc!important}
+button.equippedbtn,button.equippedbtn:disabled{background:#eef2f8!important;color:#151c2e!important;border-color:#eef2f8!important;box-shadow:none!important;opacity:1!important}
+button.equippedbtn svg{fill:#151c2e!important}
+.letter{background:rgba(255,255,255,.13)!important;color:var(--ink)!important;box-shadow:none!important}
+.nav button{background:transparent!important;border:0!important;box-shadow:none!important}
+.nav button.on .navic{background:rgba(255,255,255,.16)!important;box-shadow:none!important}
+.profilepill{background:transparent!important;border:0!important;box-shadow:none!important}
+.plusbtn,.curchip .plusmini{background:rgba(255,255,255,.16)!important;border:1px solid rgba(199,219,255,.16)!important;box-shadow:none!important}
+.switch.on{background:rgba(255,255,255,.38)!important}
+.micbtn.on{background:rgba(255,255,255,.24)!important;color:#fff!important}
+.chessside .turnbanner{background:rgba(255,255,255,.07)!important;color:var(--ink)!important;border:1px solid rgba(199,219,255,.16)!important}
+.kidsages .kico .flatic{background:rgba(255,255,255,.12)!important;color:var(--ink)!important}
+
+/* البوكس الفوقاني MindRace بس: رجوع للونه الطبيعي الأزرق، باقي الواجهة داكنة طبيعية */
+.homebanner{background:linear-gradient(125deg,#124a8a 0%,#0f7fc0 55%,#0e9e7a 100%)!important;border:1px solid rgba(168,216,255,.45)!important;color:#fff!important;box-shadow:0 18px 42px rgba(10,80,140,.35)}
+.homebanner h2{color:#fff}
+.homebanner p{color:rgba(238,248,255,.92)!important}
+.homebanner button{background:rgba(8,20,40,.30)!important;border-color:rgba(255,255,255,.38)!important;color:#fff!important}
+.homebanner button:hover{background:rgba(8,20,40,.42)!important}
+.homebanner .row input{background:rgba(8,20,40,.38);border-color:rgba(255,255,255,.38);color:#fff}
+.homebanner .row input::placeholder{color:rgba(226,242,255,.78)}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
@@ -2062,16 +2090,16 @@ async function shareGame(btn){const url='https://sabaq-30-online.hassanalasali3.
 function home(){clearInterval(poll);setSection('play');const feats=[['clock','#60a5fa','التحدي اليومي','أسئلة اليوم ونجوم','dailyView()'],['trophy','#f5b301','بطولة الأسبوع','دوريات وصدارة','tournamentView()'],['dice','#f472b6','عجلة الحظ','جوائز يومية','rewardsView()'],['gem','#a78bfa','الدوريات','اصعد للماسي','boardView()'],['medal','#4ade80','الجوائز الحصرية','تُربح باللعب بس','awardsView()'],['users','#38bdf8','الأصدقاء','ادعُ رفقاتك والعبوا','friendsView()']];
 $('app').innerHTML=header()+`<div class="homelayout"><div class="homemain">
 <section class="card homecard homebanner"><h2>${ic('clock','#ffd978')} MindRace – سباق العقول</h2><p>معلومات متنوعة بلا رياضة، العب مع أصدقائك أونلاين من لاعبين إلى 4</p>
-<button class="gold" onclick="createRoom()">${ic('plus','#3a2700')} إنشاء غرفة جديدة</button>
+<button class="gold" onclick="createRoom()">${ic('plus','#eef2f8')} إنشاء غرفة جديدة</button>
 <div class="row"><input id="code" placeholder="رمز الغرفة" inputmode="numeric" autocomplete="one-time-code" aria-label="رمز الغرفة"><button class="blue" onclick="joinRoom()">${ic('door','#fff')} انضمام</button></div>
 ${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')} العودة لغرفتي ${roomCode}</button>`:''}</section>
 <section class="card homecard"><h3>${ic('trophy')} البطولة والجوائز</h3><div class="featgrid homefeats">${feats.map(([i,c,n,d,f])=>`<div class="feat" onclick="${f}">${flatIc(i,c,'featic')}<b>${n}</b><small>${d}</small></div>`).join('')}</div></section>
 <section class="card homecard"><h3>${ic('robot')} العب لحالك ضد الكمبيوتر</h3>
 <p class="muted">مباراة فردية كاملة ضد خصم كمبيوتر، اختر الصعوبة وكلما صعّبتها كبرت مكافأة الفوز. الأسئلة لا تتكرر عليك حتى تستنفد البنك كله.</p>
 <div class="modes diffmodes">${[['easy','سهل','مكافأة +10','#4ade80'],['medium','متوسط','مكافأة +25','#38bdf8'],['hard','صعب','مكافأة +50','#ff7a45'],['pro','محترف','مكافأة +100','#f5b301']].map(([d,n,b,c])=>`<div class="mode ${soloDiff===d?'on':''}" onclick="setDiff('${d}')">${flatIc('bolt',c)}<span>${n}<br><small class="muted">${b}</small></span></div>`).join('')}</div>
-<button class="gold" onclick="soloRoom()">${ic('robot','#3a2700')} العب لحالك ضد الكمبيوتر</button></section>
-<section class="card homecard"><h3>${flatIc('chessqueen','#a78bfa')} الشطرنج</h3><p class="muted">شطرنج كامل داخل التطبيق: ضد الكمبيوتر بأربع مستويات، أو ضد رفيقك بغرفة ورمز.</p><button class="gold" onclick="chessView()">${ic('chessqueen','#3a2700')} العب شطرنج</button></section>
-<section class="card homecard kidscard"><h3>${flatIc('sparkles','#f472b6')} العقول الصغيرة</h3><p class="muted">أسئلة سهلة ومبهجة لتقوية عقول الصغار: ألوان وحيوانات وأرقام وحروف… بلا وقت وبلا ضغط، يفكّر الطفل على مهله</p><div class="kidsages"><button style="background:#db2777" onclick="kidsRoom('5-7')"><span class="kico">${flatIc('tulip','#fff')}</span><span class="kage"><bdi dir="ltr">5-7</bdi> سنوات</span></button><button style="background:#2563eb" onclick="kidsRoom('8-10')"><span class="kico">${flatIc('rocket','#fff')}</span><span class="kage"><bdi dir="ltr">8-10</bdi> سنوات</span></button><button style="background:#16a34a" onclick="kidsRoom('11-12')"><span class="kico">${flatIc('trophy','#fff')}</span><span class="kage"><bdi dir="ltr">11-12</bdi> سنة</span></button></div></section>
+<button class="gold" onclick="soloRoom()">${ic('robot','#eef2f8')} العب لحالك ضد الكمبيوتر</button></section>
+<section class="card homecard"><h3>${flatIc('chessqueen','#a78bfa')} الشطرنج</h3><p class="muted">شطرنج كامل داخل التطبيق: ضد الكمبيوتر بأربع مستويات، أو ضد رفيقك بغرفة ورمز.</p><button class="gold" onclick="chessView()">${ic('chessqueen','#eef2f8')} العب شطرنج</button></section>
+<section class="card homecard kidscard"><h3>${flatIc('sparkles','#f472b6')} العقول الصغيرة</h3><p class="muted">أسئلة سهلة ومبهجة لتقوية عقول الصغار: ألوان وحيوانات وأرقام وحروف… بلا وقت وبلا ضغط، يفكّر الطفل على مهله</p><div class="kidsages"><button class="alt" onclick="kidsRoom('5-7')"><span class="kico">${flatIc('tulip','#fff')}</span><span class="kage"><bdi dir="ltr">5-7</bdi> سنوات</span></button><button class="alt" onclick="kidsRoom('8-10')"><span class="kico">${flatIc('rocket','#fff')}</span><span class="kage"><bdi dir="ltr">8-10</bdi> سنوات</span></button><button class="alt" onclick="kidsRoom('11-12')"><span class="kico">${flatIc('trophy','#fff')}</span><span class="kage"><bdi dir="ltr">11-12</bdi> سنة</span></button></div></section>
 </div>
 <aside class="card homecard homemodes"><h3>${ic('flag')} أطوار اللعب</h3><div class="modelist">${modesList.map(([m,n])=>`<div class="moderow" onclick="modeInfo('${m}')" title="اكبس لشرح الطور">${modeIcon(m)}<span>${n}</span><span class="infobtn alt" style="background:rgba(255,255,255,.08)">${ic('bulb')}</span></div>`).join('')}<div class="moderow" onclick="modeInfo('chess')" title="اكبس لشرح الطور">${flatIc('chessqueen','#a78bfa')}<span>الشطرنج</span><span class="infobtn alt" style="background:rgba(255,255,255,.08)">${ic('bulb')}</span></div></div></aside>
 </div>`}
@@ -2100,14 +2128,14 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
  if(st.teamMode)h+=`<div class="teamscore ${playing?'compact':''}"><div class="t0">${flatIc('dot','#38bdf8','flatic')} فريق 1: ${st.teamScores?st.teamScores[0]:0}</div><div class="t1">${flatIc('dot','#f87171','flatic')} فريق 2: ${st.teamScores?st.teamScores[1]:0}</div></div>`;
  if(st.phase==='lobby'){
    h+=st.solo?`<p class="muted">${ic('robot')} مباراة فردية ضد الكمبيوتر • الصعوبة: <b>${{easy:flatIc('leaf','#4ade80','flatic')+' سهل',medium:flatIc('bolt','#38bdf8','flatic')+' متوسط',hard:flatIc('flame','#ff7a45','flatic')+' صعب',pro:flatIc('crown','#ffc531','flatic')+' محترف'}[st.difficulty]||st.difficulty}</b> • اختر الأطوار وابدأ متى شئت.</p>`:`<p class="muted">شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
-   if(st.host===me.id){h+=`<button class="gold startbtn" id="startbtn" ${ps.length<2?'disabled':''} onclick="startMatch()">${ic('play','#3a2700')} ${st.solo?'ابدأ ضد الكمبيوتر':'ابدأ المباراة ('+ps.length+'/4)'}</button>`;
+   if(st.host===me.id){h+=`<button class="gold startbtn" id="startbtn" ${ps.length<2?'disabled':''} onclick="startMatch()">${ic('play','#eef2f8')} ${st.solo?'ابدأ ضد الكمبيوتر':'ابدأ المباراة ('+ps.length+'/4)'}</button>`;
    h+='<h3>'+ic('dice')+' اختر الأطوار</h3><div class="modes">'+modesList.map(([m,n])=>`<div class="mode ${st.modes.includes(m)?'on':''}" onclick="toggleMode('${m}')">${modeIcon(m)}<span>${n}</span><button class="alt infobtn" onclick="event.stopPropagation();modeInfo('${m}')" title="شرح الطور">${ic('bulb')}</button></div>`).join('')+'</div>';
    if(st.modes.includes('kids'))h+='<h3>'+ic('balloon','#f472b6')+' عمر الأطفال</h3><div class="kidsages">'+['5-7','8-10','11-12'].map(a=>`<button class="${(st.kidsAge||'8-10')===a?'gold':'alt'}" onclick="setKidsAge('${a}')"><span class="kage"><bdi dir="ltr">${a}</bdi> ${a==='11-12'?'سنة':'سنوات'}</span></button>`).join('')+'</div>';
    }
    else h+='<p class="muted">'+ic('hourglass')+' بانتظار المضيف ليبدأ…</p>';
  }else if(st.phase==='finished'){
    const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} ${st.teamMode?(st.winnerTeam===null?'تعادل الفريقين!':'الفريق الفائز: فريق '+(st.winnerTeam+1)):'الفائز: '+esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حسابك.${st.soloBonus?' مكافأة الصعوبة +'+st.soloBonus+' '+ic('star'):''}${st.boostUsed&&st.boostUsed[me.id]?' • مضاعفة x2 انطبقت '+ic('flame','#ff8a3d'):''}</p>`;
-   if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">'+ic('refresh','#3a2700')+' العب مجددًا</button>';
+   if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">'+ic('refresh','#eef2f8')+' العب مجددًا</button>';
  }else{
    if(st.mode==='know'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)}</div><div class="thintimer ${left<=3?'low':''}"><div data-tbar="10" style="width:${Math.min(100,left/10*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext="know">${left} ثوانٍ • 3 أخطاء وتخرج</div>`}
    else if(st.mode==='kids'){h+=`<div class="big">${modeIcon(st.mode)} سؤال ${st.round+1}</div><p style="text-align:center" class="muted">${flatIc('rainbow','#f472b6','flatic')} فكّر على مهلك، ما في وقت ولا عجلة</p>`}
@@ -2130,7 +2158,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
      else if(orderSel.length===q.items.length)h+='<button onclick="submitOrder(this)">'+ic('check','#fff')+' تأكيد الترتيب</button>';
    }else if(st.mode==='bell'){
      h+=`${q.visual&&(q.visual.kind==='flag'||q.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div>`}${questionVisualHTML(q)}<div class="big">${flatText(q.q)}</div>`;
-     if(!st.buzz)h+=pendingBuzz?'<button class="bellbtn" disabled>'+ic('bell','#3a2700')+' كبست الجرس! ✓</button>':'<button class="bellbtn" onclick="buzz(this)">'+ic('bell','#3a2700')+' الجرس</button>';
+     if(!st.buzz)h+=pendingBuzz?'<button class="bellbtn" disabled>'+ic('bell','#eef2f8')+' كبست الجرس! ✓</button>':'<button class="bellbtn" onclick="buzz(this)">'+ic('bell','#eef2f8')+' الجرس</button>';
      else if(st.buzz===me.id)h+=q.options.map((o,i)=>`<button class="opt ${pendingAns&&pendingAns.choice===i?'sel':''}" ${pendingAns?'disabled':''} onclick="answer(${i},this)" ${st.help&&st.help.removed&&st.help.removed.includes(i)?'disabled':''}><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${flatText(o)}</button>`).join('');
      else h+='<p class="muted">'+(st.solo?ic('robot')+' الكمبيوتر كبس الجرس قبلك…':'سبقك لاعب آخر إلى الجرس…')+'</p>';
    }else{
@@ -2191,7 +2219,7 @@ function shopView(tab){clearInterval(poll);setSection('shop');if(tab)shopTab=tab
  <div class="shoptabs">${TABS.map(([t,n,icn,bg])=>`<button class="${shopTab===t?'gold':'alt'}" onclick="shopView('${t}')">${shopTabIcon(t)}${n}<small>${(t==='boost'?items.filter(i=>['boost','namecolor','sticker','profilebg'].includes(i.type)).length:items.filter(i=>i.type===t&&i.excl!=='award').length)} عنصر</small></button>`).join('')}</div>
  <div class="shop">${items.filter(i=>i.excl!=='award'&&(shopTab==='boost'?['boost','namecolor','sticker','profilebg'].includes(i.type):i.type===shopTab)).sort((a,b)=>{const p=i=>i.excl==='stars'?((i.starPrice||Math.round((i.eur||0)*1000))/1000):(i.eur||0);return p(a)-p(b)}).map(i=>{const has=owned.includes(i.id)||me.dev;const cnt=inventory[i.id]||0;const consum=['help-fifty','help-time','help-skip','help-second','boost-x2','wheel-extra','daily-retry'].includes(i.id);return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id},0,0,1):i.type==='frame'?frameOnlyHTML(i.id):itemIcon(i)}</div>
  <b ${i.color?`style="color:${i.color}"`:''}>${flatText(i.name)}</b><span class="rarity">${TYPE_IC[i.type]||''} • ${flatText(i.rarity)}</span>${i.desc?`<div class="muted" style="font-size:12.5px;line-height:1.5">${flatText(i.desc)}</div>`:''}${consum?`<div class="boostnote">عندك: ${cnt}${i.id==='boost-x2'&&inventory.boostActive?' • مفعّلة '+ic('flame','#ff8a3d'):''}</div>`:''}<div class="price">${i.starPrice?ic('star')+' '+i.starPrice+' نجمة':i.excl==='stars'?ic('star')+' '+i.price.stars+' نجمة':i.price.amount+' '+i.price.currency}</div>
- ${consum?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>${i.id==='boost-x2'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">${ic('flame','#ff8a3d')} فعّل المضاعفة</button>`:''}${i.id==='daily-retry'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">${ic('calendar')} استخدمها الآن</button>`:''}`:has?(i.type==='sticker'?`<button class="alt" disabled>${ic('check')} مفعّلة تلقائيًا</button>`:isEquipped(i)?`<button class="equippedbtn" disabled>${ic('check','#fff')} مجهّز ✓</button>`:`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`):i.excl==='stars'?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`:`<button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button>`}</div>`}).join('')}</div>
+ ${consum?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>${i.id==='boost-x2'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">${ic('flame','#ff8a3d')} فعّل المضاعفة</button>`:''}${i.id==='daily-retry'&&cnt?`<button class="alt" onclick="useBoost('${i.id}')">${ic('calendar')} استخدمها الآن</button>`:''}`:has?(i.type==='sticker'?`<button class="alt" disabled>${ic('check')} مفعّلة تلقائيًا</button>`:isEquipped(i)?`<button class="equippedbtn" disabled>${ic('check','#151c2e')} مجهّز ✓</button>`:`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`):i.excl==='stars'?`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`:`<button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button>`}</div>`}).join('')}</div>
  ${shopTab==='boost'?'<p class="muted" style="text-align:center">المساعدات تُستخدم باللعب الفردي والتحدي اليومي، مشان العدالة مع رفقاتك بالجماعي.</p>':''}
  <div class="payrow">${['Visa','Mastercard','PayPal','Google Pay','Apple Pay'].map(m=>'<span class="pay">'+payLogo(m)+'</span>').join('')}</div>
  <p class="muted" style="text-align:center">الدفع الحقيقي يُفعّل عند ربط حساب التاجر، ولا يُخصم شيء الآن.</p></div>`}
@@ -2265,7 +2293,7 @@ function settingsView(){clearInterval(poll);setSection('settings');
  <div class="setrow"><div><b>${ic('sound')} المؤثرات الصوتية</b><span class="muted">أصوات الأزرار والإجابات والجرس</span></div>${switchHTML('sfx')}</div>
  <label class="muted">${ic('globe')} البلد</label><select id="pcountry">${countries.map(c=>`<option value="${c.code}" ${c.code===me.country?'selected':''}>${c.name}</option>`).join('')}</select>
  <button onclick="setCountry()">${ic('save','#fff')} حفظ البلد</button>
- <h3>${ic('tools')} وضع المطوّر</h3>${me.dev?'<p>مفعّل، كل شيء مفتوح لك مجانًا</p>':'<input id="devcode" placeholder="كود المطوّر"><button class="gold" onclick="devMode()">'+ic('key','#3a2700')+' تفعيل</button>'}
+ <h3>${ic('tools')} وضع المطوّر</h3>${me.dev?'<p>مفعّل، كل شيء مفتوح لك مجانًا</p>':'<input id="devcode" placeholder="كود المطوّر"><button class="gold" onclick="devMode()">'+ic('key','#eef2f8')+' تفعيل</button>'}
  <button class="alt" onclick="logout()">${ic('door')} تسجيل الخروج</button></div>`}
 
 /* ===== events: daily / tournament / leagues / rewards ===== */
@@ -2301,7 +2329,7 @@ async function dailyView(){clearInterval(poll);setSection('events');window.scrol
  $('app').innerHTML=header()+'<div class="card"><h3>'+ic('calendar')+' التحدي اليومي</h3><p class="muted">عم نجيب أسئلة اليوم…</p></div>';
  try{dailyState=await api('daily');renderDaily()}catch(e){alert(e.message);home()}}
 function renderDaily(){const d=dailyState;let h=header(!d.done&&!!d.question)+'<div class="card'+(!d.done&&d.question?' gamecard':'')+'"><h3>'+ic('calendar')+' التحدي اليومي</h3>';
- if(d.done){h+=`<div class="big">خلصت تحدي اليوم ${ic('check','#4ade80')}</div><p style="text-align:center">نتيجتك <b>${d.score}</b> نقطة • صح ${d.correct!==undefined?d.correct:Math.round(d.score/20)}/${d.total}</p>${inventory['daily-retry']?`<button class="gold" onclick="useBoost('daily-retry')">${ic('refresh','#3a2700')} أعد التحدي اليومي (عندك ${inventory['daily-retry']})</button>`:''}`;
+ if(d.done){h+=`<div class="big">خلصت تحدي اليوم ${ic('check','#4ade80')}</div><p style="text-align:center">نتيجتك <b>${d.score}</b> نقطة • صح ${d.correct!==undefined?d.correct:Math.round(d.score/20)}/${d.total}</p>${inventory['daily-retry']?`<button class="gold" onclick="useBoost('daily-retry')">${ic('refresh','#eef2f8')} أعد التحدي اليومي (عندك ${inventory['daily-retry']})</button>`:''}`;
   if(d.standings&&d.standings.length)h+='<h3>'+ic('medal')+' أبطال اليوم</h3>'+d.standings.map((s,i)=>`<div class="score"><span class="who">${i+1}. ${avatarHTML(s,1)}${nameSpan(s)}</span><span class="pts">${s.score}</span></div>`).join('');
  }else if(d.question){h+=`<p class="muted">سؤال ${d.idx+1}/${d.total} • نقاطك ${d.score}</p>${d.question.visual&&(d.question.visual.kind==='flag'||d.question.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${esc(d.question.cat||'')}</div>`}${questionVisualHTML(d.question)}<div class="big">${flatText(d.question.q)}</div>`;
   h+=helpBarHTML('daily');if(d.secondArmed)h+='<div class="boostnote">'+ic('lifebuoy')+' فرصة ثانية مفعّلة</div>';
@@ -2571,7 +2599,7 @@ function chessView(){chessStop();setSection('play');
  <h3>${ic('robot')} ضد الكمبيوتر — اختر الصعوبة</h3>
  <div class="modes diffmodes">${[['easy','سهل','#4ade80'],['medium','متوسط','#38bdf8'],['hard','صعب','#ff7a45'],['pro','محترف','#f5b301']].map(([d,n,c])=>`<div class="mode" onclick="chessCpu('${d}')">${flatIc('chessqueen',c)}<span>${n}</span></div>`).join('')}</div>
  <h3>${ic('users')} ضد رفيقك أونلاين</h3>
- <button class="gold" onclick="chessCreate()">${ic('plus','#3a2700')} إنشاء غرفة شطرنج</button>
+ <button class="gold" onclick="chessCreate()">${ic('plus','#eef2f8')} إنشاء غرفة شطرنج</button>
  <div class="row"><input id="chesscode" placeholder="رمز غرفة الشطرنج" inputmode="numeric" aria-label="رمز غرفة الشطرنج"><button class="blue" onclick="chessJoin()">${ic('door','#fff')} انضمام</button></div>
  <button class="alt" onclick="chessHome()">${ic('back')} رجوع للرئيسية</button></div>`;
  window.scrollTo({top:0,behavior:'instant'})}
