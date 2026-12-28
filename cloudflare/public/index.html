@@ -1148,6 +1148,22 @@ button.equippedbtn{background:#22c55e!important;color:#fff!important;box-shadow:
 .chghost{position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.chsq.check .chpiece{animation:none}}
 .chesscard .row button{flex:1 1 29%;border-radius:16px;min-height:50px;padding:8px 6px;font-size:14px}
+
+/* أزرق البطاقة العلوية على كل البطاقات + تدرّجات من الإعدادات */
+.card,.homebanner,.profhead:not(.profbg-galaxy):not(.profbg-sunset),.modalcard,.topbar,.nav{background:var(--boxbg,linear-gradient(125deg,#124a8a,#0f7fc0 55%,#0e9e7a))}
+.card .muted,.homebanner p{color:rgba(235,245,255,.82)}
+.feat,.moderow,.mode,.opt,.score,.setrow,.stat,.item,.shop .item,.award,.profilepill,.curchip,.profsettings{background:var(--tilebg,linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.07)),linear-gradient(125deg,#124a8a,#0f7fc0 55%,#0e9e7a));border-color:rgba(255,255,255,.28)}
+.feat small,.mode small{color:rgba(235,245,255,.85)}
+.opt.correct{background:linear-gradient(150deg,rgba(52,168,83,.55),rgba(21,101,52,.55)),var(--boxbg)}
+.opt.wrong{background:linear-gradient(150deg,rgba(217,48,37,.55),rgba(127,29,29,.55)),var(--boxbg)}
+.opt.sel{border-color:#ffd978}
+.bgs{grid-template-columns:repeat(3,1fr)}
+@media(min-width:900px){.bgs{grid-template-columns:repeat(4,1fr)}}
+.bgs .bgsw{min-height:64px;border-radius:16px}
+.custombg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.custombg label{display:flex;gap:8px;align-items:center;font-weight:700}
+.custombg input[type=color]{width:58px;height:44px;border:2px solid rgba(255,255,255,.35);border-radius:12px;background:transparent;padding:2px;cursor:pointer}
+.customprev{flex:1;min-width:120px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35)}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
@@ -1503,21 +1519,43 @@ function itemIcon(i){const s=ITEM_STYLE[i.id]||['medal','linear-gradient(145deg,
 const AV_ICON={phoenix:['flame','#ff8a3d'],dragon:['flame','#4ade80'],lion:['crown','#ffc531'],wolf:['paw','#a8b6c8'],falcon:['wing','#7dd3fc'],knight:['shield','#c0c8d8'],astronaut:['helmet','#e8eef7'],emperor:['crown','#ffd54d'],robot:['robot','#7dd3fc'],gold:['frame','#ffc531'],fire:['flame','#ff5722'],ice:['snow','#7dd3fc']};
 /* الإعدادات: صوت الخلفية والمؤثرات والخلفية، محفوظة على الجهاز */
 const BGS=[
- {id:'emerald',box:'linear-gradient(155deg,rgba(16,64,54,.92),rgba(13,32,44,.96) 58%,rgba(10,24,32,.98))',banner:'linear-gradient(125deg,#0e4a5a,#0e6e5c 55%,#7a5a14)',name:'زمردي ليلي',css:'linear-gradient(160deg,#0b1d24,#0a1420 55%,#0d1b18)'},
- {id:'ocean',box:'linear-gradient(155deg,rgba(24,48,92,.92),rgba(16,28,54,.96) 58%,rgba(10,18,36,.98))',banner:'linear-gradient(125deg,#123a6e,#155e9e 55%,#0e6e5c)',name:'كحلي عميق',css:'linear-gradient(160deg,#0d1834,#0a0f1e 55%,#0b1a2e)'},
- {id:'violet',box:'linear-gradient(155deg,rgba(58,38,104,.92),rgba(30,24,64,.96) 58%,rgba(18,16,40,.98))',banner:'linear-gradient(125deg,#3b2a7a,#6d28d9 55%,#155e9e)',name:'بنفسجي ليلي',css:'linear-gradient(160deg,#1b1433,#0d1024 55%,#17102c)'},
- {id:'sunset',box:'linear-gradient(155deg,rgba(84,42,62,.92),rgba(42,28,58,.96) 58%,rgba(24,18,38,.98))',banner:'linear-gradient(125deg,#7a2a4a,#c2410c 55%,#7a5a14)',name:'غروب داكن',css:'linear-gradient(160deg,#24162b,#10101f 55%,#2a1a1d)'},
- {id:'rose',box:'linear-gradient(155deg,rgba(84,32,72,.92),rgba(44,24,58,.96) 58%,rgba(26,16,40,.98))',banner:'linear-gradient(125deg,#831843,#db2777 55%,#6d28d9)',name:'وردي ليلي',css:'linear-gradient(160deg,#261426,#100f22 55%,#21131f)'},
- {id:'night',box:'linear-gradient(155deg,rgba(44,54,74,.92),rgba(28,36,52,.96) 58%,rgba(16,22,34,.98))',banner:'linear-gradient(125deg,#334155,#155e9e 55%,#0e6e5c)',name:'رمادي ليلي',css:'linear-gradient(160deg,#151a26,#0b0f18 55%,#121722)'},
- {id:'sand',box:'linear-gradient(155deg,rgba(76,60,28,.92),rgba(44,36,30,.96) 58%,rgba(26,22,20,.98))',banner:'linear-gradient(125deg,#7a5a14,#b7791f 55%,#0e6e5c)',name:'ذهبي ليلي',css:'linear-gradient(160deg,#211b10,#100f1c 55%,#1c170e)'},
- {id:'forest',box:'linear-gradient(155deg,rgba(20,70,52,.92),rgba(16,42,40,.96) 58%,rgba(10,26,28,.98))',banner:'linear-gradient(125deg,#14532d,#15803d 55%,#0e4a5a)',name:'غابة ليلية',css:'linear-gradient(160deg,#0c211c,#0a121e 55%,#0d1d17)'},
- {id:'berry',box:'linear-gradient(155deg,rgba(62,44,110,.92),rgba(36,28,72,.96) 58%,rgba(20,18,44,.98))',banner:'linear-gradient(125deg,#4c1d95,#9333ea 55%,#db2777)',name:'ليلكي داكن',css:'linear-gradient(160deg,#1d1736,#0c1022 55%,#19122e)'}];
-let settings={music:true,sfx:true,autoBg:true,bg:'emerald'};
+ {id:'mindblue',name:'أزرق MindRace',c:['#124a8a','#0f7fc0','#0e9e7a']},
+ {id:'sky',name:'سماوي',c:['#0369a1','#0284c7','#38bdf8']},
+ {id:'ocean',name:'محيط عميق',c:['#0c2d5e','#155e9e','#0e7a8a']},
+ {id:'turquoise',name:'فيروزي',c:['#0f766e','#14b8a6','#2dd4bf']},
+ {id:'emerald',name:'زمردي',c:['#065f46','#0e9e7a','#34d399']},
+ {id:'forest',name:'غابة',c:['#14532d','#15803d','#65a30d']},
+ {id:'lime',name:'ليموني',c:['#3f6212','#65a30d','#a3e635']},
+ {id:'gold',name:'ذهبي',c:['#92400e','#d97706','#f59e0b']},
+ {id:'sunset',name:'غروب برتقالي',c:['#9a3412','#ea580c','#f59e0b']},
+ {id:'fire',name:'أحمر ناري',c:['#7f1d1d','#dc2626','#f97316']},
+ {id:'coral',name:'مرجاني',c:['#9f1239','#f43f5e','#fb923c']},
+ {id:'rose',name:'وردي',c:['#831843','#db2777','#f472b6']},
+ {id:'fuchsia',name:'فوشيا',c:['#86198f','#c026d3','#ec4899']},
+ {id:'violet',name:'بنفسجي',c:['#4c1d95','#7c3aed','#a855f7']},
+ {id:'berry',name:'ليلكي عنبي',c:['#581c87','#9333ea','#db2777']},
+ {id:'indigo',name:'نيلي ليلي',c:['#1e1b4b','#4338ca','#6366f1']},
+ {id:'night',name:'كحلي ليلي',c:['#0f172a','#1e3a5f','#334155']},
+ {id:'slate',name:'رمادي ليلي',c:['#1f2937','#475569','#64748b']},
+ {id:'blackgold',name:'أسود وذهبي',c:['#111111','#3a2c10','#b7791f']},
+ {id:'coffee',name:'قهوة',c:['#3b2314','#7c4a21','#b07d4f']},
+ {id:'sand',name:'رمل دافئ',c:['#713f12','#a16207','#ca8a04']},
+ {id:'olive',name:'زيتوني',c:['#365314','#4d7c0f','#84cc16']},
+ {id:'tealviolet',name:'فيروزي بنفسجي',c:['#0e7490','#2563eb','#7c3aed']},
+ {id:'rainbow',name:'قوس قزح',c:['#dc2626','#f59e0b','#22c55e','#2563eb','#9333ea']}];
+function bgGrad(c){return 'linear-gradient(125deg,'+c.map((x,i)=>x+' '+Math.round(i*100/(c.length-1))+'%').join(',')+')'}
+let settings={music:true,sfx:true,autoBg:false,bg:'mindblue',custom:['#124a8a','#0e9e7a']};
 try{Object.assign(settings,JSON.parse(localStorage.getItem('s30settings')||'{}'))}catch(e){}
+if(!settings.v2){settings.bg='mindblue';settings.autoBg=false;settings.v2=1;try{localStorage.setItem('s30settings',JSON.stringify(settings))}catch(e){}}
 function saveSettings(){localStorage.setItem('s30settings',JSON.stringify(settings))}
 let themeIdx=0;
-function applyTheme(){let list=BGS;let i=BGS.findIndex(b=>b.id===settings.bg);if(i<0)i=0;const b=settings.autoBg?list[(i+themeIdx)%list.length]:list[i];
- document.body.style.background=b.css;document.documentElement.style.setProperty('--boxbg',b.box);document.documentElement.style.setProperty('--bannerbg',b.banner)}
+function applyTheme(){let c;
+ if(settings.bg==='custom'&&!settings.autoBg){c=settings.custom&&settings.custom.length?settings.custom:['#124a8a','#0e9e7a']}
+ else{let i=BGS.findIndex(b=>b.id===settings.bg);if(i<0)i=0;const b=settings.autoBg?BGS[(i+themeIdx)%BGS.length]:BGS[i];c=b.c}
+ const g=bgGrad(c),r=document.documentElement.style;
+ document.body.style.background='linear-gradient(165deg,#081426 0%,#0a1830 55%,#081120 100%)';
+ r.setProperty('--boxbg',g);r.setProperty('--bannerbg',g);
+ r.setProperty('--tilebg','linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.07)),'+g)}
 setInterval(()=>{if(settings.autoBg){themeIdx++;applyTheme()}},25000);
 function setSection(s){const changed=section!==s;section=s;applyTheme();if(changed){const a=$('app');if(a){a.classList.remove('page-in');void a.offsetWidth;a.classList.add('page-in')}}}
 /* صوت مولّد بالمتصفح: موسيقى خلفية هادئة + مؤثرات، تبدأ بعد أول تفاعل */
@@ -2223,12 +2261,15 @@ function toggleSetting(key){settings[key]=!settings[key];saveSettings();
  if(key==='autoBg'){themeIdx=0;applyTheme()}
  settingsView()}
 function pickBg(id){settings.bg=id;settings.autoBg=false;themeIdx=0;saveSettings();applyTheme();settingsView()}
+function pickCustom(){const a=$('bgc1'),b=$('bgc2');if(!a||!b)return;settings.custom=[a.value,b.value];settings.bg='custom';settings.autoBg=false;themeIdx=0;saveSettings();applyTheme();const pv=$('customprev');if(pv)pv.style.background=bgGrad(settings.custom);document.querySelectorAll('.bgsw.on').forEach(e=>e.classList.remove('on'))}
 function settingsView(){clearInterval(poll);setSection('settings');
  $('app').innerHTML=header()+`<div class="card"><h3>${ic('gear')} الإعدادات</h3>
  <div class="setrow"><div><b>${ic('music')} صوت الخلفية</b><span class="muted">موسيقى هادئة داخل اللعبة، ألغِها متى شئت</span></div>${switchHTML('music')}</div>
  <div class="setrow"><div><b>${ic('sound')} المؤثرات الصوتية</b><span class="muted">أصوات الأزرار والإجابات والجرس</span></div>${switchHTML('sfx')}</div>
  <div class="setrow"><div><b>${ic('palette')} خلفية متغيرة تلقائيًا</b><span class="muted">تتبدل الخلفية بهدوء كل فترة</span></div>${switchHTML('autoBg')}</div>
- <h3>${ic('image')} خلفية البوكسات والواجهة</h3><p class="muted">اختر خلفية جاهزة وتنطبق فورًا على كل البوكسات والواجهة، وتنحفظ على جهازك.</p><div class="bgs">${BGS.map(b=>`<div class="bgsw ${settings.bg===b.id?'on':''}" style="background:${b.css}" onclick="pickBg('${b.id}')">${b.name}</div>`).join('')}</div>
+ <h3>${ic('image')} خلفية البوكسات والواجهة</h3><p class="muted">اختر خلفية جاهزة وتنطبق فورًا على كل البوكسات والواجهة، وتنحفظ على جهازك.</p><div class="bgs">${BGS.map(b=>`<div class="bgsw ${settings.bg===b.id?'on':''}" style="background:${bgGrad(b.c)}" onclick="pickBg('${b.id}')">${b.name}</div>`).join('')}</div>
+ <h3>${ic('palette')} لونك الخاص بتدرّج</h3><p class="muted">اختر لونين ويمتزجوا بتدرّج واحد على كل البطاقات فورًا.</p>
+ <div class="custombg"><label>اللون الأول <input type="color" id="bgc1" value="${(settings.custom||['#124a8a','#0e9e7a'])[0]}" oninput="pickCustom()"></label><label>اللون الثاني <input type="color" id="bgc2" value="${(settings.custom||['#124a8a','#0e9e7a'])[1]}" oninput="pickCustom()"></label><div class="customprev" id="customprev" style="background:${bgGrad(settings.custom||['#124a8a','#0e9e7a'])}"></div></div>
  <label class="muted">${ic('globe')} البلد</label><select id="pcountry">${countries.map(c=>`<option value="${c.code}" ${c.code===me.country?'selected':''}>${c.name}</option>`).join('')}</select>
  <button onclick="setCountry()">${ic('save','#fff')} حفظ البلد</button>
  <h3>${ic('tools')} وضع المطوّر</h3>${me.dev?'<p>مفعّل، كل شيء مفتوح لك مجانًا</p>':'<input id="devcode" placeholder="كود المطوّر"><button class="gold" onclick="devMode()">'+ic('key','#3a2700')+' تفعيل</button>'}
