@@ -527,12 +527,106 @@ button:disabled svg{fill:#77839a!important}
 .profilepill{overflow:visible}
 .avatar[class*="frame-"]{box-shadow:0 0 0 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.45)}
 .item .avatar{margin:16px 0 8px}
+/* الإطار في المتجر وحده بلا صورة داخله، وبفخامة أوضح */
+.frameonly{position:relative;display:block;width:104px;height:104px;margin:22px auto 12px}
+.frameonly:before{content:'';position:absolute;inset:2px;border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.13),rgba(13,20,44,.5) 58%,rgba(4,7,18,.78));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -16px 30px rgba(0,0,0,.5),0 14px 30px rgba(0,0,0,.4)}
+.frameonly .frsvg{position:absolute;left:50%;top:50%;width:148%;height:148%;transform:translate(-50%,-50%);pointer-events:none;overflow:visible;z-index:2}
+.avatar .frsvg,.frameonly .frsvg{animation:frglow 2.6s ease-in-out infinite alternate}
+@keyframes frglow{from{filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)) brightness(1)}to{filter:drop-shadow(0 7px 16px rgba(0,0,0,.55)) brightness(1.16)}}
+@media(prefers-reduced-motion:reduce){.avatar .frsvg,.frameonly .frsvg{animation:none}}
+/* تبويبات المتجر: أقسام منفصلة واضحة */
+.shoptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 14px}
+.shoptabs button{width:auto;min-height:46px;padding:8px 4px;border-radius:14px;font-size:14px}
+.shoptabs button small{display:block;font-size:11px;opacity:.75;font-weight:500}
+/* متجر عصري شيك على مبدأ Google Material: بطاقات نظيفة وتبويبات أنيقة وأسعار واضحة، بخلفية داكنة وخط أهدأ */
+.shoptabs{background:rgba(255,255,255,.045);border:1px solid rgba(199,219,255,.13);border-radius:999px;padding:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.shoptabs button{border-radius:999px;border:1px solid transparent;background:transparent;color:#aeb9cc;font-weight:550;box-shadow:none;transition:background .16s,color .16s,transform .12s}
+.shoptabs button:active{transform:scale(.97)}
+.shoptabs button .icwrap{display:inline-flex;width:26px;height:26px;border-radius:9px;align-items:center;justify-content:center;vertical-align:-7px;margin-inline-end:5px;box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4)}.shoptabs button .icwrap svg{width:16px;height:16px}
+.shoptabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}.shoptabs button .icwrap{flex:none;margin-inline-end:0}.shoptabs button small{margin-inline-start:0}
+
+/* أيقونات أقسام المتجر الفاخرة */
+.shop{grid-template-columns:repeat(2,minmax(0,1fr))}.shop .item{min-width:0}
+.shoptabs{border-radius:20px;padding:6px;gap:4px;background:rgba(255,255,255,.05);border:1px solid rgba(199,219,255,.12);box-shadow:none}
+.shoptabs button{border-radius:16px;padding:10px 2px 8px;gap:5px;font-size:13px;color:#c7d2e6}
+.shoptabs button small{font-size:10px;opacity:.72}
+.shoptabs button .tabic{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.shoptabs button .tabic svg{width:26px;height:26px}
+.shoptabs button .tabic.avatar{background:rgba(66,133,244,.18)}
+.shoptabs button .tabic.frame{background:rgba(124,77,255,.18)}
+.shoptabs button .tabic.title{background:rgba(251,188,4,.18)}
+.shoptabs button .tabic.pack{background:rgba(234,67,53,.16)}
+.shoptabs button.gold{background:rgba(251,188,4,.16);color:#ffd94d;box-shadow:none}
+.shoptabs button:active{transform:scale(.97)}
+@media(min-width:900px){.shoptabs button .tabic{width:50px;height:50px}.shoptabs button .tabic svg{width:30px;height:30px}}
+.shoptabs button.gold{background:#fbbc04;color:#3a2703;border-color:transparent;box-shadow:none}
+.shop{gap:14px}
+.shop .item{background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.035));border:1px solid rgba(199,219,255,.14);border-radius:26px;padding:18px 12px 16px;box-shadow:0 16px 36px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07)}
+.shop .item b{display:block;font-size:17px;font-weight:600;margin-top:4px}
+.shop .item .rarity{display:inline-block;margin:7px auto 2px;padding:3px 11px;border-radius:999px;background:rgba(138,180,248,.13);border:1px solid rgba(138,180,248,.22);color:#bcd3fb;font-size:12px;font-weight:550}
+.shop .item .price{display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;margin:11px auto 13px;padding:7px 15px;border-radius:999px;background:rgba(246,196,83,.13);border:1px solid rgba(246,196,83,.32);color:#ffd97a;font-size:16px;font-weight:650;white-space:nowrap}
+.shop .item .price .muted{color:#9aa7bd;font-weight:500;font-size:13px}
+.shop .item button{border-radius:999px;min-height:48px;font-weight:600;box-shadow:0 10px 22px rgba(37,99,235,.28),inset 0 1px 0 rgba(255,255,255,.22)}
+.shop .item button.alt{box-shadow:none;border:1px solid rgba(199,219,255,.2)}
+.shop .item .icon{margin:14px auto 8px}
+.shoptabs button{font-size:13px;padding:8px 2px}
+.shoptabs button small{display:inline;font-size:10px;margin-inline-start:3px}
+.frameonly{margin:24px auto 22px}
+.avatar.big{margin:30px 0 26px}
+.exclbadge{display:inline-block;margin:8px auto 0;padding:4px 13px;border-radius:999px;font-size:12.5px;font-weight:700}
+.exclbadge.stars{background:linear-gradient(145deg,#ffd94d,#f0a51f);color:#3a2703;box-shadow:0 6px 16px rgba(240,165,31,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+.exclbadge.eur{background:linear-gradient(145deg,#6ea8ff,#7c6cff);color:#fff;box-shadow:0 6px 16px rgba(91,124,255,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+/* أعلام ومعالم حقيقية: أيقونة دائرية كبيرة بإطار أنيق وبديل فوري أثناء التحميل */
+.qvisual{position:relative;width:min(64vw,262px);aspect-ratio:1;margin:14px auto 10px;border-radius:50%;overflow:hidden;flex:none;background:radial-gradient(circle at 35% 28%,#33507e,#16233d 72%);border:4px solid rgba(246,196,83,.9);box-shadow:0 0 0 6px rgba(246,196,83,.14),0 22px 48px rgba(0,0,0,.52),inset 0 0 0 2px rgba(255,255,255,.25)}
+.qvisual .qvfallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#dbe7ff;font-size:13px;font-weight:600}
+.qvisual .qvfallback .qvglyph{font-size:96px;line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.qvisual .qvfallback::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 66%);animation:qvshimmer 1.4s ease-in-out infinite}
+@keyframes qvshimmer{from{transform:translateX(70%)}to{transform:translateX(-70%)}}
+.qvisual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;opacity:0;transition:opacity .35s ease}
+.qvisual img.on{opacity:1}
+.qvcredit{text-align:center;color:var(--muted);font-size:10.5px;margin:-4px 0 8px}
+@media(max-width:380px){.qvisual{width:min(68vw,232px)}.qvisual .qvfallback .qvglyph{font-size:82px}}
+
+
+/* ===== واجهة عرضية للكمبيوتر / طولية للجوال ===== */
+@media(min-width:700px) and (max-width:899px){
+ .wrap{max-width:860px;padding-inline:22px}
+ .featgrid{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:900px){
+ .wrap{max-width:1240px;padding:26px 28px 124px}
+ #app{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;align-items:start}
+ #app>.topbar,#app>.banner,#app>.hero{grid-column:1/-1}
+ #app>.card{grid-column:span 6;margin:0}
+ #app>.card:has(.shop),#app>.card:has(.modes){grid-column:1/-1}
+ #app>.card:has(.opt),#app>.card:has(.bellbtn),#app>.card:has(.roomcode){grid-column:3/11}
+ #app>.hero+.card{grid-column:4/10}
+ .banner{padding:30px 34px}.banner h2{font-size:36px}.banner p{font-size:17px}
+ .card{padding:24px}
+ .shop{grid-template-columns:repeat(4,1fr);gap:16px}
+ .modes{grid-template-columns:repeat(4,1fr)}
+ .featgrid{grid-template-columns:repeat(4,1fr)}
+ .bgs{grid-template-columns:repeat(5,1fr)}
+ .big{font-size:27px}
+ .qvisual{width:300px}
+ .card:has(.qvisual){display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+ .card:has(.qvisual)>*:not(.opt){grid-column:1/-1}
+ .card:has(.qvisual)>.opt{margin:6px 0}
+ .nav{inset-inline:auto;left:50%;transform:translateX(-50%);bottom:16px;width:min(760px,calc(100% - 48px));border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+ .profilepill{flex:0 1 420px}
+ .curchips{margin-inline-start:auto}
+}
+@media(min-width:1240px){.shop{grid-template-columns:repeat(5,1fr)}}
+@media(hover:hover) and (pointer:fine){
+ button:hover{filter:brightness(1.07)}
+ .mode:hover,.feat:hover,.item:hover{border-color:rgba(246,196,83,.45)}
+}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
 let token=localStorage.getItem('s30token')||'',me=null,items=[],owned=[],countries=[],modesList=[],roomCode=localStorage.getItem('s30room')||'',room=null,poll=null,orderSel=[],pickSel=[],section='play';
 let lastRoomSig='',roomSeq=0,serverOffset=0,pendingAns=null,pendingBuzz=false,pendingPicks=false,optimisticBid=null;
-function qKey(st){if(!st)return'';const q=st.question||{};return [st.mode,st.modeIndex,st.round,st.deadline,q.q||'',st.phase==='pickcat'?'pickcat':''].join('|')}
+function qKey(st){if(!st)return'';const q=st.question||{};return [st.mode,st.modeIndex,st.round,st.deadline,q.q||'',q.visual?JSON.stringify(q.visual):'',st.phase==='pickcat'?'pickcat':''].join('|')}
 function updateTimers(){if(!room||!room.state||!room.state.deadline)return;const left=Math.max(0,Math.ceil((room.state.deadline-(Date.now()+serverOffset))/1000));
  document.querySelectorAll('[data-ttext]').forEach(e=>{e.textContent=left+' ثوانٍ'+(e.dataset.ttext==='know'?' • 3 أخطاء وتخرج':'')});
  document.querySelectorAll('[data-tbar]').forEach(e=>{const total=+e.dataset.tbar||30;e.style.width=Math.min(100,left/total*100)+'%';const par=e.parentElement;if(par)par.classList.toggle('low',left<=(total<=10?3:5))})}
@@ -901,19 +995,35 @@ function frameSVG(fid){
   +'<g fill="#f8fafc"><ellipse cx="34" cy="168" rx="24" ry="13"/><ellipse cx="54" cy="160" rx="17" ry="12"/><ellipse cx="166" cy="168" rx="24" ry="13"/><ellipse cx="146" cy="160" rx="17" ry="12"/></g>'
   +gem(100,6,'#a855f7',1);
  }else return '';
- return '<svg class="frsvg" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="frg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f6c453"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>'+inner+'</svg>';
+ const spark=(x,y,sc)=>'<path transform="translate('+x+' '+y+') scale('+sc+')" d="M0 -13 L3.2 -3.2 L13 0 L3.2 3.2 L0 13 L-3.2 3.2 L-13 0 L-3.2 -3.2Z" fill="#fff7d6" stroke="rgba(217,119,6,.65)" stroke-width="1"/>';
+ const lux='<circle '+C+' r="70" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.8"/>'
+ +frRing(28,i=>'<circle cx="100" cy="6" r="'+(i%2?1.7:2.6)+'" fill="'+(i%2?'rgba(255,255,255,.8)':'#ffe9a8')+'"/>')
+ +spark(26,52,.85)+spark(174,52,.7)+spark(30,152,.65)+spark(170,152,.85);
+ return '<svg class="frsvg" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="frg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f6c453"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>'+inner+lux+'</svg>';
 }
 
-function avatarHTML(u,small,big,fly){const a=AV_ART[u.avatar]?u.avatar:'phoenix';
- return `<span class="avatar ${big?'big':small?'small':''} frame-${(u.frame||'frame-gold').replace('frame-','')}" data-av="${a}" title="اكبسني!"${fly?` onclick="event.stopPropagation();flyAvatar(this)"`:''}><img class="avart" src="${avSrc(a)}" alt="" loading="${big?'eager':'lazy'}" decoding="async">${frameSVG(u.frame||'frame-gold')}</span>`}
+function avatarHTML(u,small,big,fly,showFrame){const a=AV_ART[u.avatar]?u.avatar:'phoenix';
+ return `<span class="avatar ${big?'big':small?'small':''}${showFrame?' frame-'+(u.frame||'frame-gold').replace('frame-',''):''}" data-av="${a}" title="اكبسني!"${fly?` onclick="event.stopPropagation();flyAvatar(this)"`:''}><img class="avart" src="${avSrc(a)}" alt="" loading="${big?'eager':'lazy'}" decoding="async">${showFrame?frameSVG(u.frame||'frame-gold'):''}</span>`}
+function frameOnlyHTML(fid){return `<span class="frameonly" title="إطار">${frameSVG(fid)}</span>`}
 async function api(name,data,method){const r=await fetch('/api/'+name,{method:method||(data?'POST':'GET'),headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:data?JSON.stringify(data):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'خطأ');return j}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* أعلام حقيقية (أصول FlagCDN) وصور معالم حقيقية (Wikimedia Commons) محفوظة محليًا داخل اللعبة لتظهر فورًا بلا روابط خارجية */
+const LANDMARK_PHOTOS={eiffel:'50% 32%',liberty:'50% 38%',acropolis:'50% 45%',pyramids:'50% 45%',taj:'50% 42%',himeji:'50% 42%',goldengate:'50% 45%',londoneye:'50% 45%',colosseum:'50% 45%',moai:'50% 38%',kaaba:'50% 45%'};
+function questionVisualHTML(q){const v=q&&q.visual;if(!v)return'';
+ let src='',srcset='',pos='50% 50%',glyph='🌍',label='جارٍ تحميل الصورة…',credit='';
+ if(v.kind==='flag'&&/^[A-Z]{2}$/.test(v.code||'')){const c=v.code.toLowerCase();src='flags/'+c+'.png';glyph='🌍';label='جارٍ تحميل العلم…'}
+ else if(v.kind==='landmark'&&LANDMARK_PHOTOS[v.scene]){pos=LANDMARK_PHOTOS[v.scene];src='landmarks/'+v.scene+'.webp';glyph=v.emoji||'🏛️';label='جارٍ تحميل صورة المعلم…';credit='<div class="qvcredit">صورة حقيقية • Wikimedia Commons</div>'}
+ else if(v.kind==='emoji'){return `<div class="qvisual"><div class="qvfallback"><span class="qvglyph">${esc(v.emoji||'🖼️')}</span></div></div>`}
+ else return'';
+ return `<div class="qvisual"><div class="qvfallback"><span class="qvglyph">${glyph}</span><span>${label}</span></div><img src="${src}" ${srcset?`srcset="${srcset}" sizes="262px"`:''} alt="" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" style="object-position:${pos}" onload="this.classList.add('on')" onerror="this.remove()"></div>${credit}`}
+
 async function boot(){applyTheme();if(token){try{await loadMe();return home()}catch{token='';localStorage.removeItem('s30token')}}loginView()}
-async function loadMe(){const j=await api('me');me=j.user;items=j.items;owned=j.owned;countries=j.countries;modesList=j.modes}
+async function loadMe(){const j=await api('me');me=j.user;account=j.account||null;items=j.items;owned=j.owned;countries=j.countries;modesList=j.modes}
 function loginView(){setSection('login');$('app').innerHTML=`<div class="hero"><div class="herologo">${ic('clock','#fff')}</div><div class="big">MindRace – سباق العقول</div><p>معلومات متنوعة بلا رياضة • العب مع أصدقائك أونلاين</p></div>
 <div class="card"><h3>${ic('wave')} أهلًا بك</h3>
 <input id="username" placeholder="اسم المستخدم" autocomplete="username" aria-label="اسم المستخدم"><input id="password" type="password" placeholder="كلمة السر" autocomplete="current-password" aria-label="كلمة السر">
-<input id="name" placeholder="اسم العرض (عند إنشاء حساب)" autocomplete="name" aria-label="اسم العرض">
+<input id="name" maxlength="24" placeholder="الاسم المستعار الظاهر للاعبين (عند إنشاء حساب)" autocomplete="name" aria-label="اسم العرض">
 <select id="country"><option value="SY">🇸🇾 سوريا</option><option value="EG">🇪🇬 مصر</option><option value="JO">🇯🇴 الأردن</option><option value="LB">🇱🇧 لبنان</option><option value="IQ">🇮🇶 العراق</option><option value="MA">🇲🇦 المغرب</option><option value="DZ">🇩🇿 الجزائر</option><option value="TN">🇹🇳 تونس</option><option value="SA">🇸🇦 السعودية</option><option value="AE">🇦🇪 الإمارات</option><option value="QA">🇶🇦 قطر</option><option value="KW">🇰🇼 الكويت</option><option value="DE">🇩🇪 ألمانيا</option><option value="EU">🇪🇺 أوروبا</option><option value="US">🇺🇸 أمريكا</option><option value="TR">🇹🇷 تركيا</option></select>
 <button onclick="doLogin()">${ic('play','#fff')} تسجيل الدخول</button><button class="alt" onclick="doRegister()">${ic('sparkles')} إنشاء حساب جديد</button>
 <p class="muted">كل من يفتح هذا الرابط يلعب على نفس الخادم وقاعدة البيانات.</p></div>`}
@@ -921,9 +1031,9 @@ async function doLogin(){try{const j=await api('login',{username:$('username').v
 async function doRegister(){try{const j=await api('register',{username:$('username').value.trim(),password:$('password').value,name:$('name').value.trim(),country:$('country').value});token=j.token;localStorage.setItem('s30token',token);await loadMe();home()}catch(e){alert(e.message)}}
 function header(){const prog=Math.min(100,Math.round((me.points%500)/5));return `<div class="topbar">
 <button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button>
-<button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0)}<span class="who"><span class="nm">${esc(me.name)}${me.dev?' • المطوّر':''}</span><span class="lvlrow"><span class="lvlnum">${me.level}</span><span class="lvlbar"><div style="width:${prog}%"></div></span><span class="lvlpct">${prog}%</span></span></span><span class="plusbtn" onclick="event.stopPropagation();shopView()">${ic('plus','#fff')}</span></button>
-<div class="curchips"><button class="curchip" onclick="shopView()">${ic('star')} ${me.stars} <span class="plusmini">${ic('plus','#fff')}</span></button>
-<button class="curchip" onclick="boardView()">${ic('trophy')} ${me.points} <span class="plusmini">${ic('plus','#fff')}</span></button></div></div>
+<button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}<span class="who"><span class="nm">${esc(me.name)}${me.dev?' • المطوّر':''}</span><span class="lvlrow"><span class="lvlnum">${me.level}</span><span class="lvlbar"><div style="width:${prog}%"></div></span><span class="lvlpct">${prog}%</span></span></span></button>
+<div class="curchips"><button class="curchip" onclick="shopView('pack')" title="شراء النجوم">${ic('star')} ${me.stars} <span class="plusmini">${ic('plus','#fff')}</span></button>
+<button class="curchip" onclick="boardView()">${ic('trophy')} ${me.points}</button></div></div>
 <div class="nav">
 <button class="${section==='play'?'on':''}" onclick="home()"><span class="navic">${ic('gamepad',section==='play'?'#fff':'#8b93a5')}</span>اللعب</button>
 <button class="${section==='friends'?'on':''}" onclick="friendsView()"><span class="navic">${ic('users',section==='friends'?'#fff':'#8b93a5')}</span>الأصدقاء</button>
@@ -968,7 +1078,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
    if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">'+ic('refresh','#3a2700')+' العب مجددًا</button>';
  }else{
    if(st.mode==='know'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)}</div><div class="thintimer ${left<=3?'low':''}"><div data-tbar="10" style="width:${Math.min(100,left/10*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext="know">${left} ثوانٍ • 3 أخطاء وتخرج</div>`}
-   else if(st.mode==='bell'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div>`}
+   else if(st.mode==='bell'||st.mode==='tf'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div>`}
    else{const total=st.mode==='auction'&&!st.auctionPicking?12:30;h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)} • جولة ${st.round+1}</div><div class="thintimer ${left<=5?'low':''}"><div data-tbar="${total}" style="width:${Math.min(100,left/total*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext>${left} ثوانٍ</div>`}
    const q=st.question||{};
    if(st.phase==='pickcat'){h+='<p><b>اختر فئتك لنقاط مضاعفة:</b></p>'+['جغرافيا','علوم','تاريخ','طبيعة','دين وقرآن','حساب'].map(c=>`<button class="opt catbtn ${pendingAns&&pendingAns.choice===c?'sel':''}" ${pendingAns?'disabled':''} onclick="answer('${c}',this)">${catIcon(c)}${c}</button>`).join('')+(pendingAns?'<p style="text-align:center"><b>تم تسجيل اختيارك ✓</b></p>':'')}
@@ -983,7 +1093,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
      const turnP=ps.find(p=>p.id===st.knowTurn),myTurn=st.knowTurn===me.id,fl=st.phase==='knowflash'?st.knowFlash:null;
      h+=`<div class="turnbanner">${fl?(fl.correct?'✅ صح!':'❌ خطأ'):(pendingAns?'تم تسجيل إجابتك ✓':myTurn?'🎯 دورك! جاوب بسرعة':'⏳ دور '+esc(turnP?turnP.name:''))}</div>`;
      if(fl)h+=`<div class="${fl.correct?'flashok':'flashbad'}">${fl.timeout?'انتهى الوقت! ':''}الإجابة الصحيحة: ${esc(fl.correctText)}${!fl.correct?' • أخطاء: '+fl.errors+'/3':''}</div>`;
-     h+=`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div><div class="big">${esc(q.q)}</div>`;
+     h+=`${q.visual&&(q.visual.kind==='flag'||q.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div>`}${questionVisualHTML(q)}<div class="big">${esc(q.q)}</div>`;
      h+=(q.options||[]).map((o,i)=>`<button class="opt ${fl&&i===fl.answer?'correct':fl&&i===fl.choice&&!fl.correct?'wrong':pendingAns&&pendingAns.choice===i?'sel':''}" ${!myTurn||fl||pendingAns?'disabled':''} onclick="answer(${i},this)"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
      if(!myTurn&&!fl)h+='<p class="muted" style="text-align:center">سؤالك بيجي بعد ما يجاوب، خليك جاهز 👀</p>';
    }else if(st.mode==='order'){
@@ -991,12 +1101,12 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
      if(pendingAns)h+='<p style="text-align:center"><b>تم تسجيل ترتيبك ✓</b></p>';
      else if(orderSel.length===q.items.length)h+='<button onclick="submitOrder(this)">'+ic('check','#fff')+' تأكيد الترتيب</button>';
    }else if(st.mode==='bell'){
-     h+=`<div class="big">${esc(q.q)}</div>`;
+     h+=`${q.visual&&(q.visual.kind==='flag'||q.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div>`}${questionVisualHTML(q)}<div class="big">${esc(q.q)}</div>`;
      if(!st.buzz)h+=pendingBuzz?'<button class="bellbtn" disabled>'+ic('bell','#3a2700')+' كبست الجرس! ✓</button>':'<button class="bellbtn" onclick="buzz(this)">'+ic('bell','#3a2700')+' الجرس</button>';
      else if(st.buzz===me.id)h+=q.options.map((o,i)=>`<button class="opt ${pendingAns&&pendingAns.choice===i?'sel':''}" ${pendingAns?'disabled':''} onclick="answer(${i},this)"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
      else h+='<p class="muted">'+(st.solo?'🤖 الكمبيوتر كبس الجرس قبلك…':'سبقك لاعب آخر إلى الجرس…')+'</p>';
    }else{
-     h+=`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div><div class="big">${esc(q.q)}</div>`;
+     h+=`${q.visual&&(q.visual.kind==='flag'||q.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div>`}${questionVisualHTML(q)}<div class="big">${esc(q.q)}</div>`;
      const myAns=st.answers&&st.answers[me.id],myChoice=pendingAns?pendingAns.choice:(myAns?myAns.choice:undefined);
      h+=(q.options||[]).map((o,i)=>`<button class="opt ${myChoice===i?'sel':''}" ${myChoice!==undefined?'disabled':''} onclick="answer(${i},this)"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
      if(myChoice!==undefined)h+='<p style="text-align:center"><b>تم تسجيل إجابتك ✓ بانتظار البقية…</b></p>';
@@ -1023,24 +1133,40 @@ function toggleOrder(o){if(pendingAns)return;orderSel=orderSel.includes(o)?order
 async function submitOrder(btn){const sel=[...orderSel];orderSel=[];await answer(sel,btn)}
 async function leaveRoom(){if(voiceOn)await toggleVoice();await api('leave',{code:roomCode});roomCode='';localStorage.removeItem('s30room');home()}
 async function friendsView(){clearInterval(poll);setSection('friends');const j=friendsCache||await api('friends');friendsCache=j;api('friends').then(x=>{friendsCache=x;if(section==='friends'&&JSON.stringify(x)!==JSON.stringify(j))friendsView()}).catch(()=>{});
- $('app').innerHTML=header()+`<div class="card"><h3>${ic('users')} الأصدقاء</h3><div class="row"><input id="fq" placeholder="ابحث باسم المستخدم" aria-label="ابحث باسم المستخدم"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
- <h3>${ic('users')} أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)}<span class="nm">${esc(f.user.name)}</span> <span class="muted">@${esc(f.user.username)}</span></span><span>${f.status==='accepted'?'صديق '+ic('check','#4ade80'):f.incoming?`<button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<div class="empty">'+icWrap('users','var(--surface2)')+'<p>لا أصدقاء بعد<br>ابحث عن صديقك وأضفه لتلعبا معًا</p></div>'}</div>`}
-async function searchFriends(){const j=await api('search',{q:$('fq').value});$('fres').innerHTML=j.users.map(u=>`<div class="score"><span class="who">${avatarHTML(u,1)}<span class="nm">${esc(u.name)}</span> <span class="muted">@${esc(u.username)}</span></span><button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('request',${u.id})">${ic('plus','#fff')} إضافة</button></div>`).join('')||'<div class="empty"><p>لا نتائج مطابقة</p></div>'}
+ $('app').innerHTML=header()+`<div class="card"><h3>${ic('users')} الأصدقاء</h3><div class="row"><input id="fq" placeholder="ابحث بالاسم المستعار" aria-label="ابحث بالاسم المستعار"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
+ <h3>${ic('users')} أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)}<span class="nm">${esc(f.user.name)}</span></span><span>${f.status==='accepted'?'صديق '+ic('check','#4ade80'):f.incoming?`<button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<div class="empty">'+icWrap('users','var(--surface2)')+'<p>لا أصدقاء بعد<br>ابحث عن صديقك وأضفه لتلعبا معًا</p></div>'}</div>`}
+async function searchFriends(){const j=await api('search',{q:$('fq').value});$('fres').innerHTML=j.users.map(u=>`<div class="score"><span class="who">${avatarHTML(u,1)}<span class="nm">${esc(u.name)}</span></span><button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('request',${u.id})">${ic('plus','#fff')} إضافة</button></div>`).join('')||'<div class="empty"><p>لا نتائج مطابقة</p></div>'}
 async function friendAct(action,id){await api('friend',{action,id});friendsView()}
-function shopView(){clearInterval(poll);setSection('shop');const c=countries.find(x=>x.code===me.country);
+let shopTab='avatar';
+
+function shopTabIcon(t){
+ if(t==='avatar')return `<span class="tabic avatar"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8" fill="#4285f4"/><path d="M8 40c1.6-8.4 8-13 16-13s14.4 4.6 16 13z" fill="#4285f4"/></svg></span>`;
+ if(t==='frame')return `<span class="tabic frame"><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="30" rx="9" fill="none" stroke="#7c4dff" stroke-width="5"/><circle cx="24" cy="24" r="6" fill="#7c4dff"/></svg></span>`;
+ if(t==='title')return `<span class="tabic title"><svg viewBox="0 0 48 48"><path d="M8 34L6 16l11 8 7-12 7 12 11-8-2 18z" fill="#f9ab00"/><rect x="8" y="36" width="32" height="5" rx="2.5" fill="#f9ab00"/></svg></span>`;
+ return `<span class="tabic pack"><svg viewBox="0 0 48 48"><path d="M24 6l5.4 11.6L42 19.4l-9.2 8.7 2.4 12.4L24 34.4l-11.2 6.1 2.4-12.4L6 19.4l12.6-1.8z" fill="#ea4335"/></svg></span>`;
+}
+function shopView(tab){clearInterval(poll);setSection('shop');if(tab)shopTab=tab;const c=countries.find(x=>x.code===me.country);
  const TYPE_IC={avatar:'أفاتار',frame:'إطار',title:'لقب',pack:'حزمة نجوم'};
+ const TABS=[['avatar','الأفاتارات','image','linear-gradient(145deg,#38bdf8,#1877f2)'],['frame','الإطارات','sparkles','linear-gradient(145deg,#a78bfa,#7c3aed)'],['title','الألقاب','crown','linear-gradient(145deg,#fbbf24,#b45309)'],['pack','باقات النجوم','star','linear-gradient(145deg,#f472b6,#db2777)']];
  $('app').innerHTML=header()+`<div class="card"><h3>${ic('cart')} المتجر</h3><p class="muted">${ic('globe')} بلد التسعير: <b>${c?c.name:me.country}</b> • كل 1000 نجمة = 1 يورو • الأسعار تناسب مستوى المعيشة في بلدك.</p>
- <div class="shop">${[...items].sort((a,b)=>({avatar:0,frame:1,title:2,pack:3}[a.type]-{avatar:0,frame:1,title:2,pack:3}[b.type])).map(i=>{const has=owned.includes(i.id)||me.dev;return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id,frame:me.frame},0,0,1):i.type==='frame'?'<span class="avwrap">'+avatarHTML({avatar:me.avatar,frame:i.id})+'<span class="framebadge" style="background:'+(ITEM_STYLE[i.id]||[])[1]+'">'+ic((ITEM_STYLE[i.id]||['frame'])[0],'#fff')+'</span></span>':itemIcon(i)}</div>
- <b>${i.name}</b><span class="rarity">${TYPE_IC[i.type]||''} • ${i.rarity}</span><div class="price">${ic('star')} ${i.price.stars} <span class="muted">أو</span> ${i.price.amount} ${i.price.currency}</div>
- ${i.type!=='pack'&&has?`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`:`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`}
- <button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button></div>`}).join('')}</div>
+ <div class="shoptabs">${TABS.map(([t,n,icn,bg])=>`<button class="${shopTab===t?'gold':'alt'}" onclick="shopView('${t}')">${shopTabIcon(t)}${n}<small>${items.filter(i=>i.type===t).length} عنصر</small></button>`).join('')}</div>
+ <div class="shop">${items.filter(i=>i.type===shopTab).map(i=>{const has=owned.includes(i.id)||me.dev;return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id},0,0,1):i.type==='frame'?frameOnlyHTML(i.id):itemIcon(i)}</div>
+ <b>${i.name}</b><span class="rarity">${TYPE_IC[i.type]||''} • ${i.rarity}</span><div class="price">${i.excl==='stars'?ic('star')+' '+i.price.stars+' نجمة':i.excl==='eur'?i.price.amount+' '+i.price.currency+' ':ic('star')+' '+i.price.stars+' <span class="muted">أو</span> '+i.price.amount+' '+i.price.currency}</div>
+ ${i.type!=='pack'&&has?`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`:i.excl==='eur'?'':`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`}
+ ${i.excl==='stars'?'':`<button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button>`}</div>`}).join('')}</div>
  <div class="payrow"><span class="pay"><i style="background:#1a1f71"></i>Visa</span><span class="pay"><i style="background:#eb001b"></i>Mastercard</span><span class="pay"><i style="background:#0070ba"></i>PayPal</span><span class="pay"><i style="background:#4285f4"></i>Google Pay</span><span class="pay"><i style="background:#e8eef7"></i>Apple Pay</span></div>
  <p class="muted" style="text-align:center">الدفع الحقيقي يُفعّل عند ربط حساب التاجر، ولا يُخصم شيء الآن.</p></div>`}
 async function buy(id){try{await api('buy',{item:id});await loadMe();shopView()}catch(e){alert(e.message)}}
 async function equip(id){try{await api('equip',{item:id});await loadMe();shopView()}catch(e){alert(e.message)}}
 async function checkout(id){const m=prompt('طريقة الدفع: Visa / Mastercard / PayPal / Google Pay / Apple Pay','PayPal');if(!m)return;const j=await api('checkout',{item:id,method:m});alert(j.message)}
+
+let account=null,payPref=localStorage.getItem('s30paypref')||'PayPal';
+async function saveNickname(){const n=$('nickname').value.trim();if(n.length<2)return alert('اختر اسمًا مستعارًا من حرفين على الأقل');try{await api('updatenickname',{nickname:n});await loadMe();profileView();alert('تم حفظ اسمك المستعار: '+me.name)}catch(e){alert(e.message)}}
+async function changePassword(){if($('newpass').value!==$('newpass2').value)return alert('كلمتا السر الجديدتان غير متطابقتين');try{await api('changepassword',{current:$('curpass').value,next:$('newpass').value});alert('تم تغيير كلمة السر بنجاح');profileView()}catch(e){alert(e.message)}}
+function payLinkInfo(m){alert(m+': الربط غير متاح بعد لأن الدفع الحقيقي غير مفعّل ولم يُربط حساب تاجر. لا تُدخل رقم بطاقتك في اللعبة؛ عند التفعيل سيتم الربط عبر صفحة مزوّد الدفع الآمنة.')}
+function savePayPref(){payPref=$('paypref').value;localStorage.setItem('s30paypref',payPref);alert('طريقتك المفضلة: '+payPref+' (تُستخدم عند تفعيل الدفع)')}
 function profileView(){clearInterval(poll);setSection('profile');const prog=Math.min(100,(me.points%500)/5);
- $('app').innerHTML=header()+`<div class="card" style="text-align:center"><h3 style="justify-content:center">${ic('user')} ملفي</h3>${avatarHTML(me,0,1,1)}<div class="muted" style="margin-top:6px">👆 اكبس أفاتارك وشوفه يطلع من الإطار!</div>
+ $('app').innerHTML=header()+`<div class="card" style="text-align:center"><h3 style="justify-content:center">${ic('user')} ملفي</h3>${avatarHTML(me,0,1,1,1)}<div class="muted" style="margin-top:6px">👆 اكبس أفاتارك وشوفه يطلع من الإطار!</div>
  <div class="pname" style="margin-top:10px">${esc(me.name)} ${me.dev?'<span class="badge">المطوّر</span>':''}</div>
  <div class="ptitle">${ic(TITLE_ICON[me.title]||'medal')} ${esc(me.title)} • مستوى ${me.level}</div>
  <div class="lvlbar"><div style="width:${prog}%"></div></div><div class="muted">${me.points%500}/500 نقطة للمستوى التالي</div>
@@ -1048,7 +1174,27 @@ function profileView(){clearInterval(poll);setSection('profile');const prog=Math
  <div class="stat"><div class="v">${ic('trophy')} ${me.points}</div><div class="k">نقطة</div></div>
  <div class="stat"><div class="v">${ic('gamepad')} ${me.games}</div><div class="k">مباراة</div></div>
  <div class="stat"><div class="v">${ic('medal')} ${me.wins}</div><div class="k">فوز</div></div></div></div>
- <button class="alt" onclick="settingsView()">${ic('gear')} الإعدادات: الصوت والخلفية وبلد التسعير</button>`}
+ 
+ <div class="card"><h3>${ic('user')} الحساب والاسم المستعار</h3>
+ <p class="muted">الاسم الظاهر للاعبين في كل مكان هو اسمك المستعار فقط. إيميلك أو رقمك لا يظهر أبدًا للآخرين.</p>
+ ${account&&account.nicknameIsDefault?'<p><b>اختر اسمك المستعار حتى يظهر بدل «لاعب»:</b></p>':''}
+ <label class="muted">الاسم المستعار (nickname)</label>
+ <input id="nickname" maxlength="24" value="${esc(me.name)}" placeholder="مثال: حسن" autocomplete="nickname" aria-label="الاسم المستعار">
+ <button onclick="saveNickname()">${ic('save','#fff')} حفظ الاسم المستعار</button></div>
+ <div class="card"><h3>${ic('key')} الأمان وكلمة السر</h3>
+ <input id="curpass" type="password" placeholder="كلمة السر الحالية" autocomplete="current-password" aria-label="كلمة السر الحالية">
+ <input id="newpass" type="password" placeholder="كلمة السر الجديدة (6 أحرف على الأقل)" autocomplete="new-password" aria-label="كلمة السر الجديدة">
+ <input id="newpass2" type="password" placeholder="تأكيد كلمة السر الجديدة" autocomplete="new-password" aria-label="تأكيد كلمة السر الجديدة">
+ <button onclick="changePassword()">${ic('key','#fff')} تغيير كلمة السر</button>
+ <p class="muted">عند تغييرها تُسجَّل الخروج من الجلسات الأخرى وتبقى جلستك الحالية.</p></div>
+ <div class="card"><h3>${ic('cart')} طرق الدفع والبطاقات</h3>
+ <p class="muted">الدفع الحقيقي غير مفعّل بعد، لأنه لم يُربط حساب تاجر (PayPal/Stripe) باللعبة. لا تُدخل رقم بطاقتك هنا أبدًا: اللعبة لا تخزّن أرقام بطاقات خام، وعند تفعيل الدفع سيكون الربط والدفع عبر صفحة مزوّد الدفع الآمنة فقط.</p>
+ ${['Visa','Mastercard','PayPal','Google Pay','Apple Pay'].map(m=>`<div class="setrow"><div><b>${m}</b><span class="muted">غير مربوطة • تُفعّل مع حساب التاجر</span></div><button class="alt" style="width:auto;min-height:44px;padding:8px 16px" onclick="payLinkInfo('${m}')">ربط</button></div>`).join('')}
+ <label class="muted">طريقة الدفع المفضلة عند التفعيل</label>
+ <select id="paypref">${['Visa','Mastercard','PayPal','Google Pay','Apple Pay'].map(m=>`<option ${payPref===m?'selected':''}>${m}</option>`).join('')}</select>
+ <button class="alt" onclick="savePayPref()">${ic('save')} حفظ الطريقة المفضلة</button>
+ <p class="muted">لا توجد بطاقات محفوظة في حسابك.</p></div>
+<button class="alt" onclick="settingsView()">${ic('gear')} الإعدادات: الصوت والخلفية وبلد التسعير</button>`}
 async function setCountry(){await api('setcountry',{country:$('pcountry').value});await loadMe();section==='settings'?settingsView():profileView()}
 async function devMode(){try{await api('developer',{code:$('devcode').value.trim()});await loadMe();section==='settings'?settingsView():profileView();alert('تم تفعيل وضع المطوّر، كل شيء مفتوح')}catch(e){alert(e.message)}}
 function logout(){token='';localStorage.removeItem('s30token');loginView()}
@@ -1096,7 +1242,7 @@ async function dailyView(){clearInterval(poll);setSection('events');
 function renderDaily(){const d=dailyState;let h=header()+'<div class="card"><h3>📅 التحدي اليومي</h3>';
  if(d.done){h+=`<div class="big">خلصت تحدي اليوم ✅</div><p style="text-align:center">نتيجتك <b>${d.score}</b> نقطة • صح ${d.correct}/${d.total}</p>`;
   if(d.standings&&d.standings.length)h+='<h3>🏅 أبطال اليوم</h3>'+d.standings.map((s,i)=>`<div class="score"><span class="who">${i+1}. ${avatarHTML(s,1)}<span class="nm">${esc(s.name)}</span></span><span class="pts">${s.score}</span></div>`).join('');
- }else if(d.question){h+=`<p class="muted">سؤال ${d.idx+1}/${d.total} • نقاطك ${d.score}</p><div class="muted" style="text-align:center">${esc(d.question.cat||'')}</div><div class="big">${esc(d.question.q)}</div>`;
+ }else if(d.question){h+=`<p class="muted">سؤال ${d.idx+1}/${d.total} • نقاطك ${d.score}</p>${d.question.visual&&(d.question.visual.kind==='flag'||d.question.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${esc(d.question.cat||'')}</div>`}${questionVisualHTML(d.question)}<div class="big">${esc(d.question.q)}</div>`;
   h+=d.question.options.map((o,i)=>`<button class="opt" onclick="dailyAnswer(${i},this)"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]}">${['أ','ب','ج','د'][i]}</span>${esc(o)}</button>`).join('');
  }
  h+='<button class="alt" onclick="eventsView()">رجوع</button></div>';$('app').innerHTML=h}
