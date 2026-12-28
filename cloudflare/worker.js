@@ -200,23 +200,23 @@ const ITEMS=[
 {id:'pack-11500',type:'pack',name:'حزمة 11490 نجمة',icon:'sparkles',rarity:'بونص +15%',eur:9.99,stars:11490,excl:'eur'},
 {id:'pack-24000',type:'pack',name:'حزمة 23990 نجمة',icon:'sparkles',rarity:'بونص +20%',eur:19.99,stars:23990,excl:'eur'},
 {id:'pack-65000',type:'pack',name:'حزمة 64990 نجمة',icon:'star',rarity:'بونص +30%',eur:49.99,stars:64990,excl:'eur'},
-{id:'champowl',type:'avatar',name:'بومة البطولة',icon:'champowl',rarity:'حصري 🏆',eur:0,excl:'award'},
-{id:'cyberfox',type:'avatar',name:'الثعلب السيبراني',icon:'cyberfox',rarity:'حصري 🏆',eur:0,excl:'award'},
-{id:'galaxywhale',type:'avatar',name:'حوت المجرة',icon:'galaxywhale',rarity:'حصري 🏆',eur:0,excl:'award'},
-{id:'volcanoape',type:'avatar',name:'الغوريلا البركانية',icon:'volcanoape',rarity:'حصري 🏆',eur:0,excl:'award'},
-{id:'crystaldeer',type:'avatar',name:'الغزال الكريستالي',icon:'crystaldeer',rarity:'حصري 🏆',eur:0,excl:'award'},
-{id:'shadowpanther',type:'avatar',name:'فهد الظل',icon:'shadowpanther',rarity:'حصري 🏆',eur:0,excl:'award'},
-{id:'frame-champion',type:'frame',name:'إطار كأس البطولة',icon:'trophy',rarity:'حصري 🏆',eur:0,excl:'award'},
-{id:'frame-stormcrown',type:'frame',name:'إطار تاج العاصفة',icon:'bolt',rarity:'حصري 🏆',eur:0,excl:'award'},
-{id:'frame-galaxychamp',type:'frame',name:'إطار بطل المجرة',icon:'sparkles',rarity:'حصري 🏆',eur:0,excl:'award'},
-{id:'frame-diamondking',type:'frame',name:'إطار الملك الماسي',icon:'gem',rarity:'حصري 🏆',eur:0,excl:'award'},
-{id:'title-dailyperfect',type:'title',name:'كامل اليوم',icon:'check',rarity:'حصري 🏆',eur:0,excl:'award'},
-{id:'title-diamondmind',type:'title',name:'العقل الماسي',icon:'gem',rarity:'حصري 🏆',eur:0,excl:'award'},
+{id:'champowl',type:'avatar',name:'بومة البطولة',icon:'champowl',rarity:'حصري',eur:0,excl:'award'},
+{id:'cyberfox',type:'avatar',name:'الثعلب السيبراني',icon:'cyberfox',rarity:'حصري',eur:0,excl:'award'},
+{id:'galaxywhale',type:'avatar',name:'حوت المجرة',icon:'galaxywhale',rarity:'حصري',eur:0,excl:'award'},
+{id:'volcanoape',type:'avatar',name:'الغوريلا البركانية',icon:'volcanoape',rarity:'حصري',eur:0,excl:'award'},
+{id:'crystaldeer',type:'avatar',name:'الغزال الكريستالي',icon:'crystaldeer',rarity:'حصري',eur:0,excl:'award'},
+{id:'shadowpanther',type:'avatar',name:'فهد الظل',icon:'shadowpanther',rarity:'حصري',eur:0,excl:'award'},
+{id:'frame-champion',type:'frame',name:'إطار كأس البطولة',icon:'trophy',rarity:'حصري',eur:0,excl:'award'},
+{id:'frame-stormcrown',type:'frame',name:'إطار تاج العاصفة',icon:'bolt',rarity:'حصري',eur:0,excl:'award'},
+{id:'frame-galaxychamp',type:'frame',name:'إطار بطل المجرة',icon:'sparkles',rarity:'حصري',eur:0,excl:'award'},
+{id:'frame-diamondking',type:'frame',name:'إطار الملك الماسي',icon:'gem',rarity:'حصري',eur:0,excl:'award'},
+{id:'title-dailyperfect',type:'title',name:'كامل اليوم',icon:'check',rarity:'حصري',eur:0,excl:'award'},
+{id:'title-diamondmind',type:'title',name:'العقل الماسي',icon:'gem',rarity:'حصري',eur:0,excl:'award'},
 ];
 const MODES=[['know','ماذا تعرف؟'],['bell','الجرس'],['picture','الصورة والكلمة'],['tf','صح أم خطأ'],['order','رتّبها'],['quote','من القائل؟'],['proverb','أكمل المثل'],['category','تحدي الفئة'],['flags','أعلام ومعالم'],['deen','دين وقرآن'],['kids','العقول الصغيرة'],['golden','الجولة الذهبية']];
 const ROUNDS={know:1,auction:3,bell:5,picture:4,tf:5,order:3,quote:4,proverb:4,category:4,flags:5,deen:5,kids:8,golden:3};
 const BOT_ID=-1;
-const DIFFS={easy:{name:'سهل 🌱',acc:.45,delay:[3500,7000],bell:[3000,6500],bid:.45,bonus:10},medium:{name:'متوسط ⚡',acc:.65,delay:[2200,4500],bell:[1800,4000],bid:.65,bonus:25},hard:{name:'صعب 🔥',acc:.82,delay:[1400,3000],bell:[1000,2500],bid:.85,bonus:50},pro:{name:'محترف 👑',acc:.93,delay:[800,1800],bell:[600,1500],bid:.95,bonus:100}};
+const DIFFS={easy:{name:'سهل',acc:.45,delay:[3500,7000],bell:[3000,6500],bid:.45,bonus:10},medium:{name:'متوسط',acc:.65,delay:[2200,4500],bell:[1800,4000],bid:.65,bonus:25},hard:{name:'صعب',acc:.82,delay:[1400,3000],bell:[1000,2500],bid:.85,bonus:50},pro:{name:'محترف',acc:.93,delay:[800,1800],bell:[600,1500],bid:.95,bonus:100}};
 const diffOf=st=>DIFFS[st.difficulty]||DIFFS.medium;
 const randIn=([a,b])=>a+Math.random()*(b-a);
 
@@ -232,7 +232,7 @@ function validNickname(n){n=String(n||'').trim();return n.length>=2&&n.length<=2
 function titleName(t){t=String(t||'').trim();if(!t)return 'لاعب جديد';const it=ITEMS.find(i=>i.id===t);if(it)return it.type==='title'?it.name:'لاعب جديد';return t==='بطل المزاد'?'بطل التحدي':/^[a-z0-9-]+$/i.test(t)?'لاعب جديد':t}
 function pubUser(u){return{id:u.id,name:displayName(u),country:u.country,stars:u.stars,points:u.points,games:u.games,wins:u.wins,avatar:u.avatar,frame:u.frame,title:titleName(u.title),dev:!!u.dev,nameColor:u.name_color||'',profileBg:u.profile_bg||'',level:1+Math.floor(u.points/500)}}
 const json=(code,obj)=>new Response(JSON.stringify(obj),{status:code,headers:{'Content-Type':'application/json; charset=utf-8'}});
-let DB;
+let DB;let ENV={};
 const one=async(sql,...a)=>DB.prepare(sql).bind(...a).first();
 const all=async(sql,...a)=>(await DB.prepare(sql).bind(...a).all()).results;
 const run=async(sql,...a)=>DB.prepare(sql).bind(...a).run();
@@ -244,7 +244,7 @@ async function playersOf(st){const humans=st.players.filter(id=>id!==BOT_ID);
   const rows=humans.length?await all(`SELECT * FROM users WHERE id IN (${humans.map(()=>'?').join(',')})`,...humans):[];
   const byId={};rows.forEach(u=>byId[u.id]=u);
   return st.players.map(id=>id===BOT_ID
-    ?{id:BOT_ID,name:'الكمبيوتر 🤖 '+(diffOf(st).name),country:'',stars:0,points:0,games:0,wins:0,avatar:'robot',frame:'frame-ice',title:'خصمك',dev:false,level:5,score:st.scores[id]||0,ready:true,bot:true}
+    ?{id:BOT_ID,name:'الكمبيوتر '+(diffOf(st).name),country:'',stars:0,points:0,games:0,wins:0,avatar:'robot',frame:'frame-ice',title:'خصمك',dev:false,level:5,score:st.scores[id]||0,ready:true,bot:true}
     :(byId[id]?{...pubUser(byId[id]),score:st.scores[id]||0,ready:!!st.ready?.[id]}:null)).filter(Boolean)}
 let seenReady=false;
 async function ensureSeen(){if(seenReady)return;await run('CREATE TABLE IF NOT EXISTS seen_questions(user_id INTEGER,qkey TEXT,seen_at INTEGER,PRIMARY KEY(user_id,qkey))');await run('CREATE TABLE IF NOT EXISTS generated_questions(qkey TEXT PRIMARY KEY,cat TEXT,q TEXT,options TEXT,answer INTEGER,created INTEGER)');seenReady=true}
@@ -379,7 +379,7 @@ async function tick(st){
 }
 
 /* ===== MindRace features: daily, tournament, leagues, rewards ===== */
-const LEAGUES=[{id:'bronze',name:'البرونزي',icon:'🥉',min:0},{id:'silver',name:'الفضي',icon:'🥈',min:1000},{id:'gold',name:'الذهبي',icon:'🥇',min:3000},{id:'diamond',name:'الماسي',icon:'💎',min:7000}];
+const LEAGUES=[{id:'bronze',name:'البرونزي',icon:'medal',min:0},{id:'silver',name:'الفضي',icon:'medal',min:1000},{id:'gold',name:'الذهبي',icon:'medal',min:3000},{id:'diamond',name:'الماسي',icon:'gem',min:7000}];
 const leagueOf=pts=>[...LEAGUES].reverse().find(l=>pts>=l.min)||LEAGUES[0];
 const dayKey=(t=now())=>new Date(t).toISOString().slice(0,10);
 function weekKey(t=now()){const d=new Date(t);const day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-day);return d.toISOString().slice(0,10)}
@@ -406,21 +406,21 @@ async function hubData(u){await ensureFeatures();const day=dayKey(),week=weekKey
  return{day,week,league:leagueOf(u.points),leagues:LEAGUES,nextLeague:LEAGUES.find(l=>l.min>u.points)||null,
  dailyDone:!!daily,dailyScore:daily?daily.score:null,loginClaimed:await claimed(u.id,'login:'+day),loginStreak:streak.count||0,
  wheelSpun:await claimed(u.id,'wheel:'+day),weeklyPoints:weekly?weekly.points:0,weeklyWins:weekly?weekly.wins:0,
- promotion:(weekly?weekly.points:0)>=500?'مرشح للصعود هذا الأسبوع 🚀':(weekly?weekly.points:0)>=150?'في منطقة الأمان ✅':'اجمع 150 نقطة أسبوعية لتأمين مكانك'}}
+ promotion:(weekly?weekly.points:0)>=500?'مرشح للصعود هذا الأسبوع':(weekly?weekly.points:0)>=150?'في منطقة الأمان':'اجمع 150 نقطة أسبوعية لتأمين مكانك'}}
 
 /* ===== جوائز حصرية للمسابقات: تُربح باللعب فقط، لا تُشترى لا بالنجوم ولا بالمصاري ===== */
 const AWARDS=[
- {item:'champowl',stat:'soloHardWins',need:3,desc:'فز 3 مباريات ضد الكمبيوتر بمستوى صعب 🔥'},
- {item:'cyberfox',stat:'soloProWins',need:1,desc:'فز مباراة ضد الكمبيوتر بمستوى محترف 👑'},
- {item:'frame-stormcrown',stat:'soloProWins',need:5,desc:'فز 5 مباريات ضد الكمبيوتر بمستوى محترف 👑'},
+ {item:'champowl',stat:'soloHardWins',need:3,desc:'فز 3 مباريات ضد الكمبيوتر بمستوى صعب'},
+ {item:'cyberfox',stat:'soloProWins',need:1,desc:'فز مباراة ضد الكمبيوتر بمستوى محترف'},
+ {item:'frame-stormcrown',stat:'soloProWins',need:5,desc:'فز 5 مباريات ضد الكمبيوتر بمستوى محترف'},
  {item:'shadowpanther',stat:'pvpWins',need:5,desc:'فز 5 مباريات ضد لاعبين حقيقيين'},
  {item:'frame-champion',stat:'pvpWins',need:15,desc:'فز 15 مباراة ضد لاعبين حقيقيين'},
- {item:'crystaldeer',stat:'dailyDone',need:3,desc:'أكمل التحدي اليومي 3 مرات 📅'},
+ {item:'crystaldeer',stat:'dailyDone',need:3,desc:'أكمل التحدي اليومي 3 مرات'},
  {item:'title-dailyperfect',stat:'dailyPerfect',need:1,desc:'جيب العلامة الكاملة بالتحدي اليومي (كل الأسئلة صح)'},
- {item:'galaxywhale',stat:'weeklyBest',need:500,desc:'اجمع 500 نقطة ببطولة أسبوع واحد 🏆'},
- {item:'frame-galaxychamp',stat:'weeklyBest',need:1500,desc:'اجمع 1500 نقطة ببطولة أسبوع واحد 🏆'},
- {item:'volcanoape',stat:'points',need:3000,desc:'اوصل للدوري الذهبي 🥇 (3000 نقطة)'},
- {item:'title-diamondmind',stat:'points',need:7000,desc:'اوصل للدوري الماسي 💎 (7000 نقطة)'},
+ {item:'galaxywhale',stat:'weeklyBest',need:500,desc:'اجمع 500 نقطة ببطولة أسبوع واحد'},
+ {item:'frame-galaxychamp',stat:'weeklyBest',need:1500,desc:'اجمع 1500 نقطة ببطولة أسبوع واحد'},
+ {item:'volcanoape',stat:'points',need:3000,desc:'اوصل للدوري الذهبي (3000 نقطة)'},
+ {item:'title-diamondmind',stat:'points',need:7000,desc:'اوصل للدوري الماسي (7000 نقطة)'},
  {item:'frame-diamondking',stat:'totalWins',need:25,desc:'فز 25 مباراة إجمالًا'},
 ];
 async function awardStats(uid){
@@ -467,12 +467,12 @@ async function useItemLogic(b,u){
  const day=dayKey();
  if(item.id==='boost-x2'){const inv=await getInv(u.id);if(inv.boostActive)return[400,{error:'المضاعفة مفعّلة أصلًا لمباراتك الجاية'}];
   const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
-  left.boostActive=1;await setInv(u.id,left);return[200,{ok:true,inventory:left,message:'مضاعفة x2 مفعّلة لمباراتك الجاية 🔥'}]}
+  left.boostActive=1;await setInv(u.id,left);return[200,{ok:true,inventory:left,message:'مضاعفة x2 مفعّلة لمباراتك الجاية'}]}
  if(item.id==='daily-retry'){const done=await one('SELECT * FROM daily_results WHERE user_id=? AND day=?',u.id,day);
   if(!done)return[400,{error:'لسا ما خلصت تحدي اليوم، العبه أولًا'}];
   const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
   await kvSet(u.id,'daily:'+day,null);await kvSet(u.id,'dailyPrev:'+day,done.score);
-  return[200,{ok:true,inventory:left,message:'جاهز تعيد التحدي اليومي 📅'}]}
+  return[200,{ok:true,inventory:left,message:'جاهز تعيد التحدي اليومي'}]}
  if(item.id==='wheel-extra')return[400,{error:'لفة العجلة الإضافية تُستخدم من صفحة الجوائز لما تدوّر'}];
  if(b.context==='daily'){
   let sess=await kvGet(u.id,'daily:'+day);
@@ -487,7 +487,7 @@ async function useItemLogic(b,u){
   if(item.id==='help-second'){if(sess.secondArmed)return[400,{error:'الفرصة الثانية مفعّلة أصلًا'}];
    const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
    sess.secondArmed=true;await kvSet(u.id,'daily:'+day,sess);
-   return[200,{ok:true,inventory:left,message:'فرصة ثانية مفعّلة 🛟'}]}
+   return[200,{ok:true,inventory:left,message:'فرصة ثانية مفعّلة'}]}
   if(item.id==='help-skip'){const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
    sess.idx++;sess.removed=null;sess.fiftyIdx=null;sess.secondArmed=false;
    let finished=false,reward=0;
@@ -513,12 +513,12 @@ async function useItemLogic(b,u){
   st.deadline+=5000;if(st.botAt)st.botAt+=5000;await saveRoom(r);return[200,{ok:true,inventory:left,deadline:st.deadline,message:'+5 ثوانٍ ⏳'}]}
  if(item.id==='help-second'){if(st.help.secondQid===qid)return[400,{error:'الفرصة الثانية مفعّلة أصلًا'}];
   const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
-  st.help.secondQid=qid;await saveRoom(r);return[200,{ok:true,inventory:left,message:'فرصة ثانية مفعّلة 🛟'}]}
+  st.help.secondQid=qid;await saveRoom(r);return[200,{ok:true,inventory:left,message:'فرصة ثانية مفعّلة'}]}
  if(item.id==='help-skip'){const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
   st.help={};
   if(st.mode==='know'){await knowNext(st)}
   else{st.answers[BOT_ID]=st.answers[BOT_ID]||{choice:st.question.answer,at:now()};reveal(st)}
-  await saveRoom(r);return[200,{ok:true,inventory:left,message:'تخطيت السؤال ⏭️'}]}
+  await saveRoom(r);return[200,{ok:true,inventory:left,message:'تخطيت السؤال'}]}
  return[400,{error:'استخدام غير معروف'}];
 }
 
@@ -534,7 +534,7 @@ const api={
  async setcountry(b,u){if(COUNTRIES[b.country])await run('UPDATE users SET country=? WHERE id=?',b.country,u.id);return json(200,{ok:true})},
  async developer(b,u){if(b.code!=='BO-HASSAN-2026')return json(403,{error:'كود غير صحيح'});await run('UPDATE users SET dev=1 WHERE id=?',u.id);
   for(const i of ITEMS)if(i.type!=='pack'&&!CONSUMABLES.includes(i.id))await run('INSERT OR IGNORE INTO purchases VALUES(?,?)',u.id,i.id);for(const id of CONSUMABLES)await addInv(u.id,id,3);return json(200,{ok:true})},
- async buy(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});if(item.excl==='award')return json(403,{error:'جائزة حصرية 🏆 تُربح باللعب فقط، ما بتنشرى'});if(item.excl==='eur')return json(403,{error:'هذا العنصر حصري باليورو فقط'});
+ async buy(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});if(item.excl==='award')return json(403,{error:'جائزة حصرية تُربح باللعب فقط، ما بتنشرى'});if(item.excl==='eur')return json(403,{error:'هذا العنصر حصري باليورو فقط'});
   const stars=item.starPrice||Math.round(item.eur*1000);
   const already=(await owned(u.id)).includes(item.id);
   if(already&&!CONSUMABLES.includes(item.id)&&item.type!=='pack')return json(400,{error:'عندك هالعنصر أصلًا'});
@@ -552,7 +552,7 @@ const api={
   const col=item.type==='avatar'?'avatar':item.type==='frame'?'frame':item.type==='namecolor'?'name_color':item.type==='profilebg'?'profile_bg':'title';
   const val=item.type==='title'?item.name:item.type==='namecolor'?item.color:item.id;
   await run(`UPDATE users SET ${col}=? WHERE id=?`,val,u.id);return json(200,{ok:true})},
- async checkout(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});if(item.excl==='award')return json(403,{error:'جائزة حصرية 🏆 تُربح باللعب فقط، ما بتنشرى'});if(item.excl==='stars')return json(403,{error:'هذا العنصر حصري بالنجوم فقط'});
+ async checkout(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});if(item.excl==='award')return json(403,{error:'جائزة حصرية تُربح باللعب فقط، ما بتنشرى'});if(item.excl==='stars')return json(403,{error:'هذا العنصر حصري بالنجوم فقط'});
   const p=priceFor(item,u.country);
   await run('INSERT INTO orders(user_id,item,amount,currency,method,status,created) VALUES(?,?,?,?,?,?,?)',u.id,item.id,p.amount,p.currency,b.method||'card','pending_setup',now());
   return json(200,{ok:true,message:'الدفع الحقيقي سيُفعّل عند ربط حساب التاجر (PayPal/Stripe). لم يُخصم أي مبلغ.'})},
@@ -577,7 +577,7 @@ const api={
   const st={host:u.id,players:[u.id,BOT_ID],modes,phase:'lobby',scores:{[u.id]:0,[BOT_ID]:0},modeIndex:0,round:0,solo:true,difficulty,kidsAge:['5-7','8-10','11-12'].includes(b.kidsAge)?b.kidsAge:'8-10',chat:[],signals:[],teamMode:false,teams:{}};
   await run('INSERT INTO rooms VALUES(?,?,?,?)',code,u.id,JSON.stringify(st),now());return json(200,{code,difficulty})},
  async joinroom(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});
-  if(r.state.solo)return json(400,{error:'هذه غرفة فردية ضد الكمبيوتر'});
+  if(r.state.type==='chess')return json(400,{error:'هذه غرفة شطرنج، ادخلها من قسم الشطرنج'});if(r.state.solo)return json(400,{error:'هذه غرفة فردية ضد الكمبيوتر'});
   if(!r.state.players.includes(u.id)){if(r.state.players.length>=4)return json(400,{error:'الغرفة ممتلئة (4 لاعبين)'});if(r.state.phase!=='lobby')return json(400,{error:'المباراة بدأت'});r.state.players.push(u.id);r.state.scores[u.id]=0;r.state.teams=r.state.teams||{};r.state.teams[u.id]=(r.state.players.length-1)%2;await saveRoom(r)}
   return json(200,{code:b.code})},
  async room(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const before=JSON.stringify(r.state);await tick(r.state);if(JSON.stringify(r.state)!==before)await saveRoom(r);
@@ -671,11 +671,51 @@ const api={
   if(b.toggle){st.teamMode=!st.teamMode;st.teams={};st.players.forEach((id,i)=>st.teams[id]=i%2)}
   else if(st.teamMode&&st.players.includes(b.player)){st.teams=st.teams||{};st.teams[b.player]=st.teams[b.player]===0?1:0}
   await saveRoom(r);return json(200,{ok:true,teamMode:!!st.teamMode,teams:st.teams||{}})},
+
+ async turncredentials(b,u){const keyId=ENV&&ENV.CF_TURN_KEY_ID,apiToken=ENV&&ENV.CF_TURN_API_TOKEN;
+  const stun=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}];
+  if(!keyId||!apiToken)return json(200,{configured:false,iceServers:stun,note:'CF_TURN_KEY_ID / CF_TURN_API_TOKEN غير مضبوطين على السيرفر'});
+  try{const r=await fetch('https://rtc.live.cloudflare.com/v1/turn/keys/'+keyId+'/credentials/generate-ice-servers',
+   {method:'POST',headers:{Authorization:'Bearer '+apiToken,'Content-Type':'application/json'},body:JSON.stringify({ttl:86400})});
+   if(!r.ok)return json(200,{configured:false,iceServers:stun,note:'Cloudflare TURN رفض الطلب: '+r.status});
+   const j=await r.json();let servers=Array.isArray(j.iceServers)?j.iceServers:[j.iceServers];
+   servers=servers.map(x=>({...x,urls:(Array.isArray(x.urls)?x.urls:[x.urls]).filter(url=>!/:53(\?|$)/.test(url))})).filter(x=>x.urls.length);
+   return json(200,{configured:true,iceServers:servers.length?servers:stun})}catch(e){return json(200,{configured:false,iceServers:stun,note:'تعذر الوصول لCloudflare TURN'})}},
+ async chesscreate(b,u){let code;do{code=String(Math.floor(1000+Math.random()*9000))}while(await getRoom(code));
+  const st={type:'chess',host:u.id,white:u.id,black:null,fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',moves:[],lastMove:null,status:null,names:{w:displayName(u),b:'بانتظار رفيقك…'}};
+  await run('INSERT INTO rooms VALUES(?,?,?,?)',code,u.id,JSON.stringify(st),now());return json(200,{code})},
+ async chessjoin(b,u){const r=await getRoom(b.code);if(!r||r.state.type!=='chess')return json(404,{error:'غرفة الشطرنج غير موجودة'});const st=r.state;
+  if(st.white===u.id)return json(200,{code:b.code,color:'w',fen:st.fen,moves:st.moves,lastMove:st.lastMove,names:st.names,status:st.status});
+  if(st.black===u.id)return json(200,{code:b.code,color:'b',fen:st.fen,moves:st.moves,lastMove:st.lastMove,names:st.names,status:st.status});
+  if(st.black)return json(400,{error:'غرفة الشطرنج ممتلئة (لاعبان)'});
+  st.black=u.id;st.names.b=displayName(u);await saveRoom(r);
+  return json(200,{code:b.code,color:'b',fen:st.fen,moves:st.moves,lastMove:st.lastMove,names:st.names,status:st.status})},
+ async chessstate(b,u){const r=await getRoom(b.code);if(!r||r.state.type!=='chess')return json(404,{error:'غرفة الشطرنج غير موجودة'});const st=r.state;
+  if(st.white!==u.id&&st.black!==u.id)return json(403,{error:'مو بهالغرفة'});
+  return json(200,{fen:st.fen,moves:st.moves,lastMove:st.lastMove,names:st.names,status:st.status,waiting:!st.black})},
+ async chessmove(b,u){const r=await getRoom(b.code);if(!r||r.state.type!=='chess')return json(404,{error:'غرفة الشطرنج غير موجودة'});const st=r.state;
+  const color=st.white===u.id?'w':st.black===u.id?'b':null;if(!color)return json(403,{error:'مو بهالغرفة'});
+  if(!st.black)return json(400,{error:'بانتظار انضمام رفيقك'});
+  if(st.status&&st.status.over)return json(400,{error:'المباراة انتهت'});
+  const curTurn=(st.fen.split(' ')[1]||'w'),newTurn=String(b.fen||'').split(' ')[1];
+  if(curTurn!==color)return json(400,{error:'مو دورك'});
+  if(newTurn!==(color==='w'?'b':'w')||String(b.fen).length>120)return json(400,{error:'نقلة غير صالحة'});
+  st.fen=b.fen;st.moves.push(String(b.move||'').slice(0,40));st.lastMove={from:b.from,to:b.to};
+  st.status=b.status&&b.status.over?{over:true,mate:!!b.status.mate,draw:!!b.status.draw,winner:b.status.winner||null,reason:String(b.status.reason||'').slice(0,80)}:null;
+  await saveRoom(r);return json(200,{ok:true,names:st.names,status:st.status})},
+ async chessresign(b,u){const r=await getRoom(b.code);if(!r||r.state.type!=='chess')return json(404,{error:'غرفة الشطرنج غير موجودة'});const st=r.state;
+  const color=st.white===u.id?'w':st.black===u.id?'b':null;if(!color)return json(403,{error:'مو بهالغرفة'});
+  if(!(st.status&&st.status.over)){st.status={over:true,mate:true,winner:color==='w'?'b':'w'};await saveRoom(r)}
+  return json(200,{ok:true,status:st.status})},
+ async chessrematch(b,u){const r=await getRoom(b.code);if(!r||r.state.type!=='chess')return json(404,{error:'غرفة الشطرنج غير موجودة'});const st=r.state;
+  if(st.white!==u.id&&st.black!==u.id)return json(403,{error:'مو بهالغرفة'});
+  if(!(st.status&&st.status.over)&&st.host!==u.id)return json(400,{error:'المباراة لسا شغالة، المضيف بس بيقدر يبدأ من جديد'});
+  st.fen='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';st.moves=[];st.lastMove=null;st.status=null;await saveRoom(r);return json(200,{ok:true})},
  async leave(b,u){const r=await getRoom(b.code);if(r){if(r.state.solo)r.state.phase='finished';r.state.players=r.state.players.filter(id=>id!==u.id);await saveRoom(r)}return json(200,{ok:true})},
 };
 export default{
  async fetch(req,env){
-  DB=env.DB;
+  DB=env.DB;ENV=env;
   const url=new URL(req.url);
   if(!url.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);
   const name=url.pathname.slice(5);const fn=api[name];
