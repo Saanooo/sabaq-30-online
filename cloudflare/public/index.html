@@ -1222,6 +1222,54 @@ button.equippedbtn{background:#22c55e!important;color:#fff!important;box-shadow:
 .custombg label{display:flex;gap:8px;align-items:center;font-weight:700}
 .custombg input[type=color]{width:58px;height:44px;border:2px solid rgba(255,255,255,.35);border-radius:12px;background:transparent;padding:2px;cursor:pointer}
 .customprev{flex:1;min-width:120px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35)}
+
+/* متل بطاقة العقول الصغيرة: خلفية البطاقة blur شفافة والأزرار بألوان مختلفة — على الكل */
+.card,.homebanner,.profhead:not(.profbg-galaxy):not(.profbg-sunset),.modalcard,.topbar,.nav,.banner,.skeleton{
+ background:var(--boxglass,linear-gradient(150deg,rgba(18,74,138,.34),rgba(15,127,192,.26) 55%,rgba(14,158,122,.22)));
+ backdrop-filter:blur(18px) saturate(1.55);-webkit-backdrop-filter:blur(18px) saturate(1.55);
+ border:1px solid rgba(255,255,255,.30);
+ box-shadow:0 18px 42px rgba(3,8,24,.30),inset 0 1px 0 rgba(255,255,255,.24)}
+.kidscard{backdrop-filter:blur(18px) saturate(1.55);-webkit-backdrop-filter:blur(18px) saturate(1.55)}
+.card .muted,.homebanner p,.banner p{color:rgba(238,246,255,.88)}
+/* كل كبسة بلونها متل أزرار العقول الصغيرة (زهري/أزرق/أخضر...) */
+.card button:not(.chsq):not(.opt):not(.switch):not(.infobtn):not(.equippedbtn):not(.sharebtn):not(.gearbtn):not(.profilepill):not(.curchip):not(.bellbtn){color:#fff;border:1px solid rgba(255,255,255,.35)}
+.card button:nth-of-type(10n+1):not(.chsq):not(.opt):not(.switch):not(.infobtn):not(.equippedbtn):not(.sharebtn):not(.bellbtn){background:#db2777}
+.card button:nth-of-type(10n+2):not(.chsq):not(.opt):not(.switch):not(.infobtn):not(.equippedbtn):not(.sharebtn):not(.bellbtn){background:#2563eb}
+.card button:nth-of-type(10n+3):not(.chsq):not(.opt):not(.switch):not(.infobtn):not(.equippedbtn):not(.sharebtn):not(.bellbtn){background:#16a34a}
+.card button:nth-of-type(10n+4):not(.chsq):not(.opt):not(.switch):not(.infobtn):not(.equippedbtn):not(.sharebtn):not(.bellbtn){background:#ea580c}
+.card button:nth-of-type(10n+5):not(.chsq):not(.opt):not(.switch):not(.infobtn):not(.equippedbtn):not(.sharebtn):not(.bellbtn){background:#7c3aed}
+.card button:nth-of-type(10n+6):not(.chsq):not(.opt):not(.switch):not(.infobtn):not(.equippedbtn):not(.sharebtn):not(.bellbtn){background:#0d9488}
+.card button:nth-of-type(10n+7):not(.chsq):not(.opt):not(.switch):not(.infobtn):not(.equippedbtn):not(.sharebtn):not(.bellbtn){background:#dc2626}
+.card button:nth-of-type(10n+8):not(.chsq):not(.opt):not(.switch):not(.infobtn):not(.equippedbtn):not(.sharebtn):not(.bellbtn){background:#d97706}
+.card button:nth-of-type(10n+9):not(.chsq):not(.opt):not(.switch):not(.infobtn):not(.equippedbtn):not(.sharebtn):not(.bellbtn){background:#0891b2}
+.card button:nth-of-type(10n+10):not(.chsq):not(.opt):not(.switch):not(.infobtn):not(.equippedbtn):not(.sharebtn):not(.bellbtn){background:#c026d3}
+.card .row>button:nth-of-type(1):not(.chsq):not(.opt):not(.equippedbtn){background:#2563eb!important}
+.card .row>button:nth-of-type(2):not(.chsq):not(.opt):not(.equippedbtn){background:#16a34a!important}
+.card .kidsages button{border-color:rgba(255,255,255,.35)}
+.shop .item button:not(.equippedbtn){background:rgba(10,18,36,.62)}
+.shoptabs button{background:rgba(10,18,36,.45)}
+.shoptabs button.on{background:#db2777;color:#fff}
+.card button:disabled:not(.equippedbtn){background:rgba(255,255,255,.14)!important;color:rgba(255,255,255,.55)!important}
+/* شطرنج: رقعة أصغر شوي لتوسع بالشاشة بلا نزول وطلوع + أزرار يسار أصغر وأحلى وطولية */
+.chessboardwrap{max-width:min(620px,calc(100vh - 335px))}
+.chessnames{margin:3px 2px;min-height:22px}.chesshead{margin-bottom:4px}
+.chessside{gap:8px}
+.chessside .turnbanner{font-size:14.5px;padding:9px 8px;border-radius:14px;background:rgba(10,18,36,.55);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.chessside button{min-height:46px;font-size:14px;padding:7px 6px;border-radius:14px;margin:0}
+.chessside .chesslast{font-size:12.5px}
+@media(min-width:900px){
+ .chesslayout{gap:16px}
+ .chessside{flex-basis:176px;gap:9px}
+ .chessside .turnbanner{font-size:16px;padding:11px 10px}
+ .chessside button{min-height:48px;font-size:15px;padding:8px 8px}
+ .chesscard{padding:16px 20px}
+}
+@media(max-width:899px){
+ .chessboardwrap{max-width:min(100%,calc(100vh - 300px))}
+ .chessside{flex-basis:64px;gap:7px}
+ .chessside button{min-height:44px;font-size:11.5px;padding:5px 2px;border-radius:12px}
+ .chessside .turnbanner{font-size:12.5px;padding:7px 3px}
+}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
@@ -1602,6 +1650,7 @@ const BGS=[
  {id:'tealviolet',name:'فيروزي بنفسجي',c:['#0e7490','#2563eb','#7c3aed']},
  {id:'rainbow',name:'قوس قزح',c:['#dc2626','#f59e0b','#22c55e','#2563eb','#9333ea']}];
 function bgGrad(c){return 'linear-gradient(125deg,'+c.map((x,i)=>x+' '+Math.round(i*100/(c.length-1))+'%').join(',')+')'}
+function bgGradA(c,a){return 'linear-gradient(150deg,'+c.map((x,i)=>flatHexA(x,Math.max(.14,a-i*.05))+' '+Math.round(i*100/(c.length-1))+'%').join(',')+')'}
 let settings={music:true,sfx:true,autoBg:false,bg:'mindblue',custom:['#124a8a','#0e9e7a']};
 try{Object.assign(settings,JSON.parse(localStorage.getItem('s30settings')||'{}'))}catch(e){}
 if(!settings.v2){settings.bg='mindblue';settings.autoBg=false;settings.v2=1;try{localStorage.setItem('s30settings',JSON.stringify(settings))}catch(e){}}
@@ -1611,8 +1660,8 @@ function applyTheme(){let c;
  if(settings.bg==='custom'&&!settings.autoBg){c=settings.custom&&settings.custom.length?settings.custom:['#124a8a','#0e9e7a']}
  else{let i=BGS.findIndex(b=>b.id===settings.bg);if(i<0)i=0;const b=settings.autoBg?BGS[(i+themeIdx)%BGS.length]:BGS[i];c=b.c}
  const g=bgGrad(c),r=document.documentElement.style;
- document.body.style.background='linear-gradient(165deg,#081426 0%,#0a1830 55%,#081120 100%)';
- r.setProperty('--boxbg',g);r.setProperty('--bannerbg',g);
+ document.body.style.background='radial-gradient(720px 420px at 88% -6%,'+flatHexA(c[0],.62)+',transparent 64%),radial-gradient(640px 400px at 0% 108%,'+flatHexA(c[c.length-1],.52)+',transparent 64%),radial-gradient(520px 320px at 52% 42%,'+flatHexA(c[Math.min(1,c.length-1)],.34)+',transparent 68%),linear-gradient(165deg,#081426 0%,#0a1830 55%,#081120 100%)';
+ r.setProperty('--boxbg',g);r.setProperty('--bannerbg',g);r.setProperty('--boxglass',bgGradA(c,.34));
  r.removeProperty('--tilebg')}
 setInterval(()=>{if(settings.autoBg){themeIdx++;applyTheme()}},25000);
 function setSection(s){const changed=section!==s;section=s;applyTheme();if(changed){const a=$('app');if(a){a.classList.remove('page-in');void a.offsetWidth;a.classList.add('page-in')}}}
@@ -1628,8 +1677,8 @@ function musicTick(){if(!settings.music)return;const base=SCALE[[0,2,4,2][noteSt
 function startMusic(){if(!settings.music||musicTimer)return;audioCtx();musicTick();musicTimer=setInterval(musicTick,2400)}
 function stopMusic(){clearInterval(musicTimer);musicTimer=null}
 document.addEventListener('pointerdown',()=>{if(settings.music)startMusic()},{once:false});
-function sfx(kind){if(!settings.sfx)return;if(kind==='good'){tone(659,.18,'sine',.06);tone(880,.25,'sine',.06,.09)}
- else if(kind==='buzz'){tone(880,.3,'square',.035)}else tone(520,.09,'triangle',.04)}
+function sfx(kind){try{if(!settings.sfx)return;if(kind==='good'){tone(659,.18,'sine',.06);tone(880,.25,'sine',.06,.09)}
+ else if(kind==='buzz'){tone(880,.3,'square',.035)}else tone(520,.09,'triangle',.04)}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('button'))sfx('click')});
 /* أفاتارات ملحمية واقعية مولّدة خصيصًا للعبة: شكل كامل داخل ميدالية دائرية فخمة */
 const AV_ART={
