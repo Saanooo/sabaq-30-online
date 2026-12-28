@@ -42,8 +42,8 @@ const ITEMS=[
 {id:'pack-1000',type:'pack',name:'حزمة 1000 نجمة',icon:'star',rarity:'حزمة',eur:1,stars:1000},
 {id:'pack-5500',type:'pack',name:'حزمة 5500 نجمة',icon:'sparkles',rarity:'حزمة',eur:5,stars:5500},
 ];
-const MODES=[['know','ماذا تعرف؟'],['auction','المزاد'],['bell','الجرس'],['picture','الصورة والكلمة'],['tf','صح أم خطأ'],['order','رتّبها'],['quote','من القائل؟'],['proverb','أكمل المثل'],['category','تحدي الفئة'],['flags','أعلام ومعالم'],['golden','الجولة الذهبية']];
-const ROUNDS={know:1,auction:3,bell:5,picture:4,tf:5,order:3,quote:4,proverb:4,category:4,flags:5,golden:3};
+const MODES=[['know','ماذا تعرف؟'],['auction','المزاد'],['bell','الجرس'],['picture','الصورة والكلمة'],['tf','صح أم خطأ'],['order','رتّبها'],['quote','من القائل؟'],['proverb','أكمل المثل'],['category','تحدي الفئة'],['flags','أعلام ومعالم'],['deen','دين وقرآن'],['golden','الجولة الذهبية']];
+const ROUNDS={know:1,auction:3,bell:5,picture:4,tf:5,order:3,quote:4,proverb:4,category:4,flags:5,deen:5,golden:3};
 const BOT_ID=-1;
 const DIFFS={easy:{name:'سهل 🌱',acc:.45,delay:[3500,7000],bell:[3000,6500],bid:.45,bonus:10},medium:{name:'متوسط ⚡',acc:.65,delay:[2200,4500],bell:[1800,4000],bid:.65,bonus:25},hard:{name:'صعب 🔥',acc:.82,delay:[1400,3000],bell:[1000,2500],bid:.85,bonus:50},pro:{name:'محترف 👑',acc:.93,delay:[800,1800],bell:[600,1500],bid:.95,bonus:100}};
 const diffOf=st=>DIFFS[st.difficulty]||DIFFS.medium;
@@ -70,7 +70,7 @@ async function playersOf(st){const humans=st.players.filter(id=>id!==BOT_ID);
     ?{id:BOT_ID,username:'computer',name:'الكمبيوتر 🤖 '+(diffOf(st).name),country:'',stars:0,points:0,games:0,wins:0,avatar:'robot',frame:'frame-ice',title:'خصمك',dev:false,level:5,score:st.scores[id]||0,ready:true,bot:true}
     :(byId[id]?{...pubUser(byId[id]),score:st.scores[id]||0,ready:!!st.ready?.[id]}:null)).filter(Boolean)}
 let seenReady=false;
-async function ensureSeen(){if(seenReady)return;await run('CREATE TABLE IF NOT EXISTS seen_questions(user_id INTEGER,qkey TEXT,seen_at INTEGER,PRIMARY KEY(user_id,qkey))');seenReady=true}
+async function ensureSeen(){if(seenReady)return;await run('CREATE TABLE IF NOT EXISTS seen_questions(user_id INTEGER,qkey TEXT,seen_at INTEGER,PRIMARY KEY(user_id,qkey))');await run('CREATE TABLE IF NOT EXISTS generated_questions(qkey TEXT PRIMARY KEY,cat TEXT,q TEXT,options TEXT,answer INTEGER,created INTEGER)');seenReady=true}
 const humansOf=st=>st.players.filter(id=>id>0);
 async function loadSeen(st){await ensureSeen();const humans=humansOf(st);
   if(!humans.length){st.seen=[];return}
@@ -81,10 +81,10 @@ async function freshQuestion(st,mode,cat){
   let q=Q.newQuestion(mode,cat,new Set(st.seen),st.difficulty||'medium');
   if(q.exhausted){ // استُنفد البنك: إعادة خلط من جديد
     await ensureSeen();const humans=humansOf(st);
-    if(humans.length)await run(`DELETE FROM seen_questions WHERE user_id IN (${humans.map(()=>'?').join(',')})`,...humans);
-    st.seen=[];q=Q.newQuestion(mode,cat,new Set(),st.difficulty||'medium');
+    if(humans.length)await run(`DELETE FROM seen_questions WHERE qkey LIKE ? AND user_id IN (${humans.map(()=>'?').join(',')})`,mode+'|%',...humans);st.seen=st.seen.filter(k=>!k.startsWith(mode+'|'));
+    q=Q.newQuestion(mode,cat,new Set(st.seen),st.difficulty||'medium');
   }
-  st.seen.push(q.key);await ensureSeen();
+  st.seen.push(q.key);await ensureSeen();try{await run('INSERT OR IGNORE INTO generated_questions VALUES(?,?,?,?,?,?)',q.key,q.cat||mode,q.q,JSON.stringify(q.options||[]),q.answer??-1,now())}catch(e){}
   for(const id of humansOf(st))await run('INSERT OR IGNORE INTO seen_questions VALUES(?,?,?)',id,q.key,now());
   return q;
 }
