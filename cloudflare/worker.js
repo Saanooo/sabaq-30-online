@@ -39,6 +39,19 @@ const ITEMS=[
 {id:'title-bell',type:'title',name:'ملك الجرس',icon:'bell',rarity:'أسطوري',eur:1.92,excl:'eur'},
 {id:'title-comet',type:'title',name:'المذنّب الذهبي',icon:'comet',rarity:'أسطوري',eur:1.98,excl:'stars'},
 {id:'title-sage',type:'title',name:'حكيم الثلاثين',icon:'owl',rarity:'أسطوري',eur:2.00,excl:'stars'},
+{id:'help-fifty',type:'boost',name:'حذف إجابتين 50/50',icon:'target',rarity:'مساعدة • تُستهلك',eur:0,starPrice:60,excl:'stars',desc:'احذف إجابتين غلط من السؤال'},
+{id:'help-time',type:'boost',name:'وقت إضافي +5 ثوانٍ',icon:'hourglass',rarity:'مساعدة • تُستهلك',eur:0,starPrice:50,excl:'stars',desc:'5 ثوانٍ زيادة على سؤالك بالفردي'},
+{id:'help-skip',type:'boost',name:'تخطي سؤال',icon:'bolt',rarity:'مساعدة • تُستهلك',eur:0,starPrice:80,excl:'stars',desc:'تخطَّ سؤالًا صعبًا بلا خسارة'},
+{id:'help-second',type:'boost',name:'فرصة ثانية',icon:'refresh',rarity:'مساعدة • تُستهلك',eur:0,starPrice:120,excl:'stars',desc:'إذا غلطت، جاوب مرة تانية'},
+{id:'boost-x2',type:'boost',name:'مضاعفة المباراة x2',icon:'sparkles',rarity:'مميز • تُستهلك',eur:0,starPrice:300,excl:'stars',desc:'نقاط ونجوم مباراتك الجاية ×2'},
+{id:'wheel-extra',type:'boost',name:'لفة عجلة إضافية',icon:'dice',rarity:'مميز • تُستهلك',eur:0,starPrice:150,excl:'stars',desc:'لفة زيادة على عجلة الحظ اليوم'},
+{id:'daily-retry',type:'boost',name:'إعادة التحدي اليومي',icon:'refresh',rarity:'مميز • تُستهلك',eur:0,starPrice:200,excl:'stars',desc:'أعد تحدي اليوم وحسّن نتيجتك'},
+{id:'color-cyan',type:'namecolor',name:'لون اسم سماوي',icon:'sparkles',rarity:'مميز • دائم',eur:0,starPrice:250,excl:'stars',color:'#22d3ee',desc:'اسمك يلمع بالسماوي'},
+{id:'color-pink',type:'namecolor',name:'لون اسم وردي',icon:'rose',rarity:'مميز • دائم',eur:0,starPrice:250,excl:'stars',color:'#f472b6',desc:'اسمك يلمع بالوردي'},
+{id:'color-gold',type:'namecolor',name:'لون اسم ذهبي',icon:'crown',rarity:'أسطوري • دائم',eur:0,starPrice:400,excl:'stars',color:'#fbbf24',desc:'اسم ذهبي يليق بالملوك'},
+{id:'sticker-pack',type:'sticker',name:'ملصقات دردشة مميزة',icon:'chat',rarity:'مميز • دائم',eur:0,starPrice:350,excl:'stars',desc:'ملصقات سريعة جديدة بالدردشة'},
+{id:'bg-sunset',type:'profilebg',name:'خلفية بروفايل الغروب',icon:'sun',rarity:'مميز • دائم',eur:0,starPrice:350,excl:'stars',desc:'غروب دافئ خلف بروفايلك'},
+{id:'bg-galaxy',type:'profilebg',name:'خلفية بروفايل المجرة',icon:'moon',rarity:'أسطوري • دائم',eur:0,starPrice:500,excl:'stars',desc:'مجرة نجوم خلف بروفايلك'},
 {id:'pack-990',type:'pack',name:'حزمة 990 نجمة',icon:'bolt',rarity:'حزمة البداية',eur:0.99,stars:990,excl:'eur'},
 {id:'pack-5500',type:'pack',name:'حزمة 5490 نجمة',icon:'star',rarity:'بونص +10%',eur:4.99,stars:5490,excl:'eur'},
 {id:'pack-11500',type:'pack',name:'حزمة 11490 نجمة',icon:'sparkles',rarity:'بونص +15%',eur:9.99,stars:11490,excl:'eur'},
@@ -61,7 +74,7 @@ const isEmailLike=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s||'').trim());
 const isPhoneLike=s=>/^[+\d][\d\s\-()]{6,}$/.test(String(s||'').trim());
 function displayName(u){const n=String((u&&u.name)||'').trim();if(n&&n!=='لاعب'&&n!==u.username&&!isEmailLike(n)&&!isPhoneLike(n))return n;return 'لاعب '+(u&&u.id?u.id:'')}
 function validNickname(n){n=String(n||'').trim();return n.length>=2&&n.length<=24&&!isEmailLike(n)&&!isPhoneLike(n)&&!/[<>@]/.test(n)?n:null}
-function pubUser(u){return{id:u.id,name:displayName(u),country:u.country,stars:u.stars,points:u.points,games:u.games,wins:u.wins,avatar:u.avatar,frame:u.frame,title:u.title,dev:!!u.dev,level:1+Math.floor(u.points/500)}}
+function pubUser(u){return{id:u.id,name:displayName(u),country:u.country,stars:u.stars,points:u.points,games:u.games,wins:u.wins,avatar:u.avatar,frame:u.frame,title:u.title,dev:!!u.dev,nameColor:u.name_color||'',profileBg:u.profile_bg||'',level:1+Math.floor(u.points/500)}}
 const json=(code,obj)=>new Response(JSON.stringify(obj),{status:code,headers:{'Content-Type':'application/json; charset=utf-8'}});
 let DB;
 const one=async(sql,...a)=>DB.prepare(sql).bind(...a).first();
@@ -130,7 +143,9 @@ async function finishMatch(st){
   const isWinner=id=>st.teamMode?st.teams?.[id]===st.winnerTeam:id===sorted[0];
   st.winner=st.teamMode?(sorted.find(id=>isWinner(id))??sorted[0]):sorted[0];
   st.soloBonus=st.solo&&st.winner!==BOT_ID?diffOf(st).bonus:0;
-  for(const id of st.players){if(id===BOT_ID)continue;const bonus=isWinner(id)?50+(st.solo?diffOf(st).bonus:0):0;await run('UPDATE users SET points=points+?,stars=stars+?,games=games+1,wins=wins+? WHERE id=?',st.scores[id]||0,(st.scores[id]||0)+bonus,isWinner(id)?1:0,id);await recordWeekly(id,st.scores[id]||0,isWinner(id))}
+  for(const id of st.players){if(id===BOT_ID)continue;const bonus=isWinner(id)?50+(st.solo?diffOf(st).bonus:0):0;
+   const inv=await getInv(id);const mult=inv.boostActive?2:1;if(mult===2){delete inv.boostActive;await setInv(id,inv);st.boostUsed=st.boostUsed||{};st.boostUsed[id]=true}
+   await run('UPDATE users SET points=points+?,stars=stars+?,games=games+1,wins=wins+? WHERE id=?',(st.scores[id]||0)*mult,((st.scores[id]||0)+bonus)*mult,isWinner(id)?1:0,id);await recordWeekly(id,(st.scores[id]||0)*mult,isWinner(id))}
 }
 async function advance(st){
   st.round++;
@@ -215,6 +230,8 @@ async function ensureFeatures(){if(featReady)return;
  await run('CREATE TABLE IF NOT EXISTS feature_claims(user_id INTEGER,key TEXT,created INTEGER,PRIMARY KEY(user_id,key))');
  await run('CREATE TABLE IF NOT EXISTS feature_kv(user_id INTEGER,key TEXT,value TEXT,PRIMARY KEY(user_id,key))');
  await run('CREATE TABLE IF NOT EXISTS daily_results(user_id INTEGER,day TEXT,score INTEGER,correct INTEGER,total INTEGER,created INTEGER,PRIMARY KEY(user_id,day))');
+ try{await run("ALTER TABLE users ADD COLUMN name_color TEXT DEFAULT ''")}catch(e){}
+ try{await run("ALTER TABLE users ADD COLUMN profile_bg TEXT DEFAULT ''")}catch(e){}
  await run('CREATE TABLE IF NOT EXISTS weekly_scores(user_id INTEGER,week TEXT,points INTEGER DEFAULT 0,wins INTEGER DEFAULT 0,games INTEGER DEFAULT 0,PRIMARY KEY(user_id,week))');
  featReady=true}
 async function kvGet(uid,k){await ensureFeatures();const r=await one('SELECT value FROM feature_kv WHERE user_id=? AND key=?',uid,k);try{return r?JSON.parse(r.value):null}catch{return null}}
@@ -239,6 +256,78 @@ function teamScores(st){const t=[0,0];if(st.teams)for(const id of st.players){co
 async function dailyStandings(day){await ensureFeatures();const rows=await all('SELECT d.*,u.username,u.name,u.avatar,u.frame FROM daily_results d JOIN users u ON u.id=d.user_id WHERE d.day=? ORDER BY d.score DESC,d.correct DESC LIMIT 10',day);
  return rows.map(r=>({id:r.user_id,name:displayName({id:r.user_id,username:r.username,name:r.name}),avatar:r.avatar,frame:r.frame,score:r.score,correct:r.correct,total:r.total}))}
 
+const CONSUMABLES=['help-fifty','help-time','help-skip','help-second','boost-x2','wheel-extra','daily-retry'];
+async function getInv(uid){return await kvGet(uid,'inv')||{}}
+async function setInv(uid,inv){await kvSet(uid,'inv',inv);return inv}
+async function addInv(uid,id,n=1){const inv=await getInv(uid);inv[id]=(inv[id]||0)+n;return setInv(uid,inv)}
+async function consumeInv(uid,id){const inv=await getInv(uid);if(!(inv[id]>0))return null;inv[id]--;if(inv[id]<=0)delete inv[id];await setInv(uid,inv);return inv}
+async function dailyFinish(u,sess,day){
+ const prev=sess.prevScore||0;const reward=Math.max(0,sess.score-prev);
+ const existing=await one('SELECT * FROM daily_results WHERE user_id=? AND day=?',u.id,day);
+ if(!existing)await run('INSERT INTO daily_results VALUES(?,?,?,?,?,?)',u.id,day,sess.score,sess.correct,sess.qs.length,now());
+ else if(sess.score>existing.score)await run('UPDATE daily_results SET score=?,correct=?,total=? WHERE user_id=? AND day=?',sess.score,sess.correct,sess.qs.length,u.id,day);
+ if(reward>0){await run('UPDATE users SET stars=stars+?,points=points+? WHERE id=?',reward,reward,u.id);await recordWeekly(u.id,reward,false)}
+ return reward}
+async function useItemLogic(b,u){
+ const item=ITEMS.find(i=>i.id===b.item);if(!item||!CONSUMABLES.includes(item.id))return[400,{error:'عنصر غير قابل للاستخدام'}];
+ const day=dayKey();
+ if(item.id==='boost-x2'){const inv=await getInv(u.id);if(inv.boostActive)return[400,{error:'المضاعفة مفعّلة أصلًا لمباراتك الجاية'}];
+  const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
+  left.boostActive=1;await setInv(u.id,left);return[200,{ok:true,inventory:left,message:'مضاعفة x2 مفعّلة لمباراتك الجاية 🔥'}]}
+ if(item.id==='daily-retry'){const done=await one('SELECT * FROM daily_results WHERE user_id=? AND day=?',u.id,day);
+  if(!done)return[400,{error:'لسا ما خلصت تحدي اليوم، العبه أولًا'}];
+  const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
+  await kvSet(u.id,'daily:'+day,null);await kvSet(u.id,'dailyPrev:'+day,done.score);
+  return[200,{ok:true,inventory:left,message:'جاهز تعيد التحدي اليومي 📅'}]}
+ if(item.id==='wheel-extra')return[400,{error:'لفة العجلة الإضافية تُستخدم من صفحة الجوائز لما تدوّر'}];
+ if(b.context==='daily'){
+  let sess=await kvGet(u.id,'daily:'+day);
+  if(!sess||sess.idx>=sess.qs.length)return[400,{error:'لا تحدي جارٍ'}];
+  const cur=sess.qs[sess.idx];
+  if(item.id==='help-time')return[400,{error:'التحدي اليومي بلا عدّاد، الوقت الإضافي للعب الفردي'}];
+  if(item.id==='help-fifty'){if(sess.fiftyIdx===sess.idx)return[400,{error:'استخدمت الحذف على هالسؤال'}];
+   const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
+   const wrong=cur.options.map((_,i)=>i).filter(i=>i!==cur.answer).sort(()=>Math.random()-.5).slice(0,2);
+   sess.fiftyIdx=sess.idx;sess.removed=wrong;await kvSet(u.id,'daily:'+day,sess);
+   return[200,{ok:true,removed:wrong,inventory:left}]}
+  if(item.id==='help-second'){if(sess.secondArmed)return[400,{error:'الفرصة الثانية مفعّلة أصلًا'}];
+   const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
+   sess.secondArmed=true;await kvSet(u.id,'daily:'+day,sess);
+   return[200,{ok:true,inventory:left,message:'فرصة ثانية مفعّلة 🛟'}]}
+  if(item.id==='help-skip'){const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
+   sess.idx++;sess.removed=null;sess.fiftyIdx=null;sess.secondArmed=false;
+   let finished=false,reward=0;
+   if(sess.idx>=sess.qs.length){finished=true;sess.prevScore=await kvGet(u.id,'dailyPrev:'+day)||0;reward=await dailyFinish(u,sess,day)}
+   await kvSet(u.id,'daily:'+day,sess);
+   return[200,{ok:true,inventory:left,finished,reward,score:sess.score,idx:sess.idx,total:sess.qs.length,
+    question:!finished?{q:sess.qs[sess.idx].q,options:sess.qs[sess.idx].options,cat:sess.qs[sess.idx].cat,visual:sess.qs[sess.idx].visual||null}:null,
+    standings:finished?await dailyStandings(day):undefined}]}
+ }
+ // room helpers: solo only for fairness
+ const r=await getRoom(b.code);if(!r)return[404,{error:'الغرفة غير موجودة'}];const st=r.state;await tick(st);
+ if(!st.solo)return[403,{error:'المساعدات باللعب الفردي والتحدي اليومي بس، مشان العدالة مع رفقاتك'}];
+ if(st.phase!=='question'||!st.question)return[400,{error:'استخدم المساعدة أثناء السؤال'}];
+ if(['auction','order'].includes(st.mode))return[400,{error:'هالمساعدة ما بتشتغل بهالطور'}];
+ if(st.mode==='know'&&st.knowTurn!==u.id)return[400,{error:'مو دورك'}];
+ if(st.mode==='bell'&&item.id!=='help-time'&&st.buzz!==u.id)return[400,{error:'اكبس الجرس أولًا'}];
+ const qid=st.qid||0;st.help=st.help||{};
+ if(item.id==='help-fifty'){if((st.question.options||[]).length<4)return[400,{error:'حذف الإجابتين يحتاج سؤالًا بأربع إجابات'}];if(st.help.fiftyQid===qid)return[400,{error:'استخدمت الحذف على هالسؤال'}];
+  const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
+  const wrong=st.question.options.map((_,i)=>i).filter(i=>i!==st.question.answer).sort(()=>Math.random()-.5).slice(0,2);
+  st.help.fiftyQid=qid;st.help.removed=wrong;await saveRoom(r);return[200,{ok:true,removed:wrong,inventory:left}]}
+ if(item.id==='help-time'){const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
+  st.deadline+=5000;if(st.botAt)st.botAt+=5000;await saveRoom(r);return[200,{ok:true,inventory:left,deadline:st.deadline,message:'+5 ثوانٍ ⏳'}]}
+ if(item.id==='help-second'){if(st.help.secondQid===qid)return[400,{error:'الفرصة الثانية مفعّلة أصلًا'}];
+  const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
+  st.help.secondQid=qid;await saveRoom(r);return[200,{ok:true,inventory:left,message:'فرصة ثانية مفعّلة 🛟'}]}
+ if(item.id==='help-skip'){const left=await consumeInv(u.id,item.id);if(!left)return[400,{error:'ما عندك هالعنصر، اشتريه من المتجر'}];
+  st.help={};
+  if(st.mode==='know'){await knowNext(st)}
+  else{st.answers[BOT_ID]=st.answers[BOT_ID]||{choice:st.question.answer,at:now()};reveal(st)}
+  await saveRoom(r);return[200,{ok:true,inventory:left,message:'تخطيت السؤال ⏭️'}]}
+ return[400,{error:'استخدام غير معروف'}];
+}
+
 const api={
  async register(b){const{username,password,name,country}=b;if(!username||!password)return json(400,{error:'أدخل اسم المستخدم وكلمة السر'});
   if(await one('SELECT id FROM users WHERE username=?',username))return json(400,{error:'اسم المستخدم مستخدم'});
@@ -247,21 +336,28 @@ const api={
   return json(200,{token:t,user:pubUser(await one('SELECT * FROM users WHERE id=?',info.meta.last_row_id))})},
  async login(b){const u=await one('SELECT * FROM users WHERE username=? AND pass=?',b.username,await hash(b.password||''));if(!u)return json(401,{error:'بيانات الدخول غير صحيحة'});
   const t=token();await run('INSERT INTO sessions VALUES(?,?)',t,u.id);return json(200,{token:t,user:pubUser(u)})},
- async me(b,u){return json(200,{user:pubUser(u),account:{nickname:displayName(u),nicknameIsDefault:displayName(u).startsWith('لاعب ')},owned:await owned(u.id),items:ITEMS.map(i=>({...i,price:priceFor(i,u.country)})),countries:Object.entries(COUNTRIES).map(([k,v])=>({code:k,name:v.name})),modes:MODES})},
+ async me(b,u){return json(200,{user:pubUser(u),account:{nickname:displayName(u),nicknameIsDefault:displayName(u).startsWith('لاعب ')},owned:await owned(u.id),inventory:await getInv(u.id),items:ITEMS.map(i=>({...i,price:priceFor(i,u.country)})),countries:Object.entries(COUNTRIES).map(([k,v])=>({code:k,name:v.name})),modes:MODES})},
  async setcountry(b,u){if(COUNTRIES[b.country])await run('UPDATE users SET country=? WHERE id=?',b.country,u.id);return json(200,{ok:true})},
  async developer(b,u){if(b.code!=='BO-HASSAN-2026')return json(403,{error:'كود غير صحيح'});await run('UPDATE users SET dev=1 WHERE id=?',u.id);
-  for(const i of ITEMS)if(i.type!=='pack')await run('INSERT OR IGNORE INTO purchases VALUES(?,?)',u.id,i.id);return json(200,{ok:true})},
+  for(const i of ITEMS)if(i.type!=='pack'&&!CONSUMABLES.includes(i.id))await run('INSERT OR IGNORE INTO purchases VALUES(?,?)',u.id,i.id);for(const id of CONSUMABLES)await addInv(u.id,id,3);return json(200,{ok:true})},
  async buy(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});if(item.excl==='eur')return json(403,{error:'هذا العنصر حصري باليورو فقط'});
-  const stars=Math.round(item.eur*1000);
+  const stars=item.starPrice||Math.round(item.eur*1000);
+  const already=(await owned(u.id)).includes(item.id);
+  if(already&&!CONSUMABLES.includes(item.id)&&item.type!=='pack')return json(400,{error:'عندك هالعنصر أصلًا'});
   if(!u.dev&&u.stars<stars)return json(400,{error:'نجومك لا تكفي'});
   if(!u.dev)await run('UPDATE users SET stars=stars-? WHERE id=?',stars,u.id);
   if(item.type==='pack')await run('UPDATE users SET stars=stars+? WHERE id=?',item.stars,u.id);
+  else if(CONSUMABLES.includes(item.id))await addInv(u.id,item.id,1);
   else await run('INSERT OR IGNORE INTO purchases VALUES(?,?)',u.id,item.id);
-  return json(200,{ok:true})},
+  const nu=await one('SELECT * FROM users WHERE id=?',u.id);
+  return json(200,{ok:true,stars:nu.stars,inventory:await getInv(u.id)})},
+ async useitem(b,u){const[code,obj]=await useItemLogic(b,u);return json(code,obj)},
  async equip(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item||item.type==='pack')return json(400,{error:'لا يمكن تجهيزه'});
   if(!u.dev&&!(await owned(u.id)).includes(item.id)&&!(item.type==='avatar'&&item.id==='phoenix'))return json(403,{error:'لا تملك هذا العنصر'});
-  const col=item.type==='avatar'?'avatar':item.type==='frame'?'frame':'title';
-  await run(`UPDATE users SET ${col}=? WHERE id=?`,item.type==='title'?item.name:item.id,u.id);return json(200,{ok:true})},
+  await ensureFeatures();
+  const col=item.type==='avatar'?'avatar':item.type==='frame'?'frame':item.type==='namecolor'?'name_color':item.type==='profilebg'?'profile_bg':'title';
+  const val=item.type==='title'?item.name:item.type==='namecolor'?item.color:item.id;
+  await run(`UPDATE users SET ${col}=? WHERE id=?`,val,u.id);return json(200,{ok:true})},
  async checkout(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});if(item.excl==='stars')return json(403,{error:'هذا العنصر حصري بالنجوم فقط'});
   const p=priceFor(item,u.country);
   await run('INSERT INTO orders(user_id,item,amount,currency,method,status,created) VALUES(?,?,?,?,?,?,?)',u.id,item.id,p.amount,p.currency,b.method||'card','pending_setup',now());
@@ -303,9 +399,11 @@ const api={
  async answer(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;await tick(st);
   if(st.phase==='question'&&st.mode==='know'){
     if(st.knowTurn!==u.id){await saveRoom(r);return json(400,{error:'مو دورك، انتظر سؤالك'})}
+    if(st.solo&&b.choice!==st.question.answer&&st.help&&st.help.secondQid===(st.qid||0)){st.help.secondQid=null;st.deadline=Math.max(st.deadline,now()+5000);await saveRoom(r);return json(200,{ok:true,retry:true})}
     const flash=knowJudge(st,b.choice);await saveRoom(r);return json(200,{ok:true,flash})}
   else if(st.phase==='pickcat'){st.catPicks[u.id]=b.choice}
   else if(st.phase==='question'){
+    if(st.solo&&st.mode!=='auction'&&st.mode!=='order'&&b.choice!==st.question.answer&&st.help&&st.help.secondQid===(st.qid||0)){st.help.secondQid=null;await saveRoom(r);return json(200,{ok:true,retry:true})}
     if(st.mode==='bell'){if(st.buzz&&st.buzz!==u.id)return json(400,{error:'سبقك لاعب آخر'});st.buzz=u.id;st.answers[u.id]={choice:b.choice,at:now()};reveal(st)}
     else if(st.mode==='order'){st.answers[u.id]=b.choice}
     else if(st.mode==='tf'){st.answers[u.id]={choice:b.choice,at:now()};if(st.solo&&!st.answers[BOT_ID])st.answers[BOT_ID]={choice:botChoice(st),at:now()};if(st.players.every(id=>st.answers[id]))reveal(st)}
@@ -328,29 +426,30 @@ const api={
   const count=prev.last===yest?(prev.count||0)+1:1;await kvSet(u.id,'loginStreak',{count,last:day});
   const reward=30+Math.min(6,count-1)*10;await run('UPDATE users SET stars=stars+? WHERE id=?',reward,u.id);
   return json(200,{ok:true,reward,streak:count,hub:await hubData({...u,stars:u.stars+reward})})},
- async spinwheel(b,u){const day=dayKey();if(!(await claim(u.id,'wheel:'+day)))return json(400,{error:'دوّرت العجلة اليوم، ارجع بكرا'});
+ async spinwheel(b,u){const day=dayKey();let extra=false;
+  if(!(await claim(u.id,'wheel:'+day))){if(!(await consumeInv(u.id,'wheel-extra')))return json(400,{error:'دوّرت العجلة اليوم، أو اشتري لفة إضافية بالنجوم من المتجر'});extra=true}
   const prizes=[20,50,30,100,40,200,60,500];const idx=Math.floor(Math.random()*prizes.length);const reward=prizes[idx];
-  await run('UPDATE users SET stars=stars+? WHERE id=?',reward,u.id);return json(200,{ok:true,reward,index:idx,prizes})},
+  await run('UPDATE users SET stars=stars+? WHERE id=?',reward,u.id);return json(200,{ok:true,reward,index:idx,prizes,extra,inventory:await getInv(u.id)})},
  async daily(b,u){await ensureFeatures();const day=dayKey();
   const done=await one('SELECT * FROM daily_results WHERE user_id=? AND day=?',u.id,day);
-  if(done)return json(200,{done:true,score:done.score,correct:done.correct,total:done.total,standings:await dailyStandings(day)});
   let sess=await kvGet(u.id,'daily:'+day);
+  const retrying=done&&(!sess||sess.idx<sess.qs.length)&&(await kvGet(u.id,'dailyPrev:'+day))!==null&&sess!==undefined&&(!sess||sess.prevScore!==undefined);
+  if(done&&!retrying)return json(200,{done:true,score:done.score,correct:done.correct,total:done.total,standings:await dailyStandings(day)});
   if(!sess){const seen=new Set();const qs=[];
    for(let i=0;i<5;i++){const mode=i===4?'flags':i===3?'picture':'know';let q=Q.newQuestion(mode,null,seen,'medium');let guard=0;
     while((q.exhausted||seen.has(q.key))&&guard++<20)q=Q.newQuestion('know',null,seen,'medium');
     seen.add(q.key);qs.push({q:q.q,options:q.options,answer:q.answer,cat:q.cat,visual:q.visual||null})}
-   sess={qs,idx:0,correct:0,score:0};await kvSet(u.id,'daily:'+day,sess)}
+   sess={qs,idx:0,correct:0,score:0,prevScore:await kvGet(u.id,'dailyPrev:'+day)||0};await kvSet(u.id,'daily:'+day,sess)}
   const cur=sess.qs[sess.idx];
-  return json(200,{done:false,idx:sess.idx,total:sess.qs.length,correct:sess.correct,score:sess.score,question:cur?{q:cur.q,options:cur.options,cat:cur.cat,visual:cur.visual||null}:null})},
+  return json(200,{done:false,idx:sess.idx,total:sess.qs.length,correct:sess.correct,score:sess.score,removed:sess.removed||null,secondArmed:!!sess.secondArmed,question:cur?{q:cur.q,options:cur.options,cat:cur.cat,visual:cur.visual||null}:null})},
  async dailyanswer(b,u){const day=dayKey();let sess=await kvGet(u.id,'daily:'+day);
   if(!sess||sess.idx>=sess.qs.length)return json(400,{error:'لا تحدي جارٍ'});
   const cur=sess.qs[sess.idx];const correct=b.choice===cur.answer;
-  if(correct){sess.correct++;sess.score+=20}sess.idx++;await kvSet(u.id,'daily:'+day,sess);
+  if(!correct&&sess.secondArmed){sess.secondArmed=false;await kvSet(u.id,'daily:'+day,sess);
+   return json(200,{ok:true,correct:false,retry:true,answer:null,idx:sess.idx,total:sess.qs.length,score:sess.score,finished:false,removed:sess.removed||null,question:{q:cur.q,options:cur.options,cat:cur.cat,visual:cur.visual||null}})}
+  if(correct){sess.correct++;sess.score+=20}sess.idx++;sess.removed=null;sess.fiftyIdx=null;sess.secondArmed=false;await kvSet(u.id,'daily:'+day,sess);
   let finished=false,reward=0;
-  if(sess.idx>=sess.qs.length){finished=true;reward=sess.score;
-   await run('INSERT OR IGNORE INTO daily_results VALUES(?,?,?,?,?,?)',u.id,day,sess.score,sess.correct,sess.qs.length,now());
-   await run('UPDATE users SET stars=stars+?,points=points+? WHERE id=?',reward,sess.score,u.id);
-   await recordWeekly(u.id,sess.score,sess.correct===sess.qs.length)}
+  if(sess.idx>=sess.qs.length){finished=true;reward=await dailyFinish(u,sess,day)}
   return json(200,{ok:true,correct,answer:cur.answer,correctText:cur.options[cur.answer],idx:sess.idx,total:sess.qs.length,score:sess.score,finished,reward,
    question:!finished?{q:sess.qs[sess.idx].q,options:sess.qs[sess.idx].options,cat:sess.qs[sess.idx].cat,visual:sess.qs[sess.idx].visual||null}:null,
    standings:finished?await dailyStandings(day):undefined})},
@@ -361,7 +460,7 @@ const api={
   const text=cleanChat(b.text);if(!text)return json(400,{error:'رسالة فارغة'});
   st.chat=st.chat||[];const last=[...st.chat].reverse().find(m=>m.from===u.id);
   if(last&&now()-last.at<700)return json(429,{error:'على مهلك شوي'});
-  st.chat.push({id:now()+'-'+u.id,from:u.id,name:displayName(u),text,at:now()});st.chat=st.chat.slice(-60);
+  st.chat.push({id:now()+'-'+u.id,from:u.id,name:displayName(u),color:u.name_color||'',text,at:now()});st.chat=st.chat.slice(-60);
   await saveRoom(r);return json(200,{ok:true,chat:st.chat})},
  async signal(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;
   if(!st.players.includes(u.id)||!st.players.includes(b.to))return json(403,{error:'مو بالغرفة'});
