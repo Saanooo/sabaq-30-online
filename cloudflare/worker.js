@@ -200,6 +200,18 @@ const ITEMS=[
 {id:'pack-11500',type:'pack',name:'حزمة 11490 نجمة',icon:'sparkles',rarity:'بونص +15%',eur:9.99,stars:11490,excl:'eur'},
 {id:'pack-24000',type:'pack',name:'حزمة 23990 نجمة',icon:'sparkles',rarity:'بونص +20%',eur:19.99,stars:23990,excl:'eur'},
 {id:'pack-65000',type:'pack',name:'حزمة 64990 نجمة',icon:'star',rarity:'بونص +30%',eur:49.99,stars:64990,excl:'eur'},
+{id:'champowl',type:'avatar',name:'بومة البطولة',icon:'champowl',rarity:'حصري 🏆',eur:0,excl:'award'},
+{id:'cyberfox',type:'avatar',name:'الثعلب السيبراني',icon:'cyberfox',rarity:'حصري 🏆',eur:0,excl:'award'},
+{id:'galaxywhale',type:'avatar',name:'حوت المجرة',icon:'galaxywhale',rarity:'حصري 🏆',eur:0,excl:'award'},
+{id:'volcanoape',type:'avatar',name:'الغوريلا البركانية',icon:'volcanoape',rarity:'حصري 🏆',eur:0,excl:'award'},
+{id:'crystaldeer',type:'avatar',name:'الغزال الكريستالي',icon:'crystaldeer',rarity:'حصري 🏆',eur:0,excl:'award'},
+{id:'shadowpanther',type:'avatar',name:'فهد الظل',icon:'shadowpanther',rarity:'حصري 🏆',eur:0,excl:'award'},
+{id:'frame-champion',type:'frame',name:'إطار كأس البطولة',icon:'trophy',rarity:'حصري 🏆',eur:0,excl:'award'},
+{id:'frame-stormcrown',type:'frame',name:'إطار تاج العاصفة',icon:'bolt',rarity:'حصري 🏆',eur:0,excl:'award'},
+{id:'frame-galaxychamp',type:'frame',name:'إطار بطل المجرة',icon:'sparkles',rarity:'حصري 🏆',eur:0,excl:'award'},
+{id:'frame-diamondking',type:'frame',name:'إطار الملك الماسي',icon:'gem',rarity:'حصري 🏆',eur:0,excl:'award'},
+{id:'title-dailyperfect',type:'title',name:'كامل اليوم',icon:'check',rarity:'حصري 🏆',eur:0,excl:'award'},
+{id:'title-diamondmind',type:'title',name:'العقل الماسي',icon:'gem',rarity:'حصري 🏆',eur:0,excl:'award'},
 ];
 const MODES=[['know','ماذا تعرف؟'],['auction','المزاد'],['bell','الجرس'],['picture','الصورة والكلمة'],['tf','صح أم خطأ'],['order','رتّبها'],['quote','من القائل؟'],['proverb','أكمل المثل'],['category','تحدي الفئة'],['flags','أعلام ومعالم'],['deen','دين وقرآن'],['kids','العقول الصغيرة'],['golden','الجولة الذهبية']];
 const ROUNDS={know:1,auction:3,bell:5,picture:4,tf:5,order:3,quote:4,proverb:4,category:4,flags:5,deen:5,kids:8,golden:3};
@@ -288,7 +300,7 @@ async function finishMatch(st){
   st.soloBonus=st.solo&&st.winner!==BOT_ID?diffOf(st).bonus:0;
   for(const id of st.players){if(id===BOT_ID)continue;const bonus=isWinner(id)?50+(st.solo?diffOf(st).bonus:0):0;
    const inv=await getInv(id);const mult=inv.boostActive?2:1;if(mult===2){delete inv.boostActive;await setInv(id,inv);st.boostUsed=st.boostUsed||{};st.boostUsed[id]=true}
-   await run('UPDATE users SET points=points+?,stars=stars+?,games=games+1,wins=wins+? WHERE id=?',(st.scores[id]||0)*mult,((st.scores[id]||0)+bonus)*mult,isWinner(id)?1:0,id);await recordWeekly(id,(st.scores[id]||0)*mult,isWinner(id))}
+   await run('UPDATE users SET points=points+?,stars=stars+?,games=games+1,wins=wins+? WHERE id=?',(st.scores[id]||0)*mult,((st.scores[id]||0)+bonus)*mult,isWinner(id)?1:0,id);await recordWeekly(id,(st.scores[id]||0)*mult,isWinner(id));if(isWinner(id)){if(st.solo&&(st.difficulty==='hard'||st.difficulty==='pro'))await bumpStat(id,'soloHardWins');if(st.solo&&st.difficulty==='pro')await bumpStat(id,'soloProWins');if(!st.solo)await bumpStat(id,'pvpWins')}await checkAwards(id)}
 }
 async function advance(st){
   st.round++;
@@ -394,6 +406,40 @@ async function hubData(u){await ensureFeatures();const day=dayKey(),week=weekKey
  dailyDone:!!daily,dailyScore:daily?daily.score:null,loginClaimed:await claimed(u.id,'login:'+day),loginStreak:streak.count||0,
  wheelSpun:await claimed(u.id,'wheel:'+day),weeklyPoints:weekly?weekly.points:0,weeklyWins:weekly?weekly.wins:0,
  promotion:(weekly?weekly.points:0)>=500?'مرشح للصعود هذا الأسبوع 🚀':(weekly?weekly.points:0)>=150?'في منطقة الأمان ✅':'اجمع 150 نقطة أسبوعية لتأمين مكانك'}}
+
+/* ===== جوائز حصرية للمسابقات: تُربح باللعب فقط، لا تُشترى لا بالنجوم ولا بالمصاري ===== */
+const AWARDS=[
+ {item:'champowl',stat:'soloHardWins',need:3,desc:'فز 3 مباريات ضد الكمبيوتر بمستوى صعب 🔥'},
+ {item:'cyberfox',stat:'soloProWins',need:1,desc:'فز مباراة ضد الكمبيوتر بمستوى محترف 👑'},
+ {item:'frame-stormcrown',stat:'soloProWins',need:5,desc:'فز 5 مباريات ضد الكمبيوتر بمستوى محترف 👑'},
+ {item:'shadowpanther',stat:'pvpWins',need:5,desc:'فز 5 مباريات ضد لاعبين حقيقيين'},
+ {item:'frame-champion',stat:'pvpWins',need:15,desc:'فز 15 مباراة ضد لاعبين حقيقيين'},
+ {item:'crystaldeer',stat:'dailyDone',need:3,desc:'أكمل التحدي اليومي 3 مرات 📅'},
+ {item:'title-dailyperfect',stat:'dailyPerfect',need:1,desc:'جيب العلامة الكاملة بالتحدي اليومي (كل الأسئلة صح)'},
+ {item:'galaxywhale',stat:'weeklyBest',need:500,desc:'اجمع 500 نقطة ببطولة أسبوع واحد 🏆'},
+ {item:'frame-galaxychamp',stat:'weeklyBest',need:1500,desc:'اجمع 1500 نقطة ببطولة أسبوع واحد 🏆'},
+ {item:'volcanoape',stat:'points',need:3000,desc:'اوصل للدوري الذهبي 🥇 (3000 نقطة)'},
+ {item:'title-diamondmind',stat:'points',need:7000,desc:'اوصل للدوري الماسي 💎 (7000 نقطة)'},
+ {item:'frame-diamondking',stat:'totalWins',need:25,desc:'فز 25 مباراة إجمالًا'},
+];
+async function awardStats(uid){
+ const u=await one('SELECT points,wins FROM users WHERE id=?',uid);
+ const st=await kvGet(uid,'awardStats')||{};
+ let wk=null;try{wk=await one('SELECT MAX(points) AS m FROM weekly_scores WHERE user_id=?',uid)}catch(e){}
+ return{soloHardWins:st.soloHardWins||0,soloProWins:st.soloProWins||0,pvpWins:st.pvpWins||0,dailyDone:st.dailyDone||0,dailyPerfect:st.dailyPerfect||0,weeklyBest:Math.max(st.weeklyBest||0,(wk&&wk.m)||0),points:(u&&u.points)||0,totalWins:(u&&u.wins)||0};
+}
+async function bumpStat(uid,key,n=1){const st=await kvGet(uid,'awardStats')||{};st[key]=(st[key]||0)+n;await kvSet(uid,'awardStats',st);return st}
+async function checkAwards(uid){
+ await ensureFeatures();
+ const stats=await awardStats(uid);const have=await owned(uid);const granted=[];
+ for(const a of AWARDS){if(stats[a.stat]>=a.need&&!have.includes(a.item)){await run('INSERT OR IGNORE INTO purchases VALUES(?,?)',uid,a.item);granted.push(a.item)}}
+ return granted;
+}
+async function awardsData(u){
+ await checkAwards(u.id);
+ const stats=await awardStats(u.id);const have=await owned(u.id);
+ return{stats,awards:AWARDS.map(a=>{const it=ITEMS.find(i=>i.id===a.item);return{item:a.item,name:it?it.name:a.item,type:it?it.type:'avatar',icon:it?it.icon:'trophy',desc:a.desc,need:a.need,progress:Math.min(stats[a.stat]||0,a.need),unlocked:have.includes(a.item)||!!u.dev}})};
+}
 const BAD_WORDS=['كس','طيز','شرموط','قحبة','منيوك','fuck','shit','bitch'];
 const cleanChat=s=>{let t=String(s||'').trim().slice(0,160);for(const w of BAD_WORDS)t=t.split(w).join('***');return t};
 function teamScores(st){const t=[0,0];if(st.teams)for(const id of st.players){const tm=st.teams[id];if(tm===0||tm===1)t[tm]+=st.scores[id]||0}return t}
@@ -412,6 +458,8 @@ async function dailyFinish(u,sess,day){
  if(!existing)await run('INSERT INTO daily_results VALUES(?,?,?,?,?,?)',u.id,day,sess.score,sess.correct,sess.qs.length,now());
  else if(sess.score>existing.score)await run('UPDATE daily_results SET score=?,correct=?,total=? WHERE user_id=? AND day=?',sess.score,sess.correct,sess.qs.length,u.id,day);
  if(reward>0){await run('UPDATE users SET stars=stars+?,points=points+? WHERE id=?',reward,reward,u.id);await recordWeekly(u.id,reward,false)}
+ if(!existing){await bumpStat(u.id,'dailyDone');if(sess.correct>=sess.qs.length)await bumpStat(u.id,'dailyPerfect')}
+ await checkAwards(u.id);
  return reward}
 async function useItemLogic(b,u){
  const item=ITEMS.find(i=>i.id===b.item);if(!item||!CONSUMABLES.includes(item.id))return[400,{error:'عنصر غير قابل للاستخدام'}];
@@ -485,7 +533,7 @@ const api={
  async setcountry(b,u){if(COUNTRIES[b.country])await run('UPDATE users SET country=? WHERE id=?',b.country,u.id);return json(200,{ok:true})},
  async developer(b,u){if(b.code!=='BO-HASSAN-2026')return json(403,{error:'كود غير صحيح'});await run('UPDATE users SET dev=1 WHERE id=?',u.id);
   for(const i of ITEMS)if(i.type!=='pack'&&!CONSUMABLES.includes(i.id))await run('INSERT OR IGNORE INTO purchases VALUES(?,?)',u.id,i.id);for(const id of CONSUMABLES)await addInv(u.id,id,3);return json(200,{ok:true})},
- async buy(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});if(item.excl==='eur')return json(403,{error:'هذا العنصر حصري باليورو فقط'});
+ async buy(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});if(item.excl==='award')return json(403,{error:'جائزة حصرية 🏆 تُربح باللعب فقط، ما بتنشرى'});if(item.excl==='eur')return json(403,{error:'هذا العنصر حصري باليورو فقط'});
   const stars=item.starPrice||Math.round(item.eur*1000);
   const already=(await owned(u.id)).includes(item.id);
   if(already&&!CONSUMABLES.includes(item.id)&&item.type!=='pack')return json(400,{error:'عندك هالعنصر أصلًا'});
@@ -503,7 +551,7 @@ const api={
   const col=item.type==='avatar'?'avatar':item.type==='frame'?'frame':item.type==='namecolor'?'name_color':item.type==='profilebg'?'profile_bg':'title';
   const val=item.type==='title'?item.name:item.type==='namecolor'?item.color:item.id;
   await run(`UPDATE users SET ${col}=? WHERE id=?`,val,u.id);return json(200,{ok:true})},
- async checkout(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});if(item.excl==='stars')return json(403,{error:'هذا العنصر حصري بالنجوم فقط'});
+ async checkout(b,u){const item=ITEMS.find(i=>i.id===b.item);if(!item)return json(404,{error:'عنصر غير موجود'});if(item.excl==='award')return json(403,{error:'جائزة حصرية 🏆 تُربح باللعب فقط، ما بتنشرى'});if(item.excl==='stars')return json(403,{error:'هذا العنصر حصري بالنجوم فقط'});
   const p=priceFor(item,u.country);
   await run('INSERT INTO orders(user_id,item,amount,currency,method,status,created) VALUES(?,?,?,?,?,?,?)',u.id,item.id,p.amount,p.currency,b.method||'card','pending_setup',now());
   return json(200,{ok:true,message:'الدفع الحقيقي سيُفعّل عند ربط حساب التاجر (PayPal/Stripe). لم يُخصم أي مبلغ.'})},
@@ -566,6 +614,7 @@ const api={
   if(st.mode==='auction'&&st.bidder===u.id){st.picks=b.picks||[];if(b.done)reveal(st)}await saveRoom(r);return json(200,{ok:true})},
 
  async hub(b,u){return json(200,await hubData(u))},
+ async awards(b,u){return json(200,await awardsData(u))},
  async claimlogin(b,u){const day=dayKey();if(!(await claim(u.id,'login:'+day)))return json(400,{error:'استلمت جائزة اليوم'});
   const prev=await kvGet(u.id,'loginStreak')||{count:0,last:''};const yest=dayKey(now()-86400000);
   const count=prev.last===yest?(prev.count||0)+1:1;await kvSet(u.id,'loginStreak',{count,last:day});
