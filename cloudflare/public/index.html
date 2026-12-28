@@ -1852,47 +1852,94 @@ function chatHTML(st,playing){const msgs=st.chat||[];
  <div class="chatmsgs" id="chatmsgs">${msgs.map(m=>`<div class="chatmsg ${m.from===me.id?'mine':''}"><b ${m.color?`style="color:${m.color}"`:''}>${esc(m.name)}</b>${esc(m.text)}</div>`).join('')||'<p class="muted">لسا ما في رسائل، سلّم على رفقاتك 👋</p>'}</div>
  <div class="row"><input id="chatinput" maxlength="160" placeholder="اكتب رسالة…" aria-label="رسالة دردشة" onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">إرسال</button></div>
  <button class="alt micbtn ${voiceOn?'on':''}" id="micbtn" onclick="toggleVoice()">${voiceOn?'🎙️ المايك شغال، اكبس للكتم':'🎙️ افتح المايك واحكي مع رفقاتك'}</button>
- <p class="muted" id="voicestatus">${voiceOn?'الصوت شغال بينك وبين من فتح مايكه بالغرفة':'الحكي الصوتي اختياري، بيطلب إذن المايك من متصفحك'}</p></div>`}
+ <p class="muted" id="voicestatus">${voiceStatusText()}</p></div>`}
 function updateChatDOM(force){const box=$('chatmsgs');if(!box||!room)return;
  const sig=JSON.stringify(room.state.chat||[]);if(!force&&sig===chatSig)return;chatSig=sig;
  box.innerHTML=(room.state.chat||[]).map(m=>`<div class="chatmsg ${m.from===me.id?'mine':''}"><b ${m.color?`style="color:${m.color}"`:''}>${esc(m.name)}</b>${esc(m.text)}</div>`).join('')||'<p class="muted">لسا ما في رسائل</p>';
  box.scrollTop=box.scrollHeight}
 async function signal(to,type,data){try{await api('signal',{code:roomCode,to,type,data})}catch(e){}}
+const ICE_SERVERS=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},
+ {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
+ {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
+ {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
+ {urls:'turns:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}];
+let voiceHint='';
+function voiceStatusText(){
+ if(!voiceOn)return voiceHint||'الحكي الصوتي اختياري، بيطلب إذن المايك من متصفحك';
+ const ps=Object.values(peers);
+ if(ps.some(x=>x.pc.connectionState==='connected'||x.pc.iceConnectionState==='connected'||x.pc.iceConnectionState==='completed'))return '🎙️ الصوت متصل، احكي مع رفقاتك';
+ if(ps.some(x=>x.pc.connectionState==='failed'||x.pc.iceConnectionState==='failed'))return '⚠️ تعثّر اتصال الصوت، عم نعيد المحاولة تلقائيًا…';
+ if(ps.length)return '⏳ عم يتصل الصوت… تأكد إن رفيقك فاتح المايك كمان';
+ return '⏳ المايك شغال، بانتظار رفيقك يفتح مايكه بالغرفة'}
+function updateVoiceStatus(){const el=$('voicestatus');if(el)el.textContent=voiceStatusText()}
+function playRemoteAudio(a){a.muted=false;a.volume=1;const pr=a.play();if(pr)pr.catch(()=>{voiceHint='🔊 اكبس أي مكان بالصفحة لتفعيل سماع الصوت';updateVoiceStatus()})}
+document.addEventListener('click',()=>{document.querySelectorAll('audio[id^=vaudio-]').forEach(a=>{if(a.paused)playRemoteAudio(a)})},true);
 function peerFor(id){if(peers[id])return peers[id];
- const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]});
- peers[id]=pc;
+ const pc=new RTCPeerConnection({iceServers:ICE_SERVERS,iceCandidatePoolSize:4});
+ const rec={pc,pendingIce:[],offeredAt:0,helloAt:0,retries:0};peers[id]=rec;
  if(voiceStream)voiceStream.getTracks().forEach(t=>pc.addTrack(t,voiceStream));
  pc.onicecandidate=e=>{if(e.candidate)signal(id,'ice',e.candidate.toJSON())};
  pc.ontrack=e=>{let a=document.getElementById('vaudio-'+id);
   if(!a){a=document.createElement('audio');a.id='vaudio-'+id;a.autoplay=true;a.playsInline=true;document.body.appendChild(a)}
-  a.srcObject=e.streams[0];a.play().catch(()=>{})};
- pc.onconnectionstatechange=()=>{const el=$('voicestatus');if(el&&voiceOn)el.textContent='الصوت: '+pc.connectionState};
- return pc}
+  a.srcObject=e.streams[0]||new MediaStream([e.track]);playRemoteAudio(a);updateVoiceStatus()};
+ pc.onconnectionstatechange=()=>{updateVoiceStatus();
+  if(pc.connectionState==='failed')restartVoicePeer(id)};
+ pc.oniceconnectionstatechange=()=>{updateVoiceStatus();
+  if(pc.iceConnectionState==='failed')restartVoicePeer(id)};
+ return rec}
+async function makeOffer(id,restart){const rec=peerFor(id),pc=rec.pc;
+ if(pc.signalingState==='have-local-offer'&&Date.now()-rec.offeredAt>8000){try{await pc.setLocalDescription({type:'rollback'})}catch(e){}}
+ if(pc.signalingState!=='stable'||pc.connectionState==='connected')return;
+ rec.offeredAt=Date.now();
+ try{const offer=await pc.createOffer(restart?{iceRestart:true}:undefined);await pc.setLocalDescription(offer);await signal(id,'offer',pc.localDescription.toJSON())}
+ catch(e){rec.offeredAt=0}}
+function restartVoicePeer(id){if(!voiceOn)return;const rec=peers[id];if(!rec)return;
+ if(Date.now()-(rec.restartAt||0)<5000)return;rec.restartAt=Date.now();rec.retries++;
+ if(me.id<id)makeOffer(id,true);else signal(id,'hello',{restart:true})}
+async function flushIce(rec){const q=rec.pendingIce.splice(0);for(const c of q){try{await rec.pc.addIceCandidate(c)}catch(e){}}}
 async function connectVoicePeers(){if(!voiceOn||!room)return;
  for(const p of room.players){if(p.id===me.id||p.bot)continue;
-  const pc=peerFor(p.id);
-  if(me.id<p.id&&pc.signalingState==='stable'&&!pc._offered){pc._offered=true;
-   try{const offer=await pc.createOffer();await pc.setLocalDescription(offer);signal(p.id,'offer',pc.localDescription.toJSON())}catch(e){pc._offered=false}}}}
-async function handleSignals(sigs){if(!sigs||!sigs.length)return;const fresh=sigs.filter(s=>!seenSignals.has(s.id));
- if(!fresh.length)return;fresh.forEach(s=>seenSignals.add(s.id));
- api('signalack',{code:roomCode,ids:fresh.map(s=>s.id)}).catch(()=>{});
- for(const s of fresh){if(!voiceOn&&s.type!=='bye')continue;
-  try{const pc=peerFor(s.from);
-   if(s.type==='offer'){await pc.setRemoteDescription(s.data);const ans=await pc.createAnswer();await pc.setLocalDescription(ans);signal(s.from,'answer',pc.localDescription.toJSON())}
-   else if(s.type==='answer'){if(pc.signalingState!=='stable')await pc.setRemoteDescription(s.data)}
-   else if(s.type==='ice'){await pc.addIceCandidate(s.data)}
-   else if(s.type==='bye'){pc.close();delete peers[s.from];const a=document.getElementById('vaudio-'+s.from);if(a)a.remove()}
-  }catch(e){}}}
+  const rec=peerFor(p.id),pc=rec.pc;
+  const connected=pc.connectionState==='connected'||pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed';
+  if(!connected&&Date.now()-rec.helloAt>9000){rec.helloAt=Date.now();signal(p.id,'hello',{})}
+  if(me.id<p.id&&!connected&&Date.now()-rec.offeredAt>6000)makeOffer(p.id,rec.offeredAt>0)}
+ updateVoiceStatus()}
+async function handleSignals(sigs){if(!sigs||!sigs.length)return;
+ const fresh=sigs.filter(s=>!seenSignals.has(s.id));if(!fresh.length)return;
+ const ack=[];
+ for(const s of fresh){
+  if(s.type==='bye'){ack.push(s.id);seenSignals.add(s.id);
+   const rec=peers[s.from];if(rec){rec.pc.close();delete peers[s.from]}
+   const a=document.getElementById('vaudio-'+s.from);if(a)a.remove();updateVoiceStatus();continue}
+  if(!voiceOn){ /* لا نحذف العرض/ICE قبل فتح المايك: يبقى بالسيرفر ويُعالج عند الفتح */
+   if(s.type==='hello'){ack.push(s.id);seenSignals.add(s.id);voiceHint='🎙️ رفيقك فتح المايك، افتح مايكك لتحكوا';updateVoiceStatus()}
+   continue}
+  ack.push(s.id);seenSignals.add(s.id);
+  try{const rec=peerFor(s.from),pc=rec.pc;
+   if(s.type==='hello'){rec.helloAt=Date.now();
+    if(me.id<s.from&&(pc.connectionState!=='connected'))makeOffer(s.from,!!s.data?.restart)}
+   else if(s.type==='offer'){
+    if(pc.signalingState==='have-local-offer'){try{await pc.setLocalDescription({type:'rollback'})}catch(e){}}
+    await pc.setRemoteDescription(s.data);await flushIce(rec);
+    const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await signal(s.from,'answer',pc.localDescription.toJSON())}
+   else if(s.type==='answer'){if(pc.signalingState!=='stable'){await pc.setRemoteDescription(s.data);await flushIce(rec)}}
+   else if(s.type==='ice'){if(pc.remoteDescription){try{await pc.addIceCandidate(s.data)}catch(e){}}else rec.pendingIce.push(s.data)}
+  }catch(e){console.warn('voice signal',s.type,e)}}
+ if(ack.length)api('signalack',{code:roomCode,ids:ack}).catch(()=>{});
+ updateVoiceStatus()}
 async function toggleVoice(){
- if(voiceOn){voiceOn=false;
+ if(voiceOn){voiceOn=false;voiceHint='';
   if(room)for(const p of room.players)if(p.id!==me.id&&!p.bot)signal(p.id,'bye',{});
-  Object.values(peers).forEach(pc=>pc.close());peers={};
+  Object.values(peers).forEach(r=>r.pc.close());peers={};
   if(voiceStream)voiceStream.getTracks().forEach(t=>t.stop());voiceStream=null;
   document.querySelectorAll('audio[id^=vaudio-]').forEach(a=>a.remove());
   lastRoomSig='';if(room)renderRoom(true);return}
- try{voiceStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
-  voiceOn=true;lastRoomSig='';if(room)renderRoom(true);connectVoicePeers();
+ try{voiceStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+  voiceOn=true;voiceHint='';lastRoomSig='';if(room)renderRoom(true);
+  if(room)for(const p of room.players)if(p.id!==me.id&&!p.bot)signal(p.id,'hello',{});
+  connectVoicePeers();loadRoom();
  }catch(e){alert('ما قدرنا نفتح المايك. اسمح للمتصفح باستخدام الميكروفون وجرّب مرة تانية.')}}
+window.__voiceDebug=()=>({voiceOn,peers:Object.fromEntries(Object.entries(peers).map(([id,r])=>[id,{conn:r.pc.connectionState,ice:r.pc.iceConnectionState,sig:r.pc.signalingState,receivers:r.pc.getReceivers().map(x=>({kind:x.track.kind,muted:x.track.muted,ready:x.track.readyState})),senders:r.pc.getSenders().map(x=>x.track&&x.track.kind)}])),audios:[...document.querySelectorAll('audio[id^=vaudio-]')].map(a=>({id:a.id,paused:a.paused,muted:a.muted,hasStream:!!a.srcObject}))});
 async function toggleTeamMode(){try{await api('setteam',{code:roomCode,toggle:true});loadRoom()}catch(e){alert(e.message)}}
 async function switchTeam(pid){try{await api('setteam',{code:roomCode,player:pid});loadRoom()}catch(e){alert(e.message)}}
 
