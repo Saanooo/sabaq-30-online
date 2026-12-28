@@ -529,7 +529,7 @@ const api={
   return json(200,{token:t,user:pubUser(await one('SELECT * FROM users WHERE id=?',info.meta.last_row_id))})},
  async login(b){const u=await one('SELECT * FROM users WHERE username=? AND pass=?',b.username,await hash(b.password||''));if(!u)return json(401,{error:'بيانات الدخول غير صحيحة'});
   const t=token();await run('INSERT INTO sessions VALUES(?,?)',t,u.id);return json(200,{token:t,user:pubUser(u)})},
- async me(b,u){return json(200,{user:pubUser(u),account:{nickname:displayName(u),nicknameIsDefault:displayName(u).startsWith('لاعب ')},owned:await owned(u.id),inventory:await getInv(u.id),items:ITEMS.map(i=>({...i,price:priceFor(i,u.country)})),countries:Object.entries(COUNTRIES).map(([k,v])=>({code:k,name:v.name})),modes:MODES})},
+ async me(b,u){return json(200,{user:pubUser(u),account:{nickname:displayName(u),nicknameIsDefault:displayName(u).startsWith('لاعب ')},owned:await owned(u.id),inventory:await getInv(u.id),items:ITEMS.filter(i=>i.excl!=='award').map(i=>({...i,price:priceFor(i,u.country)})),countries:Object.entries(COUNTRIES).map(([k,v])=>({code:k,name:v.name})),modes:MODES})},
  async setcountry(b,u){if(COUNTRIES[b.country])await run('UPDATE users SET country=? WHERE id=?',b.country,u.id);return json(200,{ok:true})},
  async developer(b,u){if(b.code!=='BO-HASSAN-2026')return json(403,{error:'كود غير صحيح'});await run('UPDATE users SET dev=1 WHERE id=?',u.id);
   for(const i of ITEMS)if(i.type!=='pack'&&!CONSUMABLES.includes(i.id))await run('INSERT OR IGNORE INTO purchases VALUES(?,?)',u.id,i.id);for(const id of CONSUMABLES)await addInv(u.id,id,3);return json(200,{ok:true})},
