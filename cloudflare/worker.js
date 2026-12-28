@@ -58,7 +58,7 @@ const ITEMS=[
 {id:'pack-24000',type:'pack',name:'حزمة 23990 نجمة',icon:'sparkles',rarity:'بونص +20%',eur:19.99,stars:23990,excl:'eur'},
 {id:'pack-65000',type:'pack',name:'حزمة 64990 نجمة',icon:'star',rarity:'بونص +30%',eur:49.99,stars:64990,excl:'eur'},
 ];
-const MODES=[['know','ماذا تعرف؟'],['auction','المزاد'],['bell','الجرس'],['picture','الصورة والكلمة'],['tf','صح أم خطأ'],['order','رتّبها'],['quote','من القائل؟'],['proverb','أكمل المثل'],['category','تحدي الفئة'],['flags','أعلام ومعالم'],['deen','دين وقرآن'],['kids','أطفال 🎈'],['golden','الجولة الذهبية']];
+const MODES=[['know','ماذا تعرف؟'],['auction','المزاد'],['bell','الجرس'],['picture','الصورة والكلمة'],['tf','صح أم خطأ'],['order','رتّبها'],['quote','من القائل؟'],['proverb','أكمل المثل'],['category','تحدي الفئة'],['flags','أعلام ومعالم'],['deen','دين وقرآن'],['kids','العقول الصغيرة'],['golden','الجولة الذهبية']];
 const ROUNDS={know:1,auction:3,bell:5,picture:4,tf:5,order:3,quote:4,proverb:4,category:4,flags:5,deen:5,kids:8,golden:3};
 const BOT_ID=-1;
 const DIFFS={easy:{name:'سهل 🌱',acc:.45,delay:[3500,7000],bell:[3000,6500],bid:.45,bonus:10},medium:{name:'متوسط ⚡',acc:.65,delay:[2200,4500],bell:[1800,4000],bid:.65,bonus:25},hard:{name:'صعب 🔥',acc:.82,delay:[1400,3000],bell:[1000,2500],bid:.85,bonus:50},pro:{name:'محترف 👑',acc:.93,delay:[800,1800],bell:[600,1500],bid:.95,bonus:100}};

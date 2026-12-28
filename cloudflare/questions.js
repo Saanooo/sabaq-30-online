@@ -406,7 +406,7 @@ const kidBehavior=[['إذا أعطانا أحد شيئًا نقول:','شكرً�
 function kidMath(age){
   const t=pick(age==='5-7'?['count','add','sub','bigger','next']:age==='8-10'?['add','sub','mul','bigger','next','seq']:['mul','div','add','sub','half','seq','missing']);
   let q,ans;
-  if(t==='count'){const n=ri(2,10),e=pick(['⭐','🍎','🎈','🐥','🌸','⚽']);q=`كم عددها؟ ${e.repeat(n)}`;ans=n}
+  if(t==='count'){const n=ri(2,10),e=pick(['⭐','🍎','🍓','🐥','🌸','⚽']);q=`كم عددها؟ ${e.repeat(n)}`;ans=n}
   else if(t==='add'){const m=age==='5-7'?10:age==='8-10'?90:250,a=ri(2,m),b=ri(2,m);q=`كم حاصل ${a} + ${b}؟`;ans=a+b}
   else if(t==='sub'){const m=age==='5-7'?12:age==='8-10'?90:250,a=ri(5,m),b=ri(1,a-1);q=`كم حاصل ${a} − ${b}؟`;ans=a-b}
   else if(t==='mul'){const a=ri(2,age==='8-10'?6:12),b=ri(2,age==='8-10'?6:12);q=`كم حاصل ${a} × ${b}؟`;ans=a*b}
@@ -417,28 +417,28 @@ function kidMath(age){
   else if(t==='missing'){const a=ri(3,40),b=ri(3,40);q=`أكمل: ${a} + ؟ = ${a+b}`;ans=b}
   else{const s=ri(1,40),st=pick([2,3,4,5,10]);q=`ما العدد التالي: ${s}، ${s+st}، ${s+2*st}، ؟`;ans=s+3*st}
   const w=new Set();while(w.size<6){const d=pick([-10,-5,-3,-2,-1,1,2,3,5,10]);if(ans+d>=0&&ans+d!==ans)w.add(String(ans+d))}
-  return mcq('أطفال 🎈',q,String(ans),[...w]);
+  return mcq('العقول الصغيرة',q,String(ans),[...w]);
 }
 function kidsCandidate(age){
   age=['5-7','8-10','11-12'].includes(age)?age:'8-10';
   const gens=[];
   const add=(fn,w)=>gens.push([fn,w||1]);
   add(()=>kidMath(age),4);
-  add(()=>{const[e,c,o]=pick(kidColors);return mcq('أطفال 🎈',`ما لون ${o}؟ ${e}`,c,kidColors.map(x=>x[1]))},2);
-  add(()=>{const[e,n,s]=pick(kidShapes);return age==='5-7'?mcq('أطفال 🎈',`ما اسم هذا الشكل؟ ${e}`,n,kidShapes.map(x=>x[1])):mcq('أطفال 🎈',`كم ضلعًا للشكل ${n}؟ ${e}`,String(s),['0','3','4','5','6','8'])},2);
-  add(()=>{const[e,n,sound,food]=pick(kidAnimals);const k=pick(age==='5-7'?['name','sound']:['name','sound','food']);if(k==='name')return mcq('أطفال 🎈',`ما اسم هذا الحيوان؟ ${e}`,n,kidAnimals.map(x=>x[1]));if(k==='sound')return mcq('أطفال 🎈',`ما صوت ${n}؟ ${e}`,sound,kidAnimals.map(x=>x[2]));return mcq('أطفال 🎈',`ماذا يأكل ${n}؟ ${e}`,food,kidAnimals.map(x=>x[3]))},3);
-  add(()=>{const[e,n,type,color]=pick(kidFood);return Math.random()<.5?mcq('أطفال 🎈',`${n} ${e} فاكهة أم خضار؟`,type,['فاكهة','خضار']):mcq('أطفال 🎈',`ما لون ${n}؟ ${e}`,color,kidFood.map(x=>x[3]))},2);
-  add(()=>{const[e,n,fn]=pick(kidBody);return Math.random()<.5?mcq('أطفال 🎈',`بماذا ${fn}؟`,n,kidBody.map(x=>x[1])):mcq('أطفال 🎈',`ما فائدة ${n}؟ ${e}`,fn,kidBody.map(x=>x[2]))},2);
-  add(()=>{const i=ri(0,6);return mcq('أطفال 🎈',`ما اليوم الذي يأتي بعد ${kidDays[i]}؟`,kidDays[(i+1)%7],kidDays)},1);
-  add(()=>{const[n,d]=pick(kidSeasons);return mcq('أطفال 🎈',`في أي فصل ${d}؟`,n,kidSeasons.map(x=>x[0]))},1);
-  add(()=>{const[w,l]=pick(kidWords);return age==='11-12'?mcq('أطفال 🎈',`كم حرفًا في كلمة «${w}»؟`,String([...w].length),['2','3','4','5','6']):mcq('أطفال 🎈',`بأي حرف تبدأ كلمة «${w}»؟`,l,kidWords.map(x=>x[1]))},2);
-  add(()=>{const[q,a,w]=pick(kidBehavior);return mcq('أطفال 🎈',q,a,w)},1);
+  add(()=>{const[e,c,o]=pick(kidColors);return mcq('العقول الصغيرة',`ما لون ${o}؟ ${e}`,c,kidColors.map(x=>x[1]))},2);
+  add(()=>{const[e,n,s]=pick(kidShapes);return age==='5-7'?mcq('العقول الصغيرة',`ما اسم هذا الشكل؟ ${e}`,n,kidShapes.map(x=>x[1])):mcq('العقول الصغيرة',`كم ضلعًا للشكل ${n}؟ ${e}`,String(s),['0','3','4','5','6','8'])},2);
+  add(()=>{const[e,n,sound,food]=pick(kidAnimals);const k=pick(age==='5-7'?['name','sound']:['name','sound','food']);if(k==='name')return mcq('العقول الصغيرة',`ما اسم هذا الحيوان؟ ${e}`,n,kidAnimals.map(x=>x[1]));if(k==='sound')return mcq('العقول الصغيرة',`ما صوت ${n}؟ ${e}`,sound,kidAnimals.map(x=>x[2]));return mcq('العقول الصغيرة',`ماذا يأكل ${n}؟ ${e}`,food,kidAnimals.map(x=>x[3]))},3);
+  add(()=>{const[e,n,type,color]=pick(kidFood);return Math.random()<.5?mcq('العقول الصغيرة',`${n} ${e} فاكهة أم خضار؟`,type,['فاكهة','خضار']):mcq('العقول الصغيرة',`ما لون ${n}؟ ${e}`,color,kidFood.map(x=>x[3]))},2);
+  add(()=>{const[e,n,fn]=pick(kidBody);return Math.random()<.5?mcq('العقول الصغيرة',`بماذا ${fn}؟`,n,kidBody.map(x=>x[1])):mcq('العقول الصغيرة',`ما فائدة ${n}؟ ${e}`,fn,kidBody.map(x=>x[2]))},2);
+  add(()=>{const i=ri(0,6);return mcq('العقول الصغيرة',`ما اليوم الذي يأتي بعد ${kidDays[i]}؟`,kidDays[(i+1)%7],kidDays)},1);
+  add(()=>{const[n,d]=pick(kidSeasons);return mcq('العقول الصغيرة',`في أي فصل ${d}؟`,n,kidSeasons.map(x=>x[0]))},1);
+  add(()=>{const[w,l]=pick(kidWords);return age==='11-12'?mcq('العقول الصغيرة',`كم حرفًا في كلمة «${w}»؟`,String([...w].length),['2','3','4','5','6']):mcq('العقول الصغيرة',`بأي حرف تبدأ كلمة «${w}»؟`,l,kidWords.map(x=>x[1]))},2);
+  add(()=>{const[q,a,w]=pick(kidBehavior);return mcq('العقول الصغيرة',q,a,w)},1);
   if(age!=='5-7'){
-    add(()=>{const sets=[['تفاح','موز','عنب','جزر'],['قطة','كلب','حصان','تفاح'],['أحمر','أزرق','أخضر','كرسي'],['شمس','قمر','نجمة','باب'],['يد','عين','أنف','سيارة']];const s=pick(sets);return mcq('أطفال 🎈','أيّ كلمة لا تنتمي للمجموعة؟',s[3],s.slice(0,3))},1);
-    add(()=>{const pairs=[['كبير','صغير'],['طويل','قصير'],['سريع','بطيء'],['حار','بارد'],['فوق','تحت'],['سعيد','حزين'],['مفتوح','مغلق'],['قريب','بعيد']];const[a,b]=pick(pairs);return mcq('أطفال 🎈',`ما عكس كلمة «${a}»؟`,b,pairs.map(x=>x[1]))},1);
+    add(()=>{const sets=[['تفاح','موز','عنب','جزر'],['قطة','كلب','حصان','تفاح'],['أحمر','أزرق','أخضر','كرسي'],['شمس','قمر','نجمة','باب'],['يد','عين','أنف','سيارة']];const s=pick(sets);return mcq('العقول الصغيرة','أيّ كلمة لا تنتمي للمجموعة؟',s[3],s.slice(0,3))},1);
+    add(()=>{const pairs=[['كبير','صغير'],['طويل','قصير'],['سريع','بطيء'],['حار','بارد'],['فوق','تحت'],['سعيد','حزين'],['مفتوح','مغلق'],['قريب','بعيد']];const[a,b]=pick(pairs);return mcq('العقول الصغيرة',`ما عكس كلمة «${a}»؟`,b,pairs.map(x=>x[1]))},1);
   }
   if(age==='11-12'){
-    add(()=>{const facts=[['ما أقرب كوكب إلى الشمس؟','عطارد',['الزهرة','المريخ','الأرض']],['ما الغاز الذي نتنفسه؟','الأكسجين',['الهيدروجين','الهيليوم','الدخان']],['كم دقيقة في الساعة؟','60',['30','90','100']],['كم يومًا في الأسبوع؟','7',['5','6','10']],['ما عاصمة سوريا؟','دمشق',['حلب','حمص','اللاذقية']],['ما عاصمة مصر؟','القاهرة',['الجيزة','الإسكندرية','الأقصر']],['من أين يأتي المطر؟','من الغيوم',['من البحر مباشرة','من الشمس','من الجبال']],['كم سنتيمترًا في المتر؟','100',['10','50','1000']]];const[q,a,w]=pick(facts);return mcq('أطفال 🎈',q,a,w)},2);
+    add(()=>{const facts=[['ما أقرب كوكب إلى الشمس؟','عطارد',['الزهرة','المريخ','الأرض']],['ما الغاز الذي نتنفسه؟','الأكسجين',['الهيدروجين','الهيليوم','الدخان']],['كم دقيقة في الساعة؟','60',['30','90','100']],['كم يومًا في الأسبوع؟','7',['5','6','10']],['ما عاصمة سوريا؟','دمشق',['حلب','حمص','اللاذقية']],['ما عاصمة مصر؟','القاهرة',['الجيزة','الإسكندرية','الأقصر']],['من أين يأتي المطر؟','من الغيوم',['من البحر مباشرة','من الشمس','من الجبال']],['كم سنتيمترًا في المتر؟','100',['10','50','1000']]];const[q,a,w]=pick(facts);return mcq('العقول الصغيرة',q,a,w)},2);
   }
   const total=gens.reduce((s,g)=>s+g[1],0);let r=Math.random()*total;
   for(const[fn,w]of gens){r-=w;if(r<=0)return fn()}
