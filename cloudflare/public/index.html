@@ -703,11 +703,30 @@ button>*{pointer-events:none}
 .pchip .teambadge{font-size:10px;padding:1px 6px}
 .roomtiny{text-align:center;font-size:11px;color:var(--muted);opacity:.75;margin:8px 0 2px;letter-spacing:1px}
 .teamscore.compact{font-size:12.5px;margin:0 0 8px}
+
+/* إصلاحات: دردشة مصغرة أثناء اللعب، تشجيع أكبر، حيوان أكبر، زر ابدأ بارز */
+.kidscheer{font-size:40px;line-height:1.35;font-weight:800;margin:18px 0 14px;padding:20px 12px;border-radius:26px;background:linear-gradient(150deg,rgba(246,196,83,.28),rgba(244,114,182,.22),rgba(56,189,248,.20));border:2px solid rgba(246,196,83,.65);box-shadow:0 16px 40px rgba(0,0,0,.35);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.kidsmode .big{font-size:26px;line-height:1.45}
+.kidsmode .qemoji{display:inline-block;font-size:68px;line-height:1.1;vertical-align:middle;margin:2px 4px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.kidsmode .qemoji.many{font-size:42px;margin:1px 2px}
+.chatmini{display:flex;gap:8px;margin-top:12px}
+.chatmini button{width:auto;flex:1;min-height:44px;padding:8px 14px;font-size:14px;border-radius:999px}
+.chatmini .micmini{flex:none;width:52px;padding:8px 0}
+.chatbox.compact{margin-top:10px;padding-top:8px}
+.chatbox.compact h3{font-size:15px;margin:2px 0 6px}
+.chatbox.compact .chatmsgs{max-height:104px;margin:6px 0}
+.chatbox.compact .quickchat button{min-height:32px;padding:4px 10px;font-size:12.5px}
+.chatbox.compact .micbtn{min-height:44px;padding:8px 12px;font-size:14px}
+.startbtn{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));z-index:55;min-height:60px;font-size:18px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+@media(min-width:900px){.startbtn{bottom:104px}}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
 let token=localStorage.getItem('s30token')||'',me=null,items=[],owned=[],inventory={},countries=[],modesList=[],roomCode=localStorage.getItem('s30room')||'',room=null,poll=null,orderSel=[],pickSel=[],section='play';
 let lastRoomSig='',roomSeq=0,lastQScrollKey='',serverOffset=0,pendingAns=null,pendingBuzz=false,pendingPicks=false,optimisticBid=null;
+let chatOpen=false,needLobbyScroll=false;
+function kidsQHTML(t){const e=esc(t);const n=(e.match(/\p{Extended_Pictographic}/gu)||[]).length;return e.replace(/(\p{Extended_Pictographic}(?:\uFE0F)?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F)?)*)/gu,'<span class="qemoji'+(n>2?' many':'')+'">$1</span>')}
+function toggleChat(){chatOpen=!chatOpen;if(room)renderRoom(true)}
 function qKey(st){if(!st)return'';const q=st.question||{};return [st.mode,st.modeIndex,st.round,st.deadline,q.q||'',q.visual?JSON.stringify(q.visual):'',st.phase==='pickcat'?'pickcat':''].join('|')}
 function updateTimers(){if(!room||!room.state||!room.state.deadline)return;const left=Math.max(0,Math.ceil((room.state.deadline-(Date.now()+serverOffset))/1000));
  document.querySelectorAll('[data-ttext]').forEach(e=>{e.textContent=left+' ثوانٍ'+(e.dataset.ttext==='know'?' • 3 أخطاء وتخرج':'')});
@@ -1160,7 +1179,7 @@ function setDiff(d){soloDiff=d;localStorage.setItem('s30diff',d);home()}
 async function kidsRoom(age){try{const j=await api('solo',{difficulty:'easy',modes:['kids'],kidsAge:age});enterRoom(j.code)}catch(e){alert(e.message)}}
 async function soloRoom(){try{const j=await api('solo',{difficulty:soloDiff});enterRoom(j.code)}catch(e){alert(e.message)}}
 async function joinRoom(){try{const j=await api('joinroom',{code:$('code').value.trim()});enterRoom(j.code)}catch(e){alert(e.message)}}
-function enterRoom(code){roomCode=code;localStorage.setItem('s30room',code);setSection('play');lastRoomSig='';pendingAns=null;pendingBuzz=false;pendingPicks=false;orderSel=[];pickSel=[];clearTimeout(poll);loadRoom()}
+function enterRoom(code){chatOpen=false;needLobbyScroll=true;window.scrollTo({top:0,left:0,behavior:'instant'});roomCode=code;localStorage.setItem('s30room',code);setSection('play');lastRoomSig='';pendingAns=null;pendingBuzz=false;pendingPicks=false;orderSel=[];pickSel=[];clearTimeout(poll);loadRoom()}
 async function loadRoom(){const seq=++roomSeq;try{const j=await api('room?code='+roomCode);if(seq!==roomSeq)return;
  if(optimisticBid&&Date.now()<optimisticBid.until&&j.state.mode==='auction'&&!j.state.auctionPicking&&j.state.currentBid<optimisticBid.amount){j.state.currentBid=optimisticBid.amount;j.state.bidder=me.id}
  room=j;serverOffset=j.serverNow-Date.now();handleSignals(j.state.signals);if(voiceOn)connectVoicePeers();renderRoom();
@@ -1180,9 +1199,10 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
  if(st.teamMode)h+=`<div class="teamscore ${playing?'compact':''}"><div class="t0">🔵 فريق 1: ${st.teamScores?st.teamScores[0]:0}</div><div class="t1">🔴 فريق 2: ${st.teamScores?st.teamScores[1]:0}</div></div>`;
  if(st.phase==='lobby'){
    h+=st.solo?`<p class="muted">🤖 مباراة فردية ضد الكمبيوتر • الصعوبة: <b>${{easy:'سهل 🌱',medium:'متوسط ⚡',hard:'صعب 🔥',pro:'محترف 👑'}[st.difficulty]||st.difficulty}</b> • اختر الأطوار وابدأ متى شئت.</p>`:`<p class="muted">شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
-   if(st.host===me.id){h+='<h3>'+ic('dice')+' اختر الأطوار</h3><div class="modes">'+modesList.map(([m,n])=>`<div class="mode ${st.modes.includes(m)?'on':''}" onclick="toggleMode('${m}')">${modeIcon(m)}${n}</div>`).join('')+'</div>';
+   if(st.host===me.id){h+=`<button class="gold startbtn" id="startbtn" ${ps.length<2?'disabled':''} onclick="startMatch()">${ic('play','#3a2700')} ${st.solo?'ابدأ ضد الكمبيوتر 🤖':'ابدأ المباراة ('+ps.length+'/4)'}</button>`;
+   h+='<h3>'+ic('dice')+' اختر الأطوار</h3><div class="modes">'+modesList.map(([m,n])=>`<div class="mode ${st.modes.includes(m)?'on':''}" onclick="toggleMode('${m}')">${modeIcon(m)}${n}</div>`).join('')+'</div>';
    if(st.modes.includes('kids'))h+='<h3>'+ic('balloon','#f472b6')+' عمر الأطفال</h3><div class="kidsages">'+['5-7','8-10','11-12'].map(a=>`<button class="${(st.kidsAge||'8-10')===a?'gold':'alt'}" onclick="setKidsAge('${a}')">${a} سنة</button>`).join('')+'</div>';
-   h+=`<button class="gold" ${ps.length<2?'disabled':''} onclick="startMatch()">${ic('play','#3a2700')} ${st.solo?'ابدأ ضد الكمبيوتر 🤖':'ابدأ المباراة ('+ps.length+'/4)'}</button>`}
+   }
    else h+='<p class="muted">'+ic('hourglass')+' بانتظار المضيف ليبدأ…</p>';
  }else if(st.phase==='finished'){
    const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} ${st.teamMode?(st.winnerTeam===null?'تعادل الفريقين!':'الفريق الفائز: فريق '+(st.winnerTeam+1)):'الفائز: '+esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حسابك.${st.soloBonus?' مكافأة الصعوبة +'+st.soloBonus+' ⭐':''}${st.boostUsed&&st.boostUsed[me.id]?' • مضاعفة x2 انطبقت 🔥':''}</p>`;
@@ -1219,18 +1239,18 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
      else if(st.buzz===me.id)h+=q.options.map((o,i)=>`<button class="opt ${pendingAns&&pendingAns.choice===i?'sel':''}" ${pendingAns?'disabled':''} onclick="answer(${i},this)" ${st.help&&st.help.removed&&st.help.removed.includes(i)?'disabled':''}><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
      else h+='<p class="muted">'+(st.solo?'🤖 الكمبيوتر كبس الجرس قبلك…':'سبقك لاعب آخر إلى الجرس…')+'</p>';
    }else{
-     h+=`${q.visual&&(q.visual.kind==='flag'||q.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div>`}${questionVisualHTML(q)}<div class="big">${esc(q.q)}</div>`;
+     h+=`${q.visual&&(q.visual.kind==='flag'||q.visual.kind==='landmark')?'':`<div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div>`}${questionVisualHTML(q)}<div class="big">${st.mode==='kids'?kidsQHTML(q.q):esc(q.q)}</div>`;
      const myAns=st.answers&&st.answers[me.id],myChoice=pendingAns?pendingAns.choice:(myAns?myAns.choice:undefined);
      h+=(q.options||[]).map((o,i)=>`<button class="opt ${myChoice===i?'sel':''}" ${myChoice!==undefined?'disabled':''} onclick="answer(${i},this)" ${st.help&&st.help.removed&&st.help.removed.includes(i)?'disabled':''}><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]||'#555'}">${['أ','ب','ج','د'][i]||'•'}</span>${esc(o)}</button>`).join('');
      if(myChoice!==undefined)h+='<p style="text-align:center"><b>تم تسجيل إجابتك ✓ بانتظار البقية…</b></p>';
    }
  }
  if(st.solo&&st.phase==='question'&&!['auction','order','kids'].includes(st.mode))h+=helpBarHTML('room');
- h+=chatHTML(st);
+ h+=chatHTML(st,playing);
  h+='<button class="alt" onclick="leaveRoom()">'+ic('door')+' مغادرة الغرفة</button>'+(playing?`<div class="roomtiny">رمز الغرفة ${room.code}</div>`:'')+'</div>';
  const chatVal=$('chatinput')?$('chatinput').value:'';const chatFocus=document.activeElement&&document.activeElement.id==='chatinput';
  $('app').innerHTML=h;updateTimers();chatSig='';updateChatDOM(true);
- const qk=st.phase==='question'?room.code+'|'+st.modeIndex+'|'+st.mode+'|'+st.round:'';if(qk&&qk!==lastQScrollKey){lastQScrollKey=qk;window.scrollTo({top:0,left:0,behavior:'instant'})}if(st.phase==='lobby')lastQScrollKey='';
+ const qk=(st.phase==='question'||st.phase==='reveal')?room.code+'|'+st.modeIndex+'|'+st.mode+'|'+st.round+'|'+st.phase:'';if(qk&&qk!==lastQScrollKey){lastQScrollKey=qk;window.scrollTo({top:0,left:0,behavior:'instant'})}if(st.phase==='lobby'){lastQScrollKey='';if(needLobbyScroll){needLobbyScroll=false;window.scrollTo({top:0,left:0,behavior:'instant'});const sb=$('startbtn');if(sb&&sb.getBoundingClientRect().bottom>innerHeight)sb.scrollIntoView({block:'center',behavior:'instant'})}}
  if(chatVal&&$('chatinput')){$('chatinput').value=chatVal;if(chatFocus)$('chatinput').focus()}
 }
 async function toggleMode(m){let modes=[...room.state.modes];modes=modes.includes(m)?modes.filter(x=>x!==m):[...modes,m];await api('setmodes',{code:roomCode,modes});loadRoom()}
@@ -1416,8 +1436,9 @@ let voiceOn=false,voiceStream=null,peers={},seenSignals=new Set(),chatSig='';
 async function sendChat(text){const inp=$('chatinput');const t=(text||(inp?inp.value:'')).trim();if(!t)return;
  if(inp)inp.value='';
  try{const j=await api('chat',{code:roomCode,text:t});if(room){room.state.chat=j.chat;updateChatDOM(true)}}catch(e){alert(e.message)}}
-function chatHTML(st){const msgs=st.chat||[];
- return `<div class="chatbox"><h3>💬 دردشة الغرفة</h3>
+function chatHTML(st,playing){const msgs=st.chat||[];
+ if(playing&&!chatOpen)return `<div class="chatmini"><button class="alt" onclick="toggleChat()">💬 دردشة الغرفة${msgs.length?' ('+msgs.length+')':''}</button><button class="alt micmini ${voiceOn?'micbtn on':''}" onclick="toggleVoice()" title="المايك">${voiceOn?'🎙️':'🎤'}</button></div>`;
+ return `<div class="chatbox${playing?' compact':''}"><h3>💬 دردشة الغرفة${playing?' <button class="alt" style="width:auto;min-height:32px;padding:3px 12px;font-size:12.5px;border-radius:999px" onclick="toggleChat()">تصغير ▾</button>':''}</h3>
  <div class="quickchat">${[...['أهلًا! 👋','أحسنت! 👏','قربت! 🔥','حظ أوفر 🍀','يلا نبدأ! 🚀','😂'],...(owned.includes('sticker-pack')||me.dev?['🦁👑','🐉🔥','🦅💨','🏆✨','🧠⚡','😎🎯']:[])].map(q=>`<button class="alt" onclick="sendChat('${q}')">${q}</button>`).join('')}</div>
  <div class="chatmsgs" id="chatmsgs">${msgs.map(m=>`<div class="chatmsg ${m.from===me.id?'mine':''}"><b ${m.color?`style="color:${m.color}"`:''}>${esc(m.name)}</b>${esc(m.text)}</div>`).join('')||'<p class="muted">لسا ما في رسائل، سلّم على رفقاتك 👋</p>'}</div>
  <div class="row"><input id="chatinput" maxlength="160" placeholder="اكتب رسالة…" aria-label="رسالة دردشة" onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">إرسال</button></div>
