@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>سباق الثلاثين ثانية – أونلاين</title>
+<title>MindRace – سباق العقول</title>
 <style>
 :root{--bg:#101216;--card:#1d2027;--card2:#262a33;--ink:#f5f7fa;--muted:#9aa3b2;--accent:#22c55e;--accent2:#f5b301;--gold:#ffc531;--line:#323743;--danger:#ff4d5e;--blue:#2f8cff}
 *{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -127,8 +127,398 @@ button:disabled{opacity:.45;box-shadow:none}.row{display:flex;gap:8px}.row>*{fle
 @keyframes bidpop{0%{transform:scale(1.35)}100%{transform:scale(1)}}
 .bidbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.bidbtns button{font-size:20px;padding:18px 6px}.bidbtns button:active{transform:scale(.94)}
 .passbadge{background:#3d1620;color:#ff8b96;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:900}
+
+.banner h2 .icn{fill:#0b57d0;width:28px;height:28px}
+.item button{font-size:14px;padding-inline:8px;gap:6px;white-space:nowrap}
+.mode{gap:8px}.mode small{margin-inline-start:auto;text-align:left}
+.hearts{white-space:nowrap;flex:none}
+.score .who{flex:1}
+.bgsw{align-items:center;justify-content:center;text-align:center;padding:8px}
+button.alt{font-size:15px}
 @media(min-width:700px){.wrap{padding-top:24px}.shop{grid-template-columns:repeat(3,1fr)}.modes{grid-template-columns:repeat(3,1fr)}}
-</style></head><body><div class="wrap" id="app"></div>
+
+/* ===== Material-inspired professional design system (original) ===== */
+:root{
+ --bg:#f8f9fa;--surface:#fff;--surface2:#f0f4f9;--surface3:#e9eef6;
+ --card:#fff;--card2:#f0f4f9;--ink:#1f1f1f;--muted:#5f6368;
+ --primary:#0b57d0;--primary-dark:#0842a0;--primary-container:#d3e3fd;
+ --accent:#146c2e;--accent-container:#c4eed0;--accent2:#b06000;--gold:#f9ab00;
+ --line:#dadce0;--outline:#c4c7c5;--danger:#b3261e;--danger-container:#f9dedc;
+ --blue:#0b57d0;--radius-s:12px;--radius-m:16px;--radius-l:24px;--radius-xl:28px;
+ --shadow-1:0 1px 2px rgba(60,64,67,.18),0 1px 3px 1px rgba(60,64,67,.10);
+ --shadow-2:0 1px 2px rgba(60,64,67,.20),0 2px 6px 2px rgba(60,64,67,.12);
+ --shadow-3:0 4px 8px 3px rgba(60,64,67,.12),0 1px 3px rgba(60,64,67,.20);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{background:radial-gradient(560px 300px at 92% -4%,rgba(66,133,244,.14),transparent 62%),radial-gradient(520px 300px at 2% 104%,rgba(52,168,83,.12),transparent 62%),radial-gradient(420px 240px at 55% 45%,rgba(251,188,4,.08),transparent 65%)}
+*{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Tahoma,Arial,sans-serif;letter-spacing:0}
+.wrap{max-width:680px;padding:16px 16px 120px}
+::selection{background:var(--primary-container)}
+:focus-visible{outline:3px solid rgba(11,87,208,.45);outline-offset:2px}
+h2,h3{letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);padding:20px;margin:16px 0;box-shadow:var(--shadow-1)}
+.card h3{margin:0 0 16px;font-size:19px;font-weight:700;color:var(--ink)}
+.card h3 .icn{width:24px;height:24px}
+.muted{color:var(--muted);font-size:14px;line-height:1.65}
+.big{font-size:24px;font-weight:700;line-height:1.45;color:var(--ink)}
+/* top app bar */
+.topbar{top:12px;gap:8px;margin:0 0 16px;padding:8px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.gearbtn{width:48px;height:48px;background:var(--surface2);border:0;color:#444746;box-shadow:none}
+.gearbtn svg{fill:#444746;width:24px;height:24px}
+.profilepill{background:transparent;border:0;box-shadow:none;padding:2px 4px 2px 8px;border-radius:999px;color:var(--ink);min-height:52px}
+.profilepill:active{background:var(--surface2)}
+.profilepill .avatar{width:48px;height:48px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--primary-container)}
+.profilepill .nm{font-size:15px;font-weight:700;color:var(--ink)}
+.profilepill .lvlnum{background:var(--primary-container);color:var(--primary-dark);font-size:11px;padding:1px 8px}
+.profilepill .lvlbar{height:6px;background:#e1e5ea}
+.profilepill .lvlbar>div{background:linear-gradient(90deg,#4285f4,#34a853)}
+.profilepill .lvlpct{color:var(--primary);font-size:11px}
+.plusbtn{width:36px;height:36px;background:var(--primary);border:0;box-shadow:var(--shadow-1)}
+.plusbtn svg{fill:#fff}
+.curchips{gap:8px}
+.curchip{background:var(--surface2);border:0;color:var(--ink);box-shadow:none;padding:7px 8px 7px 14px;font-size:15px;font-weight:700;min-height:44px}
+.curchip .plusmini{width:26px;height:26px;background:var(--accent)}
+.curchip .plusmini svg{fill:#fff}
+@media(max-width:520px){.curchips{width:100%}.curchip{flex:1;justify-content:center}.wrap{padding-inline:12px}.card{padding:16px;border-radius:24px}}
+/* hero / banner */
+.hero{color:var(--ink);padding:32px 8px 8px}
+.hero .big{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:16px}
+.hero .herologo{width:88px;height:88px;border-radius:28px;background:linear-gradient(145deg,#4285f4,#34a853);box-shadow:var(--shadow-3)}
+.banner{border:0;border-radius:var(--radius-xl);padding:24px 20px;margin:16px 0;color:var(--ink);background:linear-gradient(125deg,#d3e3fd 0%,#c4eed0 58%,#fef7e0 100%);box-shadow:var(--shadow-1)}
+.banner::after{background:radial-gradient(circle,rgba(255,255,255,.75),transparent 65%)}
+.banner h2{font-size:27px;font-weight:700}
+.banner p{color:#3c4043;font-weight:500}
+.banner .row input{background:rgba(255,255,255,.92)}
+/* fields */
+input,select{min-height:56px;padding:14px 16px;border-radius:var(--radius-m);border:1.5px solid var(--outline);margin:8px 0;background:#fff;color:var(--ink);font-size:16px;transition:border-color .18s,box-shadow .18s}
+input::placeholder{color:#80868b}
+input:hover,select:hover{border-color:#9aa0a6}
+input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(11,87,208,.16)}
+label.muted{display:block;margin:16px 0 4px;font-weight:600;color:#3c4043}
+/* buttons: filled / tonal / outlined hierarchy */
+button{position:relative;overflow:hidden;min-height:52px;border-radius:999px;padding:13px 22px;margin:8px 0;background:var(--primary);color:#fff;font-size:16px;font-weight:700;box-shadow:var(--shadow-1);transition:background .18s,box-shadow .18s,transform .12s}
+button:hover{box-shadow:var(--shadow-2);filter:none}
+button:active{transform:scale(.985);box-shadow:var(--shadow-1)}
+button::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(255,255,255,.45) 0,transparent 62%);opacity:0;transform:scale(.4);transition:opacity .35s,transform .35s;pointer-events:none}
+button:active::after{opacity:1;transform:scale(1.6);transition:none}
+button.alt{background:var(--surface2);color:var(--primary-dark);border:0;box-shadow:none}
+button.alt:hover{background:var(--surface3);box-shadow:none}
+button.gold{background:#f9ab00;color:#3c2e00;box-shadow:var(--shadow-1)}
+button.blue{background:var(--primary);box-shadow:var(--shadow-1)}
+button:disabled{background:#e1e5ea!important;color:#80868b!important;box-shadow:none!important;cursor:not-allowed;transform:none}
+button:disabled svg{fill:#80868b!important}
+.row{gap:10px}.row input{margin:8px 0}
+/* bottom navigation (Material navigation bar) */
+.nav{background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:8px 10px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -1px 8px rgba(60,64,67,.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav button{min-height:56px;color:#444746;font-size:12px;font-weight:600;border-radius:999px;padding:4px 2px;box-shadow:none;background:transparent}
+.nav button svg{fill:#444746;width:24px;height:24px}
+.nav button:hover{box-shadow:none;background:var(--surface2)}
+.nav .navic{width:56px;height:32px;border-radius:999px;transition:background .2s}
+.nav button.on{color:var(--primary-dark);font-weight:700}
+.nav button.on .navic{background:var(--primary-container);color:var(--primary-dark);box-shadow:none}
+.nav button.on svg{fill:var(--primary-dark)}
+.nav .navava{width:32px;height:32px;box-shadow:0 0 0 2px var(--primary-container)}
+/* icon chips */
+.icwrap{width:48px;height:48px;border-radius:16px;box-shadow:none}
+.icwrap svg{width:26px;height:26px}
+/* modes & choices */
+.modes{gap:12px;margin:12px 0}
+.mode{min-height:64px;background:var(--surface2);border:2px solid transparent;border-radius:20px;padding:12px;font-weight:700;color:var(--ink);transition:background .18s,border-color .18s,transform .12s}
+.mode:hover{background:var(--surface3)}
+.mode:active{transform:scale(.98)}
+.mode.on{border-color:var(--primary);background:var(--primary-container);color:var(--primary-dark)}
+.mode small{font-weight:600}
+.opt{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:20px;min-height:64px;padding:14px 16px;font-size:17px;font-weight:600;box-shadow:none;justify-content:flex-start;text-align:right}
+.opt:hover{border-color:var(--outline);background:var(--surface2);box-shadow:none}
+.opt.sel{border-color:var(--primary);background:var(--primary-container);color:var(--primary-dark)}
+.opt.correct{border-color:#146c2e;background:var(--accent-container);color:#0d652d}
+.opt.wrong{border-color:var(--danger);background:var(--danger-container);color:#8c1d18}
+.letter{width:36px;height:36px;border-radius:12px;font-size:16px;flex:none}
+.catbtn{gap:12px}
+/* players / lists */
+.score{background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px 14px;margin:8px 0;font-weight:600;min-height:64px}
+.score .pts{background:var(--surface2);border:0;color:var(--ink);padding:6px 14px}
+.score.turn{border-color:var(--primary);background:#f0f6ff;box-shadow:0 0 0 1px var(--primary)}
+.roomcode{color:var(--muted)}
+.roomcode b{font-size:46px;letter-spacing:8px;color:var(--primary-dark);background:var(--primary-container);border-radius:20px;padding:4px 12px;margin:8px auto 4px;max-width:280px}
+.thintimer{height:6px;background:#e1e5ea;margin:12px 0 8px}
+.thintimer>div{background:linear-gradient(90deg,#34a853,#fbbc04)}
+.thintimer.low>div{background:var(--danger)}
+.turnbanner{font-size:19px;font-weight:700;color:var(--primary-dark);background:#f0f6ff;border-radius:999px;padding:8px 16px;margin:12px auto;max-width:420px}
+.flashok{color:#146c2e}.flashbad{color:var(--danger)}
+.hearts{font-size:14px}
+.passbadge{background:var(--danger-container);color:#8c1d18}
+/* auction & bell */
+.bidnum{color:var(--accent2);font-size:72px}
+.bidwho{color:#3c4043}
+.bidbtns{gap:10px}.bidbtns button{min-height:72px;border-radius:20px;font-size:21px}
+.bellbtn{min-height:128px;border-radius:28px;background:linear-gradient(145deg,#fbbc04,#f29900);color:#3c2e00;box-shadow:var(--shadow-2)}
+.bellbtn svg{fill:#3c2e00}
+/* shop */
+.shop{gap:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 12px;box-shadow:none;transition:box-shadow .18s,transform .12s}
+.item:hover{box-shadow:var(--shadow-2)}
+.item .avatar{width:112px;height:112px}
+.item .icon .icwrap{width:80px;height:80px;border-radius:24px}
+.item b{font-size:16px;margin:10px 0 4px;line-height:1.4}
+.rarity{background:var(--accent-container);color:#0d652d;padding:3px 10px}
+.price{color:var(--ink);margin:10px 0;font-size:15px}
+.item button{min-height:48px;padding:10px 12px;font-size:15px;margin:6px 0}
+.payrow{gap:8px;margin-top:16px}
+.pay{background:var(--surface2);color:#3c4043;border:0;padding:7px 14px}
+/* profile */
+.avatar{background:var(--primary-container);color:var(--primary-dark)}
+.avatar.big{width:176px;height:176px;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--primary-container),var(--shadow-3)}
+.pname{font-size:24px;font-weight:700}
+.ptitle{color:var(--muted);font-weight:600}
+.badge{background:#fef7e0;color:#7a4d00;border:1px solid #f9ab00}
+.lvlbar{height:8px;background:#e1e5ea;margin-top:14px}
+.lvlbar>div{background:linear-gradient(90deg,#4285f4,#34a853)}
+.stats{gap:10px;margin-top:18px}
+.stat{background:var(--surface2);border:0;border-radius:20px;padding:14px 4px}
+.stat .v{font-size:18px;font-weight:700}
+.stat .k{color:var(--muted)}
+@media(max-width:380px){.stats{grid-template-columns:repeat(2,1fr)}.item .avatar{width:96px;height:96px}.hero .big{font-size:30px}.banner h2{font-size:24px}}
+/* settings */
+.setrow{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:10px 0;min-height:72px}
+.setrow b{font-weight:700}
+.setrow .muted{display:block;margin-top:2px}
+.switch{width:52px;height:32px;background:#c4c7c5;padding:4px;min-height:32px}
+.switch i{width:24px;height:24px;box-shadow:var(--shadow-1)}
+.switch.on{background:var(--primary)}
+.bgs{gap:10px}
+.bgsw{height:72px;border-radius:20px;border:3px solid var(--line);color:#3c4043;text-shadow:none;box-shadow:none}
+.bgsw.on{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-container)}
+.medal{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+/* empty / loading / page motion */
+.empty{text-align:center;padding:28px 16px;color:var(--muted)}
+.empty .icwrap{margin:0 auto 12px;background:var(--surface2)}
+.skeleton{border-radius:20px;background:linear-gradient(100deg,#e9eef6 40%,#f8f9fa 50%,#e9eef6 60%);background-size:200% 100%;animation:shimmer 1.3s infinite;min-height:72px;margin:10px 0}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page-in{animation:pageIn .28s ease both}
+@media(prefers-reduced-motion:reduce){.page-in,.skeleton{animation:none}html{scroll-behavior:auto}button,.mode,.item{transition:none}}
+@media(min-width:700px){.wrap{padding-top:24px}.shop{grid-template-columns:repeat(3,1fr)}.modes{grid-template-columns:repeat(3,1fr)}.card{padding:24px}}
+
+
+/* ===== Premium dark design system — calm type, rich depth, glass highlights ===== */
+:root{
+ --bg:#0a0f1e;--surface:#151c2e;--surface2:#1b2438;--surface3:#232f47;
+ --card:#151c2e;--card2:#1b2438;--ink:#eef2f8;--muted:#a7b2c5;
+ --primary:#8ab4f8;--primary-dark:#c7dbff;--primary-container:#24365e;
+ --accent:#81c995;--accent-container:#173d2a;--accent2:#f6c453;--gold:#f6c453;
+ --line:rgba(196,212,240,.13);--outline:rgba(196,212,240,.28);
+ --danger:#f28b82;--danger-container:#4a2326;--blue:#8ab4f8;
+ --radius-s:12px;--radius-m:16px;--radius-l:22px;--radius-xl:26px;
+ --shadow-1:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.055);
+ --shadow-2:0 16px 42px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07);
+ --shadow-3:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.09);
+}
+html{color-scheme:dark;background:#0a0f1e}
+body{background:linear-gradient(165deg,#0d1428 0%,#0a0f1e 48%,#0b1220 100%);color:var(--ink);font-size:15.5px;font-weight:400;line-height:1.7}
+body::before{z-index:0;background:
+ radial-gradient(620px 340px at 88% -6%,rgba(79,124,255,.24),transparent 64%),
+ radial-gradient(560px 330px at 0% 108%,rgba(20,184,166,.15),transparent 64%),
+ radial-gradient(430px 250px at 52% 38%,rgba(168,85,247,.09),transparent 68%),
+ radial-gradient(rgba(255,255,255,.028) 1px,transparent 1.2px);
+ background-size:auto,auto,auto,26px 26px}
+.wrap{z-index:1;max-width:680px;padding:14px 14px 118px}
+*{font-family:'Noto Sans Arabic','IBM Plex Sans Arabic','Segoe UI',system-ui,-apple-system,Roboto,Tahoma,Arial,sans-serif;letter-spacing:0}
+b,strong{font-weight:550}
+h2,h3{font-weight:600;letter-spacing:0;line-height:1.4}
+::selection{background:rgba(138,180,248,.35);color:#fff}
+:focus-visible{outline:2px solid rgba(138,180,248,.85);outline-offset:3px}
+.card{background:linear-gradient(155deg,rgba(35,47,71,.94),rgba(21,28,46,.97) 58%,rgba(17,23,39,.98));border:1px solid var(--line);border-radius:var(--radius-xl);padding:18px;margin:14px 0;box-shadow:var(--shadow-1);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25)}
+.card h3{margin:0 0 14px;font-size:16.5px;font-weight:600;color:var(--ink)}
+.card h3 .icn{width:22px;height:22px}
+.muted{color:var(--muted);font-size:13.5px;line-height:1.7}
+.big{font-size:20px;font-weight:550;line-height:1.55;color:var(--ink)}
+/* floating glass app bar */
+.topbar{top:10px;gap:8px;margin:0 0 14px;padding:8px;background:linear-gradient(150deg,rgba(38,51,77,.82),rgba(20,27,45,.86));border:1px solid rgba(199,219,255,.16);border-radius:26px;box-shadow:var(--shadow-2);backdrop-filter:blur(20px) saturate(1.45);-webkit-backdrop-filter:blur(20px) saturate(1.45)}
+.gearbtn{width:46px;height:46px;min-height:46px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.07);color:#d7e1f2;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.gearbtn svg{fill:#d7e1f2;width:22px;height:22px}
+.gearbtn:hover{background:rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
+.profilepill{background:transparent;border:0;box-shadow:none;padding:2px 4px 2px 8px;color:var(--ink);min-height:50px}
+.profilepill:hover{box-shadow:none;background:rgba(255,255,255,.045)}
+.profilepill:active{background:rgba(255,255,255,.08)}
+.profilepill .avatar{width:46px;height:46px;box-shadow:0 0 0 2px rgba(13,20,40,.95),0 0 0 3.5px rgba(246,196,83,.72),0 8px 20px rgba(0,0,0,.35)}
+.profilepill .nm{font-size:14px;font-weight:600;color:var(--ink);line-height:1.45}
+.profilepill .lvlnum{background:rgba(246,196,83,.17);color:#ffd978;font-size:11px;font-weight:650;padding:1px 8px}
+.profilepill .lvlbar{height:5px;background:rgba(255,255,255,.11)}
+.profilepill .lvlbar>div{background:linear-gradient(90deg,#f6c453,#ffb86b)}
+.profilepill .lvlpct{color:#ffd978;font-size:11px;font-weight:600}
+.plusbtn{width:34px;height:34px;background:linear-gradient(145deg,#6ea8ff,#7c6cff);border:0;box-shadow:0 8px 20px rgba(91,124,255,.36),inset 0 1px 0 rgba(255,255,255,.35)}
+.plusbtn svg{fill:#fff}
+.curchips{gap:8px}
+.curchip{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.075);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);padding:6px 7px 6px 13px;font-size:14px;font-weight:600;min-height:42px}
+.curchip:hover{background:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.curchip .plusmini{width:25px;height:25px;background:linear-gradient(145deg,#34d399,#15976b);box-shadow:0 5px 14px rgba(34,197,94,.30)}
+.curchip .plusmini svg{fill:#fff}
+@media(max-width:520px){.curchips{width:100%}.curchip{flex:1;justify-content:center}.wrap{padding-inline:12px}.card{padding:16px;border-radius:24px}}
+/* hero and signature banner */
+.hero{color:var(--ink);padding:34px 8px 10px}
+.hero .big{font-size:27px;font-weight:600;line-height:1.4;letter-spacing:0}
+.hero p{color:var(--muted);font-size:14.5px;line-height:1.75}
+.hero .herologo{width:82px;height:82px;border-radius:26px;background:linear-gradient(145deg,#4f7cff,#7c5cff 55%,#14b8a6);box-shadow:0 22px 48px rgba(79,124,255,.34),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -14px 28px rgba(0,0,0,.18)}
+.hero .herologo svg{width:44px;height:44px;fill:#fff}
+.banner{isolation:isolate;border:1px solid rgba(168,199,250,.24);border-radius:28px;padding:22px 19px;margin:14px 0;color:#fff;background:
+ radial-gradient(340px 190px at 92% -20%,rgba(246,196,83,.34),transparent 62%),
+ radial-gradient(360px 220px at 0% 118%,rgba(20,184,166,.34),transparent 64%),
+ linear-gradient(125deg,#1d3f7d 0%,#263a78 42%,#4b347d 72%,#0f5f5a 100%);
+ box-shadow:0 22px 50px rgba(5,10,28,.48),inset 0 1px 0 rgba(255,255,255,.18)}
+.banner::before{content:'';position:absolute;z-index:0;width:250px;height:250px;border-radius:50%;inset-inline-end:-92px;top:-128px;border:1px solid rgba(255,255,255,.20);box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 62px rgba(255,255,255,.022);pointer-events:none}
+.banner::after{background:radial-gradient(circle,rgba(255,255,255,.24),transparent 66%)}
+.banner h2{font-size:22px;font-weight:600;line-height:1.45;text-shadow:0 2px 18px rgba(0,0,0,.22)}
+.banner h2 .icn{fill:#ffd978;width:25px;height:25px;filter:drop-shadow(0 3px 8px rgba(246,196,83,.35))}
+.banner p{color:rgba(238,244,255,.86);font-size:14px;font-weight:400;line-height:1.75}
+.banner .row input{background:rgba(8,13,28,.48);border-color:rgba(255,255,255,.20);color:#fff;backdrop-filter:blur(10px)}
+.banner .row input::placeholder{color:rgba(226,235,250,.66)}
+/* fields */
+input,select{min-height:54px;padding:13px 15px;border-radius:16px;border:1px solid var(--outline);margin:7px 0;background:rgba(10,15,30,.58);color:var(--ink);font-size:15.5px;font-weight:400;box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:border-color .18s,box-shadow .18s,background .18s}
+input::placeholder{color:#7f8ba0}
+input:hover,select:hover{border-color:rgba(199,219,255,.42)}
+input:focus,select:focus{border-color:#8ab4f8;background:rgba(13,20,40,.78);box-shadow:0 0 0 3px rgba(138,180,248,.18)}
+select option{background:#151c2e;color:var(--ink)}
+label.muted{margin:14px 0 3px;font-weight:550;color:#c3cede}
+/* refined buttons */
+button{min-height:50px;border-radius:999px;padding:12px 20px;margin:7px 0;background:linear-gradient(145deg,#5b8cff,#6d63e8);color:#fff;font-size:15px;font-weight:550;line-height:1.5;box-shadow:0 12px 28px rgba(79,112,255,.28),inset 0 1px 0 rgba(255,255,255,.28);transition:background .18s,box-shadow .18s,transform .12s,filter .18s}
+button:hover{box-shadow:0 15px 34px rgba(79,112,255,.34),inset 0 1px 0 rgba(255,255,255,.30);filter:brightness(1.045)}
+button:active{transform:scale(.985);box-shadow:0 7px 18px rgba(79,112,255,.25),inset 0 1px 0 rgba(255,255,255,.22)}
+button.alt{background:rgba(255,255,255,.07);color:#c7dbff;border:1px solid rgba(199,219,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.055)}
+button.alt:hover{background:rgba(138,180,248,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+button.gold{background:linear-gradient(145deg,#ffd166,#f2a93b);color:#3b2a05;box-shadow:0 13px 30px rgba(242,169,59,.28),inset 0 1px 0 rgba(255,255,255,.48)}
+button.blue{background:linear-gradient(145deg,#4f8cff,#356fe0);box-shadow:0 12px 28px rgba(63,126,255,.30),inset 0 1px 0 rgba(255,255,255,.28)}
+button:disabled{background:rgba(255,255,255,.075)!important;color:#77839a!important;border-color:transparent!important;box-shadow:none!important}
+button:disabled svg{fill:#77839a!important}
+.row{gap:10px}.row input{margin:7px 0}
+/* glass bottom navigation */
+.nav{background:linear-gradient(180deg,rgba(27,36,56,.90),rgba(14,20,36,.96));border-top:1px solid rgba(199,219,255,.13);padding:7px 10px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -14px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.055);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
+.nav button{min-height:55px;color:#98a5ba;font-size:11.5px;font-weight:500;border-radius:999px;padding:4px 2px;box-shadow:none;background:transparent}
+.nav button svg{fill:#98a5ba;width:23px;height:23px}
+.nav button:hover{box-shadow:none;background:rgba(255,255,255,.045);filter:none}
+.nav .navic{width:54px;height:31px;border-radius:999px;transition:background .2s,box-shadow .2s}
+.nav button.on{color:#dbe8ff;font-weight:600}
+.nav button.on .navic{background:linear-gradient(145deg,rgba(109,151,255,.34),rgba(124,92,255,.28));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(79,112,255,.22)}
+.nav button.on svg{fill:#fff}
+.nav .navava{width:31px;height:31px;box-shadow:0 0 0 2px rgba(246,196,83,.62)}
+/* polished flat icon tiles */
+.icwrap{width:46px;height:46px;border-radius:15px;box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -10px 18px rgba(0,0,0,.13)}
+.icwrap svg{width:24px;height:24px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
+/* modes and answers */
+.modes{gap:10px;margin:11px 0}
+.mode{min-height:62px;background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.038));border:1px solid rgba(199,219,255,.11);border-radius:19px;padding:11px;font-size:14.5px;font-weight:600;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.045);transition:background .18s,border-color .18s,transform .12s,box-shadow .18s}
+.mode:hover{background:linear-gradient(150deg,rgba(138,180,248,.15),rgba(255,255,255,.055));border-color:rgba(138,180,248,.30)}
+.mode:active{transform:scale(.98)}
+.mode.on{border-color:rgba(138,180,248,.72);background:linear-gradient(150deg,rgba(79,124,255,.28),rgba(124,92,255,.20));color:#eef4ff;box-shadow:0 10px 26px rgba(79,112,255,.20),inset 0 1px 0 rgba(255,255,255,.12)}
+.mode small{font-size:12px;font-weight:500;color:var(--muted)}
+.mode.on small{color:#c7dbff}
+.opt{background:linear-gradient(150deg,rgba(255,255,255,.072),rgba(255,255,255,.038));color:var(--ink);border:1px solid rgba(199,219,255,.13);border-radius:19px;min-height:61px;padding:13px 15px;font-size:15.5px;font-weight:500;box-shadow:inset 0 1px 0 rgba(255,255,255,.045);justify-content:flex-start;text-align:right}
+.opt:hover{border-color:rgba(138,180,248,.38);background:linear-gradient(150deg,rgba(138,180,248,.14),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.opt.sel{border-color:rgba(246,196,83,.78);background:linear-gradient(150deg,rgba(246,196,83,.20),rgba(246,196,83,.09));color:#fff3d6}
+.opt.correct{border-color:rgba(129,201,149,.75);background:linear-gradient(150deg,rgba(52,168,83,.25),rgba(52,168,83,.11));color:#d8f5df}
+.opt.wrong{border-color:rgba(242,139,130,.75);background:linear-gradient(150deg,rgba(217,48,37,.24),rgba(217,48,37,.10));color:#ffe0dc}
+.letter{width:34px;height:34px;border-radius:11px;font-size:15px;font-weight:650;box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 7px 16px rgba(0,0,0,.24)}
+.catbtn{gap:11px}
+/* players, lobby and game state */
+.score{background:linear-gradient(150deg,rgba(255,255,255,.068),rgba(255,255,255,.035));border:1px solid rgba(199,219,255,.11);border-radius:19px;padding:10px 13px;margin:8px 0;font-size:14.5px;font-weight:550;min-height:62px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.score .who .nm{font-weight:600}
+.score .pts{background:rgba(246,196,83,.13);border:1px solid rgba(246,196,83,.16);color:#ffe1a1;padding:5px 13px;font-weight:600}
+.score.turn{border-color:rgba(138,180,248,.66);background:linear-gradient(150deg,rgba(79,124,255,.23),rgba(124,92,255,.13));box-shadow:0 10px 28px rgba(79,112,255,.18),inset 0 1px 0 rgba(255,255,255,.10)}
+.roomcode{color:var(--muted);font-size:13.5px;font-weight:550}
+.roomcode b{font-size:40px;font-weight:650;letter-spacing:7px;line-height:1.35;color:#ffe1a1;background:linear-gradient(150deg,rgba(246,196,83,.16),rgba(246,196,83,.07));border:1px solid rgba(246,196,83,.24);border-radius:20px;padding:5px 12px;margin:8px auto 4px;max-width:280px;text-shadow:0 4px 24px rgba(246,196,83,.28)}
+.thintimer{height:5px;background:rgba(255,255,255,.10);margin:11px 0 7px}
+.thintimer>div{background:linear-gradient(90deg,#34d399,#f6c453);box-shadow:0 0 14px rgba(52,211,153,.34)}
+.thintimer.low>div{background:#f28b82;box-shadow:0 0 14px rgba(242,139,130,.38)}
+.turnbanner{font-size:16.5px;font-weight:600;color:#dbe8ff;background:linear-gradient(145deg,rgba(79,124,255,.24),rgba(124,92,255,.16));border:1px solid rgba(138,180,248,.24);border-radius:999px;padding:7px 16px;margin:11px auto;max-width:420px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.flashok,.flashbad{font-size:18px;font-weight:650}
+.flashok{color:#81c995}.flashbad{color:#f28b82}
+.hearts{font-size:13.5px}
+.passbadge{background:rgba(242,139,130,.16);color:#ffb4ab;font-weight:600}
+.bidnum{color:#ffd978;font-size:62px;font-weight:650;text-shadow:0 8px 34px rgba(246,196,83,.30)}
+.bidwho{color:#d7e1f2;font-size:15.5px;font-weight:600}
+.bidbtns{gap:10px}.bidbtns button{min-height:68px;border-radius:20px;font-size:19px;font-weight:650}
+.bidbtns small{font-size:12px;font-weight:500;opacity:.82}
+.bellbtn{min-height:122px;border-radius:28px;background:linear-gradient(145deg,#ffd166,#f2994a);color:#3b2a05;font-size:25px;font-weight:650;box-shadow:0 20px 44px rgba(242,153,74,.28),inset 0 1px 0 rgba(255,255,255,.52)}
+.bellbtn svg{fill:#3b2a05;width:38px;height:38px}
+/* shop */
+.shop{gap:11px}
+.item{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid rgba(199,219,255,.12);border-radius:23px;padding:15px 11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:box-shadow .18s,transform .12s,border-color .18s}
+.item:hover{border-color:rgba(138,180,248,.30);box-shadow:0 16px 36px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.07);transform:translateY(-1px)}
+.item .avatar{width:108px;height:108px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 16px 36px rgba(0,0,0,.38)}
+.item .icon .icwrap{width:76px;height:76px;border-radius:23px}
+.item b{font-size:15px;font-weight:600;margin:10px 0 4px;line-height:1.55}
+.rarity{background:rgba(129,201,149,.15);color:#a8dab5;border:1px solid rgba(129,201,149,.16);padding:2px 10px;font-size:11.5px;font-weight:600}
+.price{color:#eef2f8;margin:9px 0;font-size:14px;font-weight:600}
+.item button{min-height:46px;padding:9px 11px;font-size:14px;margin:5px 0}
+.payrow{gap:7px;margin-top:14px}
+.pay{background:rgba(255,255,255,.065);color:#c3cede;border:1px solid rgba(199,219,255,.10);padding:6px 13px;font-size:12.5px;font-weight:550}
+/* profile */
+.avatar{background:linear-gradient(150deg,#26365e,#17233d);color:#c7dbff}
+.avatar.big{width:168px;height:168px;box-shadow:0 0 0 3px rgba(13,20,40,.96),0 0 0 5px rgba(246,196,83,.72),0 26px 58px rgba(0,0,0,.50),0 0 44px rgba(246,196,83,.16)}
+.pname{font-size:21px;font-weight:600;line-height:1.5}
+.ptitle{color:var(--muted);font-weight:500}
+.badge{background:rgba(246,196,83,.15);color:#ffd978;border:1px solid rgba(246,196,83,.30);font-size:11.5px;font-weight:600}
+.lvlbar{height:7px;background:rgba(255,255,255,.10);margin-top:13px}
+.lvlbar>div{background:linear-gradient(90deg,#6ea8ff,#34d399);box-shadow:0 0 16px rgba(110,168,255,.34)}
+.stats{gap:9px;margin-top:16px}
+.stat{background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.035));border:1px solid rgba(199,219,255,.10);border-radius:19px;padding:13px 4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.stat .v{font-size:17px;font-weight:650}
+.stat .k{color:var(--muted);font-size:11.5px;font-weight:500}
+@media(max-width:380px){.stats{grid-template-columns:repeat(2,1fr)}.item .avatar{width:94px;height:94px}.hero .big{font-size:26px}.banner h2{font-size:21px}.big{font-size:19.5px}}
+/* settings */
+.setrow{background:linear-gradient(150deg,rgba(255,255,255,.068),rgba(255,255,255,.035));border:1px solid rgba(199,219,255,.11);border-radius:19px;padding:13px 15px;margin:9px 0;min-height:68px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.setrow b{font-size:14.5px;font-weight:600}
+.setrow .muted{display:block;margin-top:2px}
+.switch{width:52px;height:32px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.10);padding:3px;min-height:32px;box-shadow:inset 0 1px 3px rgba(0,0,0,.28)}
+.switch i{width:24px;height:24px;background:#d7e1f2;box-shadow:0 3px 9px rgba(0,0,0,.32)}
+.switch.on{background:linear-gradient(145deg,#4f8cff,#6d63e8)}
+.switch.on i{background:#fff}
+.bgs{gap:10px}
+.bgsw{height:70px;border-radius:19px;border:2px solid rgba(255,255,255,.14);color:#eef4ff;font-size:12.5px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.24)}
+.bgsw.on{border-color:#8ab4f8;box-shadow:0 0 0 2px rgba(138,180,248,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+.medal{font-weight:650;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 7px 16px rgba(0,0,0,.26)}
+/* empty, loading and motion */
+.empty{padding:26px 16px;color:var(--muted);line-height:1.75}
+.empty .icwrap{margin:0 auto 12px;background:rgba(255,255,255,.07)!important;border:1px solid rgba(199,219,255,.11)}
+.empty .icwrap svg{fill:#a7b2c5}
+.skeleton{border-radius:22px;background:linear-gradient(100deg,rgba(255,255,255,.055) 40%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.055) 60%);background-size:200% 100%;border:1px solid rgba(199,219,255,.08)}
+.page-in{animation:pageIn .30s cubic-bezier(.2,.8,.2,1) both}
+@media(prefers-reduced-motion:reduce){.page-in,.skeleton{animation:none}button,.mode,.item{transition:none}}
+@media(min-width:700px){.wrap{padding-top:22px}.shop{grid-template-columns:repeat(3,1fr)}.modes{grid-template-columns:repeat(3,1fr)}.card{padding:22px}}
+
+
+/* عناصر متفردة: لكل إطار شكله ولونه الخاص */
+.frame-gold{box-shadow:0 0 0 3px #ffc531,0 0 18px rgba(255,197,49,.65)}
+.frame-fire{box-shadow:0 0 0 3px #ff5722,0 0 0 6px rgba(255,138,61,.45),0 0 22px rgba(255,87,34,.7)}
+.frame-ice{box-shadow:0 0 0 3px #4fc3f7,0 0 0 5px rgba(179,229,252,.5),0 0 16px rgba(79,195,247,.6)}
+.frame-emerald{box-shadow:0 0 0 3px #10b981,0 0 0 6px rgba(16,185,129,.3),0 0 18px rgba(16,185,129,.55)}
+.frame-violet{box-shadow:0 0 0 3px #a855f7,0 0 0 6px rgba(168,85,247,.35),0 0 22px rgba(168,85,247,.65)}
+.frame-rose{box-shadow:0 0 0 3px #f472b6,0 0 0 6px rgba(244,114,182,.3),0 0 18px rgba(244,114,182,.55)}
+.frame-ocean{box-shadow:0 0 0 3px #0ea5e9,0 0 0 6px rgba(14,165,233,.35),0 0 20px rgba(14,165,233,.6)}
+.frame-rainbow{box-shadow:0 0 0 3px #ef4444,0 0 0 5px #f59e0b,0 0 0 7px #22c55e,0 0 0 9px #3b82f6,0 0 24px rgba(168,85,247,.6)}
+.item .framebadge{position:absolute;bottom:2px;inset-inline-end:2px;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.item .framebadge svg{width:19px;height:19px}
+.item .avwrap{position:relative;display:inline-block}
+
+.frame-gold{--fc:#ffc531}.frame-fire{--fc:#ff5722}.frame-ice{--fc:#4fc3f7}.frame-emerald{--fc:#10b981}
+.frame-violet{--fc:#a855f7}.frame-rose{--fc:#f472b6}.frame-ocean{--fc:#0ea5e9}.frame-rainbow{--fc:#a855f7}
+.avatar[class*="frame-"]{box-shadow:0 0 0 3px var(--fc),0 0 0 6px color-mix(in srgb,var(--fc) 35%,transparent),0 0 20px color-mix(in srgb,var(--fc) 60%,transparent)}
+.avatar.frame-rainbow{box-shadow:0 0 0 3px #ef4444,0 0 0 5px #f59e0b,0 0 0 7px #22c55e,0 0 0 9px #3b82f6,0 0 24px rgba(168,85,247,.65)}
+
+/* features + performance */
+.featgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feat{cursor:pointer;text-align:center;padding:14px 8px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(199,219,255,.12);transition:transform .12s}.feat:active{transform:scale(.96)}.feat b{display:block;margin-top:6px}.feat small{color:#98a5ba}
+.wheel{width:210px;height:210px;margin:14px auto;border-radius:50%;position:relative;background:conic-gradient(#f59e0b 0 45deg,#3b82f6 45deg 90deg,#ec4899 90deg 135deg,#22c55e 135deg 180deg,#8b5cf6 180deg 225deg,#ef4444 225deg 270deg,#06b6d4 270deg 315deg,#eab308 315deg 360deg);box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 0 0 10px rgba(255,255,255,.14);transition:transform 3.2s cubic-bezier(.12,.8,.16,1)}
+.wheel:after{content:'⭐';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px}
+.chatbox{margin-top:12px;border-top:1px solid rgba(199,219,255,.12);padding-top:10px}.chatmsgs{max-height:170px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.chatmsg{align-self:flex-start;background:rgba(255,255,255,.07);padding:7px 11px;border-radius:14px;max-width:86%;font-size:14px}.chatmsg.mine{align-self:flex-end;background:linear-gradient(145deg,#2563eb,#1d4ed8);color:#fff}.chatmsg b{color:#f6c453;font-size:12px;display:block}.chatmsg.mine b{color:#bfdbfe}
+.quickchat{display:flex;gap:6px;flex-wrap:wrap}.quickchat button{width:auto;min-height:36px;padding:6px 12px;font-size:13px;border-radius:999px}
+.teambadge{font-size:11px;padding:2px 8px;border-radius:999px;color:#fff}.team0{background:#2563eb}.team1{background:#dc2626}
+.teamscore{display:flex;gap:10px}.teamscore div{flex:1;text-align:center;padding:10px;border-radius:16px;font-weight:700}.teamscore .t0{background:rgba(37,99,235,.22)}.teamscore .t1{background:rgba(220,38,38,.22)}
+.micbtn.on{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important}
+.leaguetabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.leaguetabs button{width:auto;min-height:40px;padding:8px 14px;border-radius:999px}
+</style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
 let token=localStorage.getItem('s30token')||'',me=null,items=[],owned=[],countries=[],modesList=[],roomCode=localStorage.getItem('s30room')||'',room=null,poll=null,orderSel=[],pickSel=[],section='play';
@@ -143,6 +533,15 @@ const AV={phoenix:'🔥',dragon:'🐉',lion:'🦁',wolf:'🐺',falcon:'🦅',kni
 
 /* أيقونات SVG فلات ملونة مرسومة داخل الصفحة */
 const ICON_PATHS={
+bolt:'M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z',
+book:'M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h12V5zM7 7h8v2H7zm0 4h8v2H7z',
+moon:'M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11z',
+gem:'M12 2l4 5 5 1-9 14L3 8l5-1zM12 5L9.5 8h5zM7 10l5 8 5-8z',
+rose:'M12 3a5 5 0 0 1 5 5c0 3-2.5 5-5 5S7 11 7 8a5 5 0 0 1 5-5zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11 13h2v6l3 3H8l3-3z',
+wave2:'M2 8c2.5-2.5 5-2.5 7.5 0S14.5 10.5 17 8l5-4v4c-2.5 2.5-5 2.5-7.5 0S9.5 5.5 7 8L2 12zM2 16c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0l5-4v8H2z',
+rainbow:'M12 3a9 9 0 0 1 9 9h-3a6 6 0 1 0-12 0H3a9 9 0 0 1 9-9zm0 5a4 4 0 0 1 4 4h-8a4 4 0 0 1 4-4zM2 20h20v2H2z',
+comet:'M14.5 2.5a5 5 0 1 1-7 7l-5 5 2 2 5-5a5 5 0 0 0 5-9zM4 14l-2 8 8-2-3-3z',
+owl:'M12 2l2.5 2.5A7 7 0 0 1 19 11c0 6-3.5 11-7 11S5 17 5 11a7 7 0 0 1 4.5-6.5zM9 9a2.2 2.2 0 1 0 0 4.4A2.2 2.2 0 0 0 9 9zm6 0a2.2 2.2 0 1 0 0 4.4A2.2 2.2 0 0 0 15 9zM12 14l-1.5 2h3z',
 play:'M8 5v14l11-7z',users:'M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm-8 0c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.7 0-1 .1 1.2.8 2 1.9 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z',
 cart:'M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.2 14h9.5c.8 0 1.4-.4 1.7-1L21 6H5.2L4.3 3H1v2h2l3.6 7.6L5.3 15c-.4.7-.2 1.6.5 2H19v-2H7.4l.8-1z',
 trophy:'M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1c0 2.6 1.9 4.7 4.4 5A6 6 0 0 0 11 15.9V18H7v2h10v-2h-4v-2.1a6 6 0 0 0 3.6-2.9C19.1 12.7 21 10.6 21 8V7a2 2 0 0 0-2-2zM5 8V7h2v3.8C5.8 10.3 5 9.2 5 8zm14 0c0 1.2-.8 2.3-2 2.8V7h2v1z',
@@ -195,24 +594,48 @@ robot:'M12 2a1.5 1.5 0 0 1 1.5 1.5V5h5A2.5 2.5 0 0 1 21 7.5v9A2.5 2.5 0 0 1 18.5
 const ICON_COLORS={play:'#22c55e',users:'#1877f2',cart:'#ff7a45',trophy:'#f5b301',gear:'#9aa3b2',star:'#ffc531',bell:'#f5b301',bulb:'#f5b301',gavel:'#a06a3b',image:'#2f8cff',check:'#22c55e',list:'#8b5cf6',quote:'#ec4899',scroll:'#d97706',target:'#ef4444',sparkles:'#f59e0b',door:'#22c55e',key:'#f5b301',crown:'#ffc531',medal:'#f5b301',globe:'#2f8cff',music:'#ec4899',sound:'#2f8cff',palette:'#8b5cf6',gamepad:'#22c55e',flag:'#ef4444',clock:'#f5b301',flask:'#06b6d4',bank:'#d97706',leaf:'#22c55e',brush:'#ec4899',dice:'#8b5cf6'};
 function ic(name,color){return `<svg class="icn" viewBox="0 0 24 24" fill="${color||ICON_COLORS[name]||'#fff'}" aria-hidden="true"><path d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg>`}
 function icWrap(name,bg){return `<span class="icwrap" style="background:${bg||'linear-gradient(145deg,#3b82f6,#1877f2)'}"><svg viewBox="0 0 24 24" fill="#fff"><path d="${ICON_PATHS[name]||ICON_PATHS.star}"/></svg></span>`}
-const MODE_STYLE={know:['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'],auction:['gavel','linear-gradient(145deg,#c47b4a,#8a4b2a)'],bell:['bell','linear-gradient(145deg,#ffc531,#ff7a45)'],picture:['image','linear-gradient(145deg,#38bdf8,#1877f2)'],tf:['check','linear-gradient(145deg,#4ade80,#16a34a)'],order:['list','linear-gradient(145deg,#a78bfa,#7c3aed)'],quote:['quote','linear-gradient(145deg,#f472b6,#db2777)'],proverb:['scroll','linear-gradient(145deg,#fbbf24,#d97706)'],category:['target','linear-gradient(145deg,#f87171,#dc2626)'],golden:['sparkles','linear-gradient(145deg,#fde047,#f59e0b)']};
+const MODE_STYLE={know:['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'],auction:['gavel','linear-gradient(145deg,#c47b4a,#8a4b2a)'],bell:['bell','linear-gradient(145deg,#ffc531,#ff7a45)'],picture:['image','linear-gradient(145deg,#38bdf8,#1877f2)'],tf:['check','linear-gradient(145deg,#4ade80,#16a34a)'],order:['list','linear-gradient(145deg,#a78bfa,#7c3aed)'],quote:['quote','linear-gradient(145deg,#f472b6,#db2777)'],proverb:['scroll','linear-gradient(145deg,#fbbf24,#d97706)'],category:['target','linear-gradient(145deg,#f87171,#dc2626)'],flags:['flag','linear-gradient(145deg,#38bdf8,#2563eb)'],golden:['sparkles','linear-gradient(145deg,#fde047,#f59e0b)']};
 function modeIcon(m){const s=MODE_STYLE[m]||['dice','linear-gradient(145deg,#a78bfa,#7c3aed)'];return icWrap(s[0],s[1])}
 const CAT_STYLE={'جغرافيا':['globe','linear-gradient(145deg,#38bdf8,#1877f2)'],'علوم':['flask','linear-gradient(145deg,#22d3ee,#0891b2)'],'تاريخ':['bank','linear-gradient(145deg,#fbbf24,#d97706)'],'طبيعة':['leaf','linear-gradient(145deg,#4ade80,#16a34a)'],'فن وأدب':['brush','linear-gradient(145deg,#f472b6,#db2777)']};
 function catIcon(c){const s=CAT_STYLE[c]||['bulb','linear-gradient(145deg,#f5b301,#f59e0b)'];return icWrap(s[0],s[1])}
+
+const ITEM_STYLE={
+ 'title-king':['crown','linear-gradient(145deg,#fbbf24,#b45309)'],
+ 'title-fast':['bolt','linear-gradient(145deg,#fde047,#f97316)'],
+ 'title-legend':['trophy','linear-gradient(145deg,#fb923c,#dc2626)'],
+ 'title-encyclopedia':['book','linear-gradient(145deg,#2dd4bf,#0f766e)'],
+ 'title-hunter':['target','linear-gradient(145deg,#f87171,#991b1b)'],
+ 'title-nightstar':['moon','linear-gradient(145deg,#818cf8,#312e81)'],
+ 'title-auction':['gavel','linear-gradient(145deg,#d97706,#78350f)'],
+ 'title-bell':['bell','linear-gradient(145deg,#facc15,#ea580c)'],
+ 'title-comet':['comet','linear-gradient(145deg,#e879f9,#7e22ce)'],
+ 'title-sage':['owl','linear-gradient(145deg,#a78bfa,#4c1d95)'],
+ 'frame-gold':['crown','linear-gradient(145deg,#fde68a,#d97706)'],
+ 'frame-fire':['flame','linear-gradient(145deg,#ff8a3d,#dc2626)'],
+ 'frame-ice':['snow','linear-gradient(145deg,#7dd3fc,#0369a1)'],
+ 'frame-emerald':['leaf','linear-gradient(145deg,#34d399,#065f46)'],
+ 'frame-violet':['gem','linear-gradient(145deg,#c084fc,#6b21a8)'],
+ 'frame-rose':['rose','linear-gradient(145deg,#f9a8d4,#be185d)'],
+ 'frame-ocean':['wave2','linear-gradient(145deg,#38bdf8,#075985)'],
+ 'frame-rainbow':['rainbow','linear-gradient(145deg,#f87171,#f59e0b 35%,#22c55e 65%,#3b82f6)'],
+ 'pack-1000':['star','linear-gradient(145deg,#fde047,#ca8a04)'],
+ 'pack-5500':['sparkles','linear-gradient(145deg,#f0abfc,#9333ea)']};
+const TITLE_ICON={'ملك المعلومات':'crown','سريع البديهة':'bolt','أسطورة الثلاثين':'trophy','عقل الموسوعة':'book','صيّاد الأسئلة':'target','نجم السهرة':'moon','بطل المزاد':'gavel','ملك الجرس':'bell','المذنّب الذهبي':'comet','حكيم الثلاثين':'owl'};
+function itemIcon(i){const s=ITEM_STYLE[i.id]||['medal','linear-gradient(145deg,#fbbf24,#d97706)'];return '<span class="icon">'+icWrap(s[0],s[1])+'</span>'}
 const AV_ICON={phoenix:['flame','#ff8a3d'],dragon:['flame','#4ade80'],lion:['crown','#ffc531'],wolf:['paw','#a8b6c8'],falcon:['wing','#7dd3fc'],knight:['shield','#c0c8d8'],astronaut:['helmet','#e8eef7'],emperor:['crown','#ffd54d'],robot:['robot','#7dd3fc'],gold:['frame','#ffc531'],fire:['flame','#ff5722'],ice:['snow','#7dd3fc']};
 const MODE_IC={know:'🧠',auction:'🔨',bell:'🔔',picture:'🖼️',tf:'✔️',order:'🔢',quote:'💬',proverb:'📜',category:'🎯',golden:'🌟'};
 const CAT_IC={'جغرافيا':'🌍','علوم':'🔬','تاريخ':'🏛️','طبيعة':'🌿','فن وأدب':'🎨'};
 /* الإعدادات: صوت الخلفية والمؤثرات والخلفية، محفوظة على الجهاز */
 const BGS=[
- {id:'emerald',name:'زمردي',css:'linear-gradient(160deg,#0a1712,#0d2b21)'},
- {id:'ocean',name:'محيط',css:'linear-gradient(160deg,#081426,#0d2f4d)'},
- {id:'violet',name:'بنفسجي',css:'linear-gradient(160deg,#150d2b,#2b1a52)'},
- {id:'sunset',name:'غروب',css:'linear-gradient(160deg,#241108,#4d2a10)'},
- {id:'rose',name:'وردي',css:'linear-gradient(160deg,#260a1a,#47142e)'},
- {id:'night',name:'ليلي',css:'linear-gradient(160deg,#070a14,#131e38)'},
- {id:'sand',name:'رملي',css:'linear-gradient(160deg,#211806,#3d2c10)'},
- {id:'forest',name:'غابة',css:'linear-gradient(160deg,#0a1a0a,#173d17)'},
- {id:'berry',name:'توتي',css:'linear-gradient(160deg,#1c0819,#38102f)'}];
+ {id:'emerald',name:'زمردي ليلي',css:'linear-gradient(160deg,#0b1d24,#0a1420 55%,#0d1b18)'},
+ {id:'ocean',name:'كحلي عميق',css:'linear-gradient(160deg,#0d1834,#0a0f1e 55%,#0b1a2e)'},
+ {id:'violet',name:'بنفسجي ليلي',css:'linear-gradient(160deg,#1b1433,#0d1024 55%,#17102c)'},
+ {id:'sunset',name:'غروب داكن',css:'linear-gradient(160deg,#24162b,#10101f 55%,#2a1a1d)'},
+ {id:'rose',name:'وردي ليلي',css:'linear-gradient(160deg,#261426,#100f22 55%,#21131f)'},
+ {id:'night',name:'رمادي ليلي',css:'linear-gradient(160deg,#151a26,#0b0f18 55%,#121722)'},
+ {id:'sand',name:'ذهبي ليلي',css:'linear-gradient(160deg,#211b10,#100f1c 55%,#1c170e)'},
+ {id:'forest',name:'غابة ليلية',css:'linear-gradient(160deg,#0c211c,#0a121e 55%,#0d1d17)'},
+ {id:'berry',name:'ليلكي داكن',css:'linear-gradient(160deg,#1d1736,#0c1022 55%,#19122e)'}];
 let settings={music:true,sfx:true,autoBg:true,bg:'emerald'};
 try{Object.assign(settings,JSON.parse(localStorage.getItem('s30settings')||'{}'))}catch(e){}
 function saveSettings(){localStorage.setItem('s30settings',JSON.stringify(settings))}
@@ -220,7 +643,7 @@ let themeIdx=0;
 function applyTheme(){let list=BGS;let i=BGS.findIndex(b=>b.id===settings.bg);if(i<0)i=0;
  document.body.style.background=settings.autoBg?list[(i+themeIdx)%list.length].css:list[i].css}
 setInterval(()=>{if(settings.autoBg){themeIdx++;applyTheme()}},25000);
-function setSection(s){section=s;applyTheme()}
+function setSection(s){const changed=section!==s;section=s;applyTheme();if(changed){const a=$('app');if(a){a.classList.remove('page-in');void a.offsetWidth;a.classList.add('page-in')}}}
 /* صوت مولّد بالمتصفح: موسيقى خلفية هادئة + مؤثرات، تبدأ بعد أول تفاعل */
 let AC=null,musicTimer=null,masterGain=null,noteStep=0;
 function audioCtx(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();masterGain=AC.createGain();masterGain.gain.value=.5;masterGain.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
@@ -238,7 +661,7 @@ function sfx(kind){if(!settings.sfx)return;if(kind==='good'){tone(659,.18,'sine'
 document.addEventListener('click',e=>{if(e.target.closest('button'))sfx('click')});
 /* أفاتارات ملحمية واقعية مولّدة خصيصًا للعبة: شكل كامل داخل ميدالية دائرية فخمة */
 const AV_ART={
-phoenix:{fx:'fly',part:'🔥'},dragon:{fx:'fly',part:'🔥'},lion:{fx:'run',part:'✦'},wolf:{fx:'run',part:'✦'},falcon:{fx:'fly',part:'✦'},knight:{fx:'charge',part:'⚔'},astronaut:{fx:'float',part:'✦'},emperor:{fx:'rise',part:'👑'},robot:{fx:'hover',part:'✦'},griffin:{fx:'fly',part:'✦'},unicorn:{fx:'gallop',part:'🌈'},kraken:{fx:'swim',part:'🫧'},kitsune:{fx:'run',part:'🔥'},moonwolf:{fx:'run',part:'🌙'},icedragon:{fx:'fly',part:'❄'},pegasus:{fx:'fly',part:'✦'},medusa:{fx:'snakes',part:'🐍'},hydra:{fx:'sway',part:'🔥'},cerberus:{fx:'run',part:'🔥'},turtle:{fx:'swim',part:'🫧'}
+phoenix:{fx:'fly',part:'🔥'},dragon:{fx:'firebreath',part:'🔥'},lion:{fx:'run',part:'✦'},wolf:{fx:'howl',part:'🌙'},falcon:{fx:'fly',part:'✦'},knight:{fx:'charge',part:'⚔'},astronaut:{fx:'float',part:'✦'},emperor:{fx:'rise',part:'👑'},robot:{fx:'hover',part:'✦'},griffin:{fx:'fly',part:'✦'},unicorn:{fx:'gallop',part:'🌈'},kraken:{fx:'kraken',part:'🫧'},kitsune:{fx:'tails',part:'🔥'},moonwolf:{fx:'howl',part:'🌙'},icedragon:{fx:'icebreath',part:'❄'},pegasus:{fx:'fly',part:'✦'},medusa:{fx:'snakes',part:'🐍'},hydra:{fx:'hydra',part:'🔥'},cerberus:{fx:'cerberus',part:'🔥'},turtle:{fx:'swim',part:'🫧'}
 };
 function avSrc(id){return 'avatars/'+id+'.webp'}
 const AV_FX_PART={fly:'✦',run:'💨',charge:'⚔',float:'✦',rise:'✦',hover:'✦',gallop:'🌈',swim:'🫧',sway:'🔥',snakes:'🐍'};
@@ -278,8 +701,65 @@ function flyAvatar(el){
   }
   ctx.restore();
  }
+
+ function drawFxOverlay(t){
+  ctx.save();ctx.lineCap='round';
+  const cx=256,cy=250;
+  if(id==='wolf'||id==='moonwolf'){ // عواء: قمر وموجات صوت
+   ctx.font='64px serif';ctx.fillText('🌙',cx+105,105+Math.sin(t*3)*6);
+   for(let i=0;i<3;i++){const r=38+i*30+((t*55)%30);ctx.strokeStyle=`rgba(191,219,254,${.75-i*.2})`;ctx.lineWidth=5;
+    ctx.beginPath();ctx.arc(cx+118,168,r,-.75,.75);ctx.stroke()}
+  }else if(id==='kitsune'){ // تسعة ذيول تتفرج وتلوّح
+   for(let i=0;i<9;i++){const a=(-72+i*18+Math.sin(t*5+i)*9)*Math.PI/180;
+    const x2=cx+Math.sin(a)*215,y2=cy+95-Math.cos(a)*205;
+    const g=ctx.createLinearGradient(cx,cy+80,x2,y2);g.addColorStop(0,'rgba(249,115,22,.0)');g.addColorStop(.65,'rgba(249,115,22,.38)');g.addColorStop(1,'rgba(255,237,213,.75)');
+    ctx.strokeStyle=g;ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(cx,cy+82);
+    ctx.quadraticCurveTo(cx+Math.sin(a)*130,cy+35-Math.cos(a)*90,x2,y2);ctx.stroke()}
+  }else if(id==='medusa'){ // أفاعي شعر تتموج
+   for(let i=0;i<7;i++){const x0=cx-105+i*35;ctx.strokeStyle=i%2?'rgba(74,222,128,.9)':'rgba(34,197,94,.85)';ctx.lineWidth=9;
+    ctx.beginPath();ctx.moveTo(x0,128);
+    for(let k=1;k<=4;k++)ctx.lineTo(x0+Math.sin(t*7+i+k*1.4)*24,128+k*38);ctx.stroke();
+    ctx.fillStyle='#bbf7d0';ctx.beginPath();ctx.arc(x0+Math.sin(t*7+i+5.6)*24,292,8,0,7);ctx.fill()}
+  }else if(id==='dragon'||id==='hydra'||id==='cerberus'){ // نفث نار
+   const heads=id==='hydra'?[-95,0,95]:id==='cerberus'?[-80,0,80]:[95];
+   for(const hx of heads){for(let i=0;i<16;i++){const p=((t*1.7+i/16)%1);
+     const x=cx+hx+flip*(30+p*185),y=168+Math.sin(i*2.4+t*9)*34*p-p*22,r=8+p*30;
+     ctx.fillStyle=`rgba(${255},${Math.round(190-p*150)},40,${.85-p*.65})`;
+     ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}}
+  }else if(id==='icedragon'){ // نفث جليد
+   for(let i=0;i<18;i++){const p=((t*1.5+i/18)%1);ctx.fillStyle=`rgba(186,230,253,${.9-p*.7})`;
+    ctx.font=(15+p*24)+'px serif';ctx.fillText('❄',cx+flip*(35+p*190),175+Math.sin(i*2+t*8)*42*p)}
+  }else if(id==='turtle'||id==='kraken'){ // ماء: موج وفقاعات
+   ctx.strokeStyle='rgba(56,189,248,.55)';ctx.lineWidth=7;
+   for(let rI=0;rI<3;rI++){ctx.beginPath();for(let x=35;x<=477;x+=14){const y=392+rI*30+Math.sin(x/42+t*5+rI)*9;x===35?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()}
+   for(let i=0;i<14;i++){const bx=65+(i*67)%385,by=455-((t*65+i*43)%330);
+    ctx.strokeStyle='rgba(186,230,253,.85)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(bx,by,5+(i%4)*3,0,7);ctx.stroke()}
+   if(id==='kraken')for(let i=0;i<6;i++){ctx.strokeStyle='rgba(192,132,252,.8)';ctx.lineWidth=11;ctx.beginPath();
+    const x0=95+i*64;ctx.moveTo(x0,455);ctx.quadraticCurveTo(x0+Math.sin(t*5+i)*42,370,x0+Math.cos(t*4+i)*30,300+Math.sin(t*6+i)*22);ctx.stroke()}
+  }else if(id==='lion'){ // ركض: غبار وخطوط سرعة
+   for(let i=0;i<9;i++){const p=((t*2.2+i/9)%1);ctx.strokeStyle=`rgba(246,196,83,${.8-p*.7})`;ctx.lineWidth=5;
+    const y=205+i*24;ctx.beginPath();ctx.moveTo(cx-flip*(70+p*150),y);ctx.lineTo(cx-flip*(150+p*190),y);ctx.stroke()}
+   ctx.font='30px serif';ctx.fillText('💨',cx-flip*185,415);
+  }else if(id==='phoenix'){for(let i=0;i<18;i++){const p=((t*1.4+i/18)%1);
+    ctx.fillStyle=`rgba(255,${Math.round(190-p*140)},40,${.85-p*.7})`;ctx.beginPath();
+    ctx.arc(cx+Math.sin(i*2.7+t*6)*130,405-p*285,7+p*15,0,7);ctx.fill()}}
+  else if(id==='unicorn'||id==='pegasus'){const cols=['#f87171','#f59e0b','#facc15','#4ade80','#38bdf8','#a78bfa'];
+   cols.forEach((c,i)=>{ctx.strokeStyle=c;ctx.lineWidth=8;ctx.globalAlpha=.75;ctx.beginPath();
+    ctx.arc(cx,390,205-i*13,Math.PI*1.12,Math.PI*1.88);ctx.stroke()});ctx.globalAlpha=1}
+  else if(id==='falcon'||id==='griffin'){ctx.strokeStyle='rgba(186,230,253,.8)';ctx.lineWidth=5;
+   for(let i=0;i<6;i++){const p=((t*2+i/6)%1),y=165+i*38;ctx.beginPath();
+    ctx.moveTo(cx-flip*(60+p*170),y);ctx.quadraticCurveTo(cx-flip*(120+p*170),y-18,cx-flip*(185+p*170),y);ctx.stroke()}}
+  else if(id==='knight'){ctx.font='44px serif';ctx.fillText('⚔️',cx+120,150+Math.sin(t*8)*8);
+   ctx.strokeStyle='rgba(246,196,83,.85)';ctx.lineWidth=6;ctx.beginPath();ctx.arc(cx,256,205,t*2,t*2+1.5);ctx.stroke()}
+  else if(id==='astronaut'||id==='robot'){ctx.font='30px serif';
+   for(let i=0;i<10;i++)ctx.fillText('✦',55+(i*83)%410,80+((i*61+Math.sin(t*3+i)*14)%340))}
+  else if(id==='emperor'){ctx.font='58px serif';ctx.fillText('👑',cx-29,92+Math.sin(t*4)*8);
+   for(let i=0;i<12;i++){ctx.fillStyle='rgba(246,196,83,.9)';ctx.beginPath();
+    ctx.arc(cx+Math.cos(i/12*6.28+t)*185,256+Math.sin(i/12*6.28+t)*185,5,0,7);ctx.fill()}}
+  ctx.restore();
+ }
  function loop(now){
-  if(!alive)return;const t=(now-t0)/1000;
+  if(!alive)return;const t=Math.max(0,(now-t0)/1000);
   const b=d.getBoundingClientRect();
   if(Math.abs(b.left-lastX)>2)flip=(b.left<lastX)?-1:1;
   lastX=b.left;
@@ -287,13 +767,14 @@ function flyAvatar(el){
    const seq=[0,1,2,3,2,1],fi=seq[Math.floor(t*(fx==='swim'?5:9))%seq.length];
    const im=imgs[fi];
    ctx.clearRect(0,0,512,512);
-   if(im.complete&&im.naturalWidth){
+   if(im&&im.complete&&im.naturalWidth){
     const iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.min(490/iw,490/ih),dw=iw*sc,dh=ih*sc;
     const bob=fx==='run'?Math.abs(Math.sin(t*13))*-14:fx==='swim'?Math.sin(t*4.5)*10:Math.sin(t*11)*8;
     ctx.save();ctx.translate(256,256+bob);ctx.scale(flip,1);ctx.rotate((fx==='swim'?Math.sin(t*4.5)*.05:Math.sin(t*9)*.03)*flip);
     ctx.drawImage(im,-dw/2,-dh/2,dw,dh);ctx.restore();
    }
   }else drawWarp(imgs[0],t);
+  drawFxOverlay(t);
   requestAnimationFrame(loop);
  }
  requestAnimationFrame(loop);
@@ -303,6 +784,8 @@ function flyAvatar(el){
  else if(fx==='run'||fx==='gallop')frames=[F(0,0,.5,0),F(cx*.3,topY*.45,1,-2),F(-W*.32,topY+100,1.05,-4),F(-W*.16,topY+72,1.08,3),F(W*.05,topY+100,1.08,-3),F(W*.32,topY+72,1.05,4),F(0,0,.5,0)];
  else if(fx==='sway'||fx==='snakes')frames=[F(0,0,.5,0),F(cx*.4,topY*.55,1,-3),F(cx-W*.16,topY+25,1.08,5),F(cx+W*.16,topY+10,1.1,-5),F(cx-W*.1,topY+30,1.08,4),F(cx,topY,1.05,0),F(0,0,.5,0)];
  else if(fx==='charge')frames=[F(0,0,.5,0),F(cx*.3,topY*.45,1,-3),F(-W*.28,topY+85,1.05,-5),F(W*.28,topY+85,1.08,5),F(cx,topY+35,1.12,0),F(0,0,.5,0)];
+ else if(fx==='firebreath'||fx==='icebreath'||fx==='hydra'||fx==='cerberus')frames=[F(0,0,.5,0),F(cx*.4,topY*.55,1,-3),F(cx-W*.08,topY,1.08,3),F(cx+W*.08,topY-14,1.1,-3),F(cx,topY,1.08,2),F(cx*.3,topY*.5,1,0),F(0,0,.5,0)];
+ else if(fx==='howl'||fx==='tails')frames=[F(0,0,.5,0),F(cx*.4,topY*.55,1,-4),F(cx,topY,1.1,-7),F(cx,topY-18,1.12,5),F(cx,topY,1.1,-6),F(cx*.3,topY*.5,1,0),F(0,0,.5,0)];
  else if(fx==='float'||fx==='hover'||fx==='rise')frames=[F(0,0,.5,0),F(cx*.4,topY*.6,1,-4),F(cx,topY,1.08,4),F(cx-W*.22,topY-30,1.05,-5),F(cx+W*.18,topY+20,1.05,5),F(0,0,.5,0)];
  else frames=[F(0,0,.5,0),F(cx*.35,topY*.45,1,-6),F(-W*.31,topY-10,1.08,-10),F(-W*.05,topY-65,1.12,3),F(W*.31,topY-10,1.08,10),F(cx*.3,topY*.5,1,5),F(0,0,.5,0)];
  const anim=d.animate(frames,{duration:3000,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
@@ -317,15 +800,15 @@ function flyAvatar(el){
 }
 
 function avatarHTML(u,small,big,fly){const a=AV_ART[u.avatar]?u.avatar:'phoenix';
- return `<span class="avatar ${big?'big':small?'small':''} frame-${u.frame==='frame-fire'?'fire':u.frame==='frame-ice'?'ice':'gold'}" data-av="${a}" title="اكبسني!"${fly?` onclick="event.stopPropagation();flyAvatar(this)"`:''}><img class="avart" src="${avSrc(a)}" alt="" loading="${big?'eager':'lazy'}" decoding="async"></span>`}
+ return `<span class="avatar ${big?'big':small?'small':''} frame-${(u.frame||'frame-gold').replace('frame-','')}" data-av="${a}" title="اكبسني!"${fly?` onclick="event.stopPropagation();flyAvatar(this)"`:''}><img class="avart" src="${avSrc(a)}" alt="" loading="${big?'eager':'lazy'}" decoding="async"></span>`}
 async function api(name,data,method){const r=await fetch('/api/'+name,{method:method||(data?'POST':'GET'),headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:data?JSON.stringify(data):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'خطأ');return j}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 async function boot(){applyTheme();if(token){try{await loadMe();return home()}catch{token='';localStorage.removeItem('s30token')}}loginView()}
 async function loadMe(){const j=await api('me');me=j.user;items=j.items;owned=j.owned;countries=j.countries;modesList=j.modes}
-function loginView(){setSection('login');$('app').innerHTML=`<div class="hero"><div class="herologo">${ic('clock','#fff')}</div><div class="big">سباق الثلاثين ثانية</div><p>معلومات متنوعة بلا رياضة • العب مع أصدقائك أونلاين</p></div>
+function loginView(){setSection('login');$('app').innerHTML=`<div class="hero"><div class="herologo">${ic('clock','#fff')}</div><div class="big">MindRace – سباق العقول</div><p>معلومات متنوعة بلا رياضة • العب مع أصدقائك أونلاين</p></div>
 <div class="card"><h3>${ic('wave')} أهلًا بك</h3>
-<input id="username" placeholder="اسم المستخدم"><input id="password" type="password" placeholder="كلمة السر">
-<input id="name" placeholder="اسم العرض (عند إنشاء حساب)">
+<input id="username" placeholder="اسم المستخدم" autocomplete="username" aria-label="اسم المستخدم"><input id="password" type="password" placeholder="كلمة السر" autocomplete="current-password" aria-label="كلمة السر">
+<input id="name" placeholder="اسم العرض (عند إنشاء حساب)" autocomplete="name" aria-label="اسم العرض">
 <select id="country"><option value="SY">🇸🇾 سوريا</option><option value="EG">🇪🇬 مصر</option><option value="JO">🇯🇴 الأردن</option><option value="LB">🇱🇧 لبنان</option><option value="IQ">🇮🇶 العراق</option><option value="MA">🇲🇦 المغرب</option><option value="DZ">🇩🇿 الجزائر</option><option value="TN">🇹🇳 تونس</option><option value="SA">🇸🇦 السعودية</option><option value="AE">🇦🇪 الإمارات</option><option value="QA">🇶🇦 قطر</option><option value="KW">🇰🇼 الكويت</option><option value="DE">🇩🇪 ألمانيا</option><option value="EU">🇪🇺 أوروبا</option><option value="US">🇺🇸 أمريكا</option><option value="TR">🇹🇷 تركيا</option></select>
 <button onclick="doLogin()">${ic('play','#fff')} تسجيل الدخول</button><button class="alt" onclick="doRegister()">${ic('sparkles')} إنشاء حساب جديد</button>
 <p class="muted">كل من يفتح هذا الرابط يلعب على نفس الخادم وقاعدة البيانات.</p></div>`}
@@ -342,10 +825,11 @@ function header(){const prog=Math.min(100,Math.round((me.points%500)/5));return 
 <button class="${section==='shop'?'on':''}" onclick="shopView()"><span class="navic">${ic('cart',section==='shop'?'#fff':'#8b93a5')}</span>المتجر</button>
 <button class="${section==='profile'?'on':''}" onclick="profileView()">${avatarHTML(me,1).replace('avatar small','avatar navava')}ملفي</button>
 <button class="${section==='board'?'on':''}" onclick="boardView()"><span class="navic">${ic('trophy',section==='board'?'#fff':'#8b93a5')}</span>الصدارة</button></div>`}
-function home(){clearInterval(poll);setSection('play');$('app').innerHTML=header()+`<div class="banner"><h2>${ic('clock','#fff')} سباق الثلاثين ثانية</h2><p>معلومات متنوعة بلا رياضة، العب مع أصدقائك أونلاين من لاعبين إلى 4</p>
+function home(){clearInterval(poll);setSection('play');$('app').innerHTML=header()+`<div class="banner"><h2>${ic('clock','#fff')} MindRace – سباق العقول</h2><p>معلومات متنوعة بلا رياضة، العب مع أصدقائك أونلاين من لاعبين إلى 4</p>
 <button class="gold" onclick="createRoom()">${ic('plus','#3a2700')} إنشاء غرفة جديدة</button>
-<div class="row"><input id="code" placeholder="رمز الغرفة" inputmode="numeric"><button class="blue" onclick="joinRoom()">${ic('door','#fff')} انضمام</button></div>
+<div class="row"><input id="code" placeholder="رمز الغرفة" inputmode="numeric" autocomplete="one-time-code" aria-label="رمز الغرفة"><button class="blue" onclick="joinRoom()">${ic('door','#fff')} انضمام</button></div>
 ${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')} العودة لغرفتي ${roomCode}</button>`:''}</div>
+<div class="card"><h3>${ic('trophy')} البطولة والجوائز</h3><div class="featgrid"><div class="feat" onclick="eventsView()">📅<b>التحدي اليومي</b><small>أسئلة اليوم ونجوم</small></div><div class="feat" onclick="eventsView()">🏆<b>بطولة الأسبوع</b><small>دوريات وصدارة</small></div><div class="feat" onclick="rewardsView()">🎡<b>عجلة الحظ</b><small>جوائز يومية</small></div><div class="feat" onclick="boardView()">💎<b>الدوريات</b><small>اصعد للماسي</small></div></div></div>
 <div class="card"><h3>${ic('robot')} العب لحالك ضد الكمبيوتر 🤖</h3>
 <p class="muted">مباراة فردية كاملة ضد خصم كمبيوتر، اختر الصعوبة وكلما صعّبتها كبرت مكافأة الفوز. الأسئلة لا تتكرر عليك حتى تستنفد البنك كله.</p>
 <div class="modes">${[['easy','سهل 🌱','مكافأة +10'],['medium','متوسط ⚡','مكافأة +25'],['hard','صعب 🔥','مكافأة +50'],['pro','محترف 👑','مكافأة +100']].map(([d,n,b])=>`<div class="mode ${soloDiff===d?'on':''}" onclick="setDiff('${d}')">${n}<br><small class="muted">${b}</small></div>`).join('')}</div>
@@ -355,26 +839,28 @@ async function createRoom(){const j=await api('createroom',{});enterRoom(j.code)
 function setDiff(d){soloDiff=d;localStorage.setItem('s30diff',d);home()}
 async function soloRoom(){try{const j=await api('solo',{difficulty:soloDiff});enterRoom(j.code)}catch(e){alert(e.message)}}
 async function joinRoom(){try{const j=await api('joinroom',{code:$('code').value.trim()});enterRoom(j.code)}catch(e){alert(e.message)}}
-function enterRoom(code){roomCode=code;localStorage.setItem('s30room',code);setSection('play');lastRoomSig='';pendingAns=null;pendingBuzz=false;pendingPicks=false;orderSel=[];pickSel=[];clearInterval(poll);poll=setInterval(loadRoom,350);loadRoom()}
+function enterRoom(code){roomCode=code;localStorage.setItem('s30room',code);setSection('play');lastRoomSig='';pendingAns=null;pendingBuzz=false;pendingPicks=false;orderSel=[];pickSel=[];clearTimeout(poll);loadRoom()}
 async function loadRoom(){const seq=++roomSeq;try{const j=await api('room?code='+roomCode);if(seq!==roomSeq)return;
  if(optimisticBid&&Date.now()<optimisticBid.until&&j.state.mode==='auction'&&!j.state.auctionPicking&&j.state.currentBid<optimisticBid.amount){j.state.currentBid=optimisticBid.amount;j.state.bidder=me.id}
- room=j;serverOffset=j.serverNow-Date.now();renderRoom()}catch(e){if(seq!==roomSeq)return;clearInterval(poll);alert(e.message);home()}}
+ room=j;serverOffset=j.serverNow-Date.now();handleSignals(j.state.signals);if(voiceOn)connectVoicePeers();renderRoom();
+ const fast=voiceOn||(j.state.phase==='question');clearTimeout(poll);poll=setTimeout(loadRoom,fast?400:1100)}catch(e){if(seq!==roomSeq)return;clearTimeout(poll);alert(e.message);home()}}
 function modeName(m){const x=modesList.find(v=>v[0]===m);return x?x[1]:m}
 function renderRoom(force){const st=room.state,ps=room.players;const left=Math.max(0,Math.ceil((st.deadline-(Date.now()+serverOffset))/1000));
  if(pendingAns&&pendingAns.key!==qKey(st))pendingAns=null;
  if(st.buzz)pendingBuzz=false;
  if(st.phase!=='question'||st.mode!=='auction'||!st.auctionPicking)pendingPicks=false;
- const sig=JSON.stringify([room.code,room.players,st,me&&me.stars,me&&me.points,pendingAns,pendingBuzz,pendingPicks]);
- if(!force&&sig===lastRoomSig&&$('app').firstChild){updateTimers();return}
+ const stSig={...st};delete stSig.chat;delete stSig.signals;const sig=JSON.stringify([room.code,room.players,stSig,me&&me.stars,me&&me.points,pendingAns,pendingBuzz,pendingPicks,voiceOn]);
+ if(!force&&sig===lastRoomSig&&$('app').firstChild){updateTimers();updateChatDOM();return}
  lastRoomSig=sig;
- let h=header()+`<div class="card"><div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score ${st.mode==='know'&&st.knowTurn===p.id&&st.phase!=='reveal'?'turn':''}"><span class="who">${avatarHTML(p,1)}<span class="nm">${esc(p.name)}</span> ${p.id===st.host?ic('crown'):''} ${st.mode==='know'&&st.knowErrors?`<span class="hearts">${'❤️'.repeat(Math.max(0,3-(st.knowErrors[p.id]||0)))}${'🖤'.repeat(Math.min(3,st.knowErrors[p.id]||0))}</span>`:''} ${st.mode==='auction'&&st.passed&&st.passed[p.id]?'<span class="passbadge">انسحب</span>':''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join('');
+ let h=header()+`<div class="card"><div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score ${st.mode==='know'&&st.knowTurn===p.id&&st.phase!=='reveal'?'turn':''}"><span class="who">${avatarHTML(p,1)}<span class="nm">${esc(p.name)}</span> ${p.id===st.host?ic('crown'):''} ${st.teamMode?`<span class="teambadge team${st.teams?.[p.id]??0}">فريق ${(st.teams?.[p.id]??0)+1}</span>`:''} ${st.teamMode&&st.phase==='lobby'&&st.host===me.id?`<button style="width:auto;min-height:32px;padding:4px 10px;font-size:12px" onclick="switchTeam(${p.id})">بدّل فريق</button>`:''} ${st.mode==='know'&&st.knowErrors?`<span class="hearts">${'❤️'.repeat(Math.max(0,3-(st.knowErrors[p.id]||0)))}${'🖤'.repeat(Math.min(3,st.knowErrors[p.id]||0))}</span>`:''} ${st.mode==='auction'&&st.passed&&st.passed[p.id]?'<span class="passbadge">انسحب</span>':''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join('');
+ if(st.teamMode)h+=`<div class="teamscore"><div class="t0">🔵 فريق 1: ${st.teamScores?st.teamScores[0]:0}</div><div class="t1">🔴 فريق 2: ${st.teamScores?st.teamScores[1]:0}</div></div>`;
  if(st.phase==='lobby'){
    h+=st.solo?`<p class="muted">🤖 مباراة فردية ضد الكمبيوتر • الصعوبة: <b>${{easy:'سهل 🌱',medium:'متوسط ⚡',hard:'صعب 🔥',pro:'محترف 👑'}[st.difficulty]||st.difficulty}</b> • اختر الأطوار وابدأ متى شئت.</p>`:`<p class="muted">شارك الرمز <b>${room.code}</b> مع أصدقائك لينضموا من جوالاتهم.</p>`;
    if(st.host===me.id){h+='<h3>'+ic('dice')+' اختر الأطوار</h3><div class="modes">'+modesList.map(([m,n])=>`<div class="mode ${st.modes.includes(m)?'on':''}" onclick="toggleMode('${m}')">${modeIcon(m)}${n}</div>`).join('')+'</div>';
    h+=`<button class="gold" ${ps.length<2?'disabled':''} onclick="startMatch()">${ic('play','#3a2700')} ${st.solo?'ابدأ ضد الكمبيوتر 🤖':'ابدأ المباراة ('+ps.length+'/4)'}</button>`}
    else h+='<p class="muted">'+ic('hourglass')+' بانتظار المضيف ليبدأ…</p>';
  }else if(st.phase==='finished'){
-   const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} الفائز: ${esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حسابك.${st.soloBonus?' مكافأة الصعوبة +'+st.soloBonus+' ⭐':''}</p>`;
+   const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} ${st.teamMode?(st.winnerTeam===null?'تعادل الفريقين!':'الفريق الفائز: فريق '+(st.winnerTeam+1)):'الفائز: '+esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حسابك.${st.soloBonus?' مكافأة الصعوبة +'+st.soloBonus+' ⭐':''}</p>`;
    if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">'+ic('refresh','#3a2700')+' العب مجددًا</button>';
  }else{
    if(st.mode==='know'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)}</div><div class="thintimer ${left<=3?'low':''}"><div data-tbar="10" style="width:${Math.min(100,left/10*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext="know">${left} ثوانٍ • 3 أخطاء وتخرج</div>`}
@@ -412,8 +898,11 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
      if(myChoice!==undefined)h+='<p style="text-align:center"><b>تم تسجيل إجابتك ✓ بانتظار البقية…</b></p>';
    }
  }
+ h+=chatHTML(st);
  h+='<button class="alt" onclick="leaveRoom()">'+ic('door')+' مغادرة الغرفة</button></div>';
- $('app').innerHTML=h;updateTimers();
+ const chatVal=$('chatinput')?$('chatinput').value:'';const chatFocus=document.activeElement&&document.activeElement.id==='chatinput';
+ $('app').innerHTML=h;updateTimers();chatSig='';updateChatDOM(true);
+ if(chatVal&&$('chatinput')){$('chatinput').value=chatVal;if(chatFocus)$('chatinput').focus()}
 }
 async function toggleMode(m){let modes=[...room.state.modes];modes=modes.includes(m)?modes.filter(x=>x!==m):[...modes,m];await api('setmodes',{code:roomCode,modes});loadRoom()}
 async function startMatch(){orderSel=[];pickSel=[];try{await api('start',{code:roomCode});loadRoom()}catch(e){alert(e.message)}}
@@ -428,16 +917,16 @@ function togglePick(o){if(pendingPicks)return;pickSel=pickSel.includes(o)?pickSe
 async function submitPicks(){if(pendingPicks)return;pendingPicks=true;renderRoom(true);sfx('click');try{await api('picks',{code:roomCode,picks:pickSel,done:true});pickSel=[]}catch(e){pendingPicks=false;alert(e.message)}loadRoom()}
 function toggleOrder(o){if(pendingAns)return;orderSel=orderSel.includes(o)?orderSel.filter(x=>x!==o):[...orderSel,o];sfx('click');renderRoom(true)}
 async function submitOrder(btn){const sel=[...orderSel];orderSel=[];await answer(sel,btn)}
-async function leaveRoom(){await api('leave',{code:roomCode});roomCode='';localStorage.removeItem('s30room');home()}
-async function friendsView(){clearInterval(poll);setSection('friends');const j=await api('friends');
- $('app').innerHTML=header()+`<div class="card"><h3>${ic('users')} الأصدقاء</h3><div class="row"><input id="fq" placeholder="ابحث باسم المستخدم"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
- <h3>${ic('users')} أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)}<span class="nm">${esc(f.user.name)}</span> <span class="muted">@${esc(f.user.username)}</span></span><span>${f.status==='accepted'?'صديق '+ic('check','#4ade80'):f.incoming?`<button style="width:auto;padding:8px 14px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<p class="muted">لا أصدقاء بعد، ابحث عن صديقك وأضفه</p>'}</div>`}
-async function searchFriends(){const j=await api('search',{q:$('fq').value});$('fres').innerHTML=j.users.map(u=>`<div class="score"><span class="who">${avatarHTML(u,1)}<span class="nm">${esc(u.name)}</span> <span class="muted">@${esc(u.username)}</span></span><button style="width:auto;padding:8px 14px" onclick="friendAct('request',${u.id})">${ic('plus','#fff')} إضافة</button></div>`).join('')||'<p class="muted">لا نتائج</p>'}
+async function leaveRoom(){if(voiceOn)await toggleVoice();await api('leave',{code:roomCode});roomCode='';localStorage.removeItem('s30room');home()}
+async function friendsView(){clearInterval(poll);setSection('friends');const j=friendsCache||await api('friends');friendsCache=j;api('friends').then(x=>{friendsCache=x;if(section==='friends'&&JSON.stringify(x)!==JSON.stringify(j))friendsView()}).catch(()=>{});
+ $('app').innerHTML=header()+`<div class="card"><h3>${ic('users')} الأصدقاء</h3><div class="row"><input id="fq" placeholder="ابحث باسم المستخدم" aria-label="ابحث باسم المستخدم"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
+ <h3>${ic('users')} أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)}<span class="nm">${esc(f.user.name)}</span> <span class="muted">@${esc(f.user.username)}</span></span><span>${f.status==='accepted'?'صديق '+ic('check','#4ade80'):f.incoming?`<button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<div class="empty">'+icWrap('users','var(--surface2)')+'<p>لا أصدقاء بعد<br>ابحث عن صديقك وأضفه لتلعبا معًا</p></div>'}</div>`}
+async function searchFriends(){const j=await api('search',{q:$('fq').value});$('fres').innerHTML=j.users.map(u=>`<div class="score"><span class="who">${avatarHTML(u,1)}<span class="nm">${esc(u.name)}</span> <span class="muted">@${esc(u.username)}</span></span><button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('request',${u.id})">${ic('plus','#fff')} إضافة</button></div>`).join('')||'<div class="empty"><p>لا نتائج مطابقة</p></div>'}
 async function friendAct(action,id){await api('friend',{action,id});friendsView()}
 function shopView(){clearInterval(poll);setSection('shop');const c=countries.find(x=>x.code===me.country);
  const TYPE_IC={avatar:'أفاتار',frame:'إطار',title:'لقب',pack:'حزمة نجوم'};
  $('app').innerHTML=header()+`<div class="card"><h3>${ic('cart')} المتجر</h3><p class="muted">${ic('globe')} بلد التسعير: <b>${c?c.name:me.country}</b> • كل 1000 نجمة = 1 يورو • الأسعار تناسب مستوى المعيشة في بلدك.</p>
- <div class="shop">${items.map(i=>{const has=owned.includes(i.id)||me.dev;return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id,frame:me.frame},0,0,1):i.type==='frame'?avatarHTML({avatar:me.avatar,frame:i.id}):'<span class="icon">'+icWrap(i.type==='frame'?'frame':i.type==='title'?'medal':'star',i.type==='frame'?'linear-gradient(145deg,#38bdf8,#1877f2)':i.type==='title'?'linear-gradient(145deg,#fbbf24,#d97706)':'linear-gradient(145deg,#fde047,#f59e0b)')+'</span>'}</div>
+ <div class="shop">${[...items].sort((a,b)=>({avatar:0,frame:1,title:2,pack:3}[a.type]-{avatar:0,frame:1,title:2,pack:3}[b.type])).map(i=>{const has=owned.includes(i.id)||me.dev;return `<div class="item"><div>${i.type==='avatar'?avatarHTML({avatar:i.id,frame:me.frame},0,0,1):i.type==='frame'?'<span class="avwrap">'+avatarHTML({avatar:me.avatar,frame:i.id})+'<span class="framebadge" style="background:'+(ITEM_STYLE[i.id]||[])[1]+'">'+ic((ITEM_STYLE[i.id]||['frame'])[0],'#fff')+'</span></span>':itemIcon(i)}</div>
  <b>${i.name}</b><span class="rarity">${TYPE_IC[i.type]||''} • ${i.rarity}</span><div class="price">${ic('star')} ${i.price.stars} <span class="muted">أو</span> ${i.price.amount} ${i.price.currency}</div>
  ${i.type!=='pack'&&has?`<button onclick="equip('${i.id}')">${ic('check','#fff')} تجهيز</button>`:`<button onclick="buy('${i.id}')">${ic('star','#fff')} شراء بالنجوم</button>`}
  <button class="alt" onclick="checkout('${i.id}')">${ic('card')} شراء بالمال</button></div>`}).join('')}</div>
@@ -449,7 +938,7 @@ async function checkout(id){const m=prompt('طريقة الدفع: Visa / Master
 function profileView(){clearInterval(poll);setSection('profile');const prog=Math.min(100,(me.points%500)/5);
  $('app').innerHTML=header()+`<div class="card" style="text-align:center"><h3 style="justify-content:center">${ic('user')} ملفي</h3>${avatarHTML(me,0,1,1)}<div class="muted" style="margin-top:6px">👆 اكبس أفاتارك وشوفه يطلع من الإطار!</div>
  <div class="pname" style="margin-top:10px">${esc(me.name)} ${me.dev?'<span class="badge">المطوّر</span>':''}</div>
- <div class="ptitle">${ic('medal')} ${esc(me.title)} • مستوى ${me.level}</div>
+ <div class="ptitle">${ic(TITLE_ICON[me.title]||'medal')} ${esc(me.title)} • مستوى ${me.level}</div>
  <div class="lvlbar"><div style="width:${prog}%"></div></div><div class="muted">${me.points%500}/500 نقطة للمستوى التالي</div>
  <div class="stats"><div class="stat"><div class="v">${ic('star')} ${me.stars}</div><div class="k">نجمة</div></div>
  <div class="stat"><div class="v">${ic('trophy')} ${me.points}</div><div class="k">نقطة</div></div>
@@ -459,8 +948,12 @@ function profileView(){clearInterval(poll);setSection('profile');const prog=Math
 async function setCountry(){await api('setcountry',{country:$('pcountry').value});await loadMe();section==='settings'?settingsView():profileView()}
 async function devMode(){try{await api('developer',{code:$('devcode').value.trim()});await loadMe();section==='settings'?settingsView():profileView();alert('تم تفعيل وضع المطوّر، كل شيء مفتوح')}catch(e){alert(e.message)}}
 function logout(){token='';localStorage.removeItem('s30token');loginView()}
-async function boardView(){clearInterval(poll);setSection('board');const j=await api('leaderboard');const medal=['#ffc531','#c0c8d8','#d98a4a'];
- $('app').innerHTML=header()+'<div class="card"><h3>'+ic('trophy')+' لوحة الصدارة</h3>'+j.users.map((u,i)=>`<div class="score"><span class="who">${medal[i]?'<span class="medal" style="background:'+medal[i]+'">'+(i+1)+'</span>':(i+1)+'.'} ${avatarHTML(u,1)}<span class="nm">${esc(u.name)}</span></span><span class="pts">${ic('trophy')} ${u.points}</span></div>`).join('')+'</div>'}
+let boardLeague='';
+async function boardView(league){clearInterval(poll);setSection('board');if(league!==undefined)boardLeague=league;
+ const render=j=>{const medal=['#ffc531','#c0c8d8','#d98a4a'];
+  $('app').innerHTML=header()+'<div class="card"><h3>'+ic('trophy')+' لوحة الصدارة والدوريات</h3><p class="muted">دوريك: <b>'+(j.myLeague?j.myLeague.icon+' '+j.myLeague.name:'')+'</b> • الصعود حسب نقاطك الكلية</p><div class="leaguetabs"><button class="'+(!boardLeague?'gold':'alt')+'" onclick="boardView(\'\')">الكل</button>'+(j.leagues||[]).map(l=>'<button class="'+(boardLeague===l.id?'gold':'alt')+'" onclick="boardView(\''+l.id+'\')">'+l.icon+' '+l.name+'</button>').join('')+'</div>'+(j.users.length?j.users.map((u,i)=>`<div class="score"><span class="who">${medal[i]?'<span class="medal" style="background:'+medal[i]+'">'+(i+1)+'</span>':(i+1)+'.'} ${avatarHTML(u,1)}<span class="nm">${esc(u.name)}</span> <small>${u.league?u.league.icon+' '+u.league.name:''}</small></span><span class="pts">${ic('trophy')} ${u.points}</span></div>`).join(''):'<p class="muted">لا لاعبين بهذا الدوري بعد</p>')+'</div>'};
+ if(boardCache&&boardCache._league===boardLeague)render(boardCache);
+ try{const j=await api('leaderboard'+(boardLeague?'?league='+boardLeague:''));j._league=boardLeague;boardCache=j;if(section==='board')render(j)}catch(e){if(!boardCache)alert(e.message)}}
 function switchHTML(key){return `<button class="switch ${settings[key]?'on':''}" onclick="toggleSetting('${key}')" aria-label="تبديل"><i></i></button>`}
 function toggleSetting(key){settings[key]=!settings[key];saveSettings();
  if(key==='music'){settings[key]?startMusic():stopMusic()}
@@ -477,5 +970,122 @@ function settingsView(){clearInterval(poll);setSection('settings');
  <button onclick="setCountry()">${ic('save','#fff')} حفظ البلد</button>
  <h3>${ic('tools')} وضع المطوّر</h3>${me.dev?'<p>مفعّل، كل شيء مفتوح لك مجانًا</p>':'<input id="devcode" placeholder="كود المطوّر"><button class="gold" onclick="devMode()">'+ic('key','#3a2700')+' تفعيل</button>'}
  <button class="alt" onclick="logout()">${ic('door')} تسجيل الخروج</button></div>`}
+
+/* ===== events: daily / tournament / leagues / rewards ===== */
+let hubCache=null,boardCache=null,friendsCache=null,dailyState=null;
+async function refreshHub(){try{hubCache=await api('hub')}catch(e){}return hubCache}
+function eventsView(){clearInterval(poll);setSection('events');
+ const h=hubCache;
+ $('app').innerHTML=header()+`<div class="card"><h3>${ic('trophy')} البطولة والدوريات والجوائز</h3>
+ ${h?`<p>دوريك: <b>${h.league.icon} ${h.league.name}</b>${h.nextLeague?` • باقي ${h.nextLeague.min-me.points} نقطة لدوري ${h.nextLeague.name}`:' • أنت في القمة!'}<br>
+ <span class="muted">نقاط هذا الأسبوع: <b>${h.weeklyPoints}</b> • ${h.promotion}</span></p>`:'<p class="muted">عم نجهز بياناتك…</p>'}
+ <div class="featgrid">
+ <div class="feat" onclick="dailyView()">📅<b>التحدي اليومي</b><small>${h?(h.dailyDone?'خلصته اليوم • '+h.dailyScore+' نقطة':'5 أسئلة • نجوم بانتظارك'):'…'}</small></div>
+ <div class="feat" onclick="tournamentView()">🏆<b>بطولة الأسبوع</b><small>صدارة أسبوعية وفائزون</small></div>
+ <div class="feat" onclick="rewardsView()">🎡<b>الجوائز وعجلة الحظ</b><small>${h?(!h.loginClaimed?'جائزة دخول بانتظارك!':!h.wheelSpun?'عجلتك جاهزة اليوم':'رجع بكرا لجوائز جديدة'):'…'}</small></div>
+ <div class="feat" onclick="boardView()">💎<b>الدوريات</b><small>برونزي • فضي • ذهبي • ماسي</small></div>
+ </div></div>`;
+ if(!hubCache)refreshHub().then(()=>{if(section==='events'&&document.body.innerText.includes('البطولة والدوريات والجوائز'))eventsView()})}
+async function dailyView(){clearInterval(poll);setSection('events');
+ $('app').innerHTML=header()+'<div class="card"><h3>📅 التحدي اليومي</h3><p class="muted">عم نجيب أسئلة اليوم…</p></div>';
+ try{dailyState=await api('daily');renderDaily()}catch(e){alert(e.message);eventsView()}}
+function renderDaily(){const d=dailyState;let h=header()+'<div class="card"><h3>📅 التحدي اليومي</h3>';
+ if(d.done){h+=`<div class="big">خلصت تحدي اليوم ✅</div><p style="text-align:center">نتيجتك <b>${d.score}</b> نقطة • صح ${d.correct}/${d.total}</p>`;
+  if(d.standings&&d.standings.length)h+='<h3>🏅 أبطال اليوم</h3>'+d.standings.map((s,i)=>`<div class="score"><span class="who">${i+1}. ${avatarHTML(s,1)}<span class="nm">${esc(s.name)}</span></span><span class="pts">${s.score}</span></div>`).join('');
+ }else if(d.question){h+=`<p class="muted">سؤال ${d.idx+1}/${d.total} • نقاطك ${d.score}</p><div class="muted" style="text-align:center">${esc(d.question.cat||'')}</div><div class="big">${esc(d.question.q)}</div>`;
+  h+=d.question.options.map((o,i)=>`<button class="opt" onclick="dailyAnswer(${i},this)"><span class="letter" style="background:${['#1877f2','#22c55e','#f59e0b','#ec4899'][i]}">${['أ','ب','ج','د'][i]}</span>${esc(o)}</button>`).join('');
+ }
+ h+='<button class="alt" onclick="eventsView()">رجوع</button></div>';$('app').innerHTML=h}
+let dailyBusy=false;
+async function dailyAnswer(i,btn){if(dailyBusy)return;dailyBusy=true;btn.classList.add('sel');
+ document.querySelectorAll('#app .opt').forEach(b=>b.disabled=true);
+ try{const j=await api('dailyanswer',{choice:i});sfx(j.correct?'good':'buzz');
+  btn.classList.add(j.correct?'correct':'wrong');
+  await new Promise(r=>setTimeout(r,650));
+  dailyState=j.finished?{done:true,score:j.score,correct:undefined,total:j.total,standings:j.standings}:{done:false,idx:j.idx,total:j.total,score:j.score,question:j.question};
+  if(j.finished){await loadMe();refreshHub()}
+  renderDaily();
+ }catch(e){alert(e.message)}dailyBusy=false}
+async function tournamentView(){clearInterval(poll);setSection('events');
+ $('app').innerHTML=header()+'<div class="card"><h3>🏆 بطولة الأسبوع</h3><p class="muted">عم نجيب الصدارة…</p></div>';
+ try{const j=await api('tournament');hubCache=j.hub;
+  $('app').innerHTML=header()+`<div class="card"><h3>🏆 بطولة الأسبوع</h3>
+  <p class="muted">أسبوع ${j.week} • دوريك ${j.hub.league.icon} ${j.hub.league.name} • نقاطك الأسبوعية ${j.hub.weeklyPoints}<br>${j.hub.promotion}</p>
+  ${j.previousWinners.length?'<h3>👑 فائزو الأسبوع الماضي</h3>'+j.previousWinners.map((s,i)=>`<div class="score"><span class="who">${['🥇','🥈','🥉'][i]} ${avatarHTML(s,1)}<span class="nm">${esc(s.name)}</span></span><span class="pts">${s.weeklyPoints}</span></div>`).join(''):''}
+  <h3>📊 صدارة هذا الأسبوع</h3>
+  ${j.standings.length?j.standings.map((s,i)=>`<div class="score"><span class="who">${i+1}. ${avatarHTML(s,1)}<span class="nm">${esc(s.name)}</span> <small>${s.league.icon} ${s.league.name}</small></span><span class="pts">${s.weeklyPoints} • ${s.wins} فوز</span></div>`).join(''):'<p class="muted">لسا ما حدا لعب هذا الأسبوع، كون أول بطل!</p>'}
+  <button class="alt" onclick="eventsView()">رجوع</button></div>`;
+ }catch(e){alert(e.message);eventsView()}}
+function rewardsView(){clearInterval(poll);setSection('events');const h=hubCache;
+ $('app').innerHTML=header()+`<div class="card" style="text-align:center"><h3 style="justify-content:center">🎁 جوائز يومية وعجلة حظ</h3>
+ <p>سلسلة دخولك: <b>${h?h.loginStreak:0} يوم 🔥</b></p>
+ <button class="gold" ${h&&h.loginClaimed?'disabled':''} onclick="claimLogin()">${h&&h.loginClaimed?'استلمت جائزة اليوم ✅':'استلم جائزة الدخول اليومية ⭐'}</button>
+ <div class="wheel" id="wheel"></div>
+ <button ${h&&h.wheelSpun?'disabled':''} onclick="spinWheel(this)">${h&&h.wheelSpun?'دوّرت اليوم، ارجع بكرا 🎡':'دوّر عجلة الحظ 🎡'}</button>
+ <p class="muted" id="wheelmsg"></p>
+ <button class="alt" onclick="eventsView()">رجوع</button></div>`;
+ if(!h)refreshHub().then(()=>{if(document.getElementById('wheel'))rewardsView()})}
+async function claimLogin(){try{const j=await api('claimlogin',{});hubCache=j.hub;await loadMe();alert('مبروك! +'+j.reward+' نجمة ⭐ سلسلتك '+j.streak+' يوم');rewardsView()}catch(e){alert(e.message)}}
+let wheelBusy=false;
+async function spinWheel(btn){if(wheelBusy)return;wheelBusy=true;btn.disabled=true;
+ try{const j=await api('spinwheel',{});const w=$('wheel');
+  w.style.transform=`rotate(${1440+(7-j.index)*45+22}deg)`;
+  setTimeout(async()=>{$('wheelmsg').textContent='مبروك! ربحت '+j.reward+' نجمة ⭐';await loadMe();refreshHub();wheelBusy=false},3300);
+ }catch(e){alert(e.message);wheelBusy=false;btn.disabled=false}}
+/* ===== room chat + voice (WebRTC mesh, signaling via server polling) ===== */
+let voiceOn=false,voiceStream=null,peers={},seenSignals=new Set(),chatSig='';
+async function sendChat(text){const inp=$('chatinput');const t=(text||(inp?inp.value:'')).trim();if(!t)return;
+ if(inp)inp.value='';
+ try{const j=await api('chat',{code:roomCode,text:t});if(room){room.state.chat=j.chat;updateChatDOM(true)}}catch(e){alert(e.message)}}
+function chatHTML(st){const msgs=st.chat||[];
+ return `<div class="chatbox"><h3>💬 دردشة الغرفة</h3>
+ <div class="quickchat">${['أهلًا! 👋','أحسنت! 👏','قربت! 🔥','حظ أوفر 🍀','يلا نبدأ! 🚀','😂'].map(q=>`<button class="alt" onclick="sendChat('${q}')">${q}</button>`).join('')}</div>
+ <div class="chatmsgs" id="chatmsgs">${msgs.map(m=>`<div class="chatmsg ${m.from===me.id?'mine':''}"><b>${esc(m.name)}</b>${esc(m.text)}</div>`).join('')||'<p class="muted">لسا ما في رسائل، سلّم على رفقاتك 👋</p>'}</div>
+ <div class="row"><input id="chatinput" maxlength="160" placeholder="اكتب رسالة…" aria-label="رسالة دردشة" onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">إرسال</button></div>
+ <button class="alt micbtn ${voiceOn?'on':''}" id="micbtn" onclick="toggleVoice()">${voiceOn?'🎙️ المايك شغال، اكبس للكتم':'🎙️ افتح المايك واحكي مع رفقاتك'}</button>
+ <p class="muted" id="voicestatus">${voiceOn?'الصوت شغال بينك وبين من فتح مايكه بالغرفة':'الحكي الصوتي اختياري، بيطلب إذن المايك من متصفحك'}</p></div>`}
+function updateChatDOM(force){const box=$('chatmsgs');if(!box||!room)return;
+ const sig=JSON.stringify(room.state.chat||[]);if(!force&&sig===chatSig)return;chatSig=sig;
+ box.innerHTML=(room.state.chat||[]).map(m=>`<div class="chatmsg ${m.from===me.id?'mine':''}"><b>${esc(m.name)}</b>${esc(m.text)}</div>`).join('')||'<p class="muted">لسا ما في رسائل</p>';
+ box.scrollTop=box.scrollHeight}
+async function signal(to,type,data){try{await api('signal',{code:roomCode,to,type,data})}catch(e){}}
+function peerFor(id){if(peers[id])return peers[id];
+ const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]});
+ peers[id]=pc;
+ if(voiceStream)voiceStream.getTracks().forEach(t=>pc.addTrack(t,voiceStream));
+ pc.onicecandidate=e=>{if(e.candidate)signal(id,'ice',e.candidate.toJSON())};
+ pc.ontrack=e=>{let a=document.getElementById('vaudio-'+id);
+  if(!a){a=document.createElement('audio');a.id='vaudio-'+id;a.autoplay=true;a.playsInline=true;document.body.appendChild(a)}
+  a.srcObject=e.streams[0];a.play().catch(()=>{})};
+ pc.onconnectionstatechange=()=>{const el=$('voicestatus');if(el&&voiceOn)el.textContent='الصوت: '+pc.connectionState};
+ return pc}
+async function connectVoicePeers(){if(!voiceOn||!room)return;
+ for(const p of room.players){if(p.id===me.id||p.bot)continue;
+  const pc=peerFor(p.id);
+  if(me.id<p.id&&pc.signalingState==='stable'&&!pc._offered){pc._offered=true;
+   try{const offer=await pc.createOffer();await pc.setLocalDescription(offer);signal(p.id,'offer',pc.localDescription.toJSON())}catch(e){pc._offered=false}}}}
+async function handleSignals(sigs){if(!sigs||!sigs.length)return;const fresh=sigs.filter(s=>!seenSignals.has(s.id));
+ if(!fresh.length)return;fresh.forEach(s=>seenSignals.add(s.id));
+ api('signalack',{code:roomCode,ids:fresh.map(s=>s.id)}).catch(()=>{});
+ for(const s of fresh){if(!voiceOn&&s.type!=='bye')continue;
+  try{const pc=peerFor(s.from);
+   if(s.type==='offer'){await pc.setRemoteDescription(s.data);const ans=await pc.createAnswer();await pc.setLocalDescription(ans);signal(s.from,'answer',pc.localDescription.toJSON())}
+   else if(s.type==='answer'){if(pc.signalingState!=='stable')await pc.setRemoteDescription(s.data)}
+   else if(s.type==='ice'){await pc.addIceCandidate(s.data)}
+   else if(s.type==='bye'){pc.close();delete peers[s.from];const a=document.getElementById('vaudio-'+s.from);if(a)a.remove()}
+  }catch(e){}}}
+async function toggleVoice(){
+ if(voiceOn){voiceOn=false;
+  if(room)for(const p of room.players)if(p.id!==me.id&&!p.bot)signal(p.id,'bye',{});
+  Object.values(peers).forEach(pc=>pc.close());peers={};
+  if(voiceStream)voiceStream.getTracks().forEach(t=>t.stop());voiceStream=null;
+  document.querySelectorAll('audio[id^=vaudio-]').forEach(a=>a.remove());
+  lastRoomSig='';if(room)renderRoom(true);return}
+ try{voiceStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
+  voiceOn=true;lastRoomSig='';if(room)renderRoom(true);connectVoicePeers();
+ }catch(e){alert('ما قدرنا نفتح المايك. اسمح للمتصفح باستخدام الميكروفون وجرّب مرة تانية.')}}
+async function toggleTeamMode(){try{await api('setteam',{code:roomCode,toggle:true});loadRoom()}catch(e){alert(e.message)}}
+async function switchTeam(pid){try{await api('setteam',{code:roomCode,player:pid});loadRoom()}catch(e){alert(e.message)}}
+
 boot();
 </script></body></html>
