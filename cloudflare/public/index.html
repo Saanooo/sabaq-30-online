@@ -1508,8 +1508,10 @@ html body .topbar:not(.mini){background:linear-gradient(125deg,var(--mr-navy2) 0
 html body .topbar:not(.mini) button.gearbtn:not(.shareiconbtn){border-color:rgba(186,225,255,.65)!important;box-shadow:0 8px 20px rgba(3,12,28,.45)!important}
 
 /* ===== 2026-12-29 د: البار الكامل بخيار اللعب بس، يختفي أثناء السكرول ويرجع عند الوقوف ===== */
-html body .topbar:not(.mini){transition:transform .32s ease,opacity .32s ease;will-change:transform,opacity}
-html body .topbar:not(.mini).scrollhide{transform:translateY(calc(-100% - 18px));opacity:0;pointer-events:none}
+/* الظهور: نزول ناعم بمنحنى مريح يستقر بهدوء */
+html body .topbar:not(.mini){transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease-out;will-change:transform,opacity}
+/* الاختفاء: انزلاق لفوق مع تلاشٍ تدريجي وانكماش خفيف، بأنيميشن واضح مو لحظي */
+html body .topbar:not(.mini).scrollhide{transform:translateY(calc(-100% - 18px)) scale(.98);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .38s ease-in}
 @media(prefers-reduced-motion:reduce){html body .topbar:not(.mini){transition:none}}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
