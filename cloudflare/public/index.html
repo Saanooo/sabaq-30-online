@@ -1479,6 +1479,21 @@ html body button:not([class]):not([class]):not([class]):not([class]):not([class]
  html body .chesscard.chesscard.chesscard.chesscard.chesscard.chesscard .chessside>button:hover,html body .chesscard.chesscard.chesscard.chesscard.chesscard.chesscard .chessside>button:active{background:rgba(255,255,255,.22)!important}
  html body .chesscard.chesscard.chesscard.chesscard.chesscard.chesscard .chessside>button svg{fill:#facc15!important;color:#facc15!important}
 }
+
+/* ===== جوال 2026-12-29 ب: كل شاشات اللعب بلا بار أبيض كبير (ملف شخصي+إعدادات بس) ورقعة شطرنج منصّصة ===== */
+@media(max-width:899px){
+ html body .topbar.mini{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;width:100%!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:8px!important;padding:2px 2px 6px!important;margin:0 0 6px!important;border-radius:0!important}
+ html body .topbar.mini .shareiconbtn,html body .topbar.mini .xpmini{display:none!important}
+ html body .topbar.mini .gearbtn{width:40px!important;height:40px!important;min-height:40px!important;flex:none!important}
+ html body .topbar.mini .miniava.miniava.miniava.miniava.miniava.miniava.miniava{flex:none!important;width:42px!important;height:42px!important;min-height:42px!important;padding:1px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ html body .topbar.mini .miniava .avatar{width:40px!important;height:40px!important}
+ html:has(.chesscard) body .wrap{padding-inline:6px!important;overflow-x:clip!important}
+ html body .card.chesscard.chesscard.chesscard{width:100%!important;max-width:100%!important;left:auto!important;right:auto!important;transform:none!important;margin-inline:auto!important;box-sizing:border-box!important}
+ html body .chesscard.chesscard .chesslayout{width:100%!important;align-items:center!important}
+ html body .chesscard.chesscard .chessmain{width:100%!important;align-items:center!important}
+ html body .chesscard.chesscard .chessboardwrap{width:100%!important;max-width:100%!important;margin-inline:auto!important;box-sizing:border-box!important}
+ html body .chesscard.chesscard .chessboard{width:100%!important;margin-inline:auto!important;box-sizing:border-box!important}
+}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
@@ -2363,8 +2378,8 @@ function homeExtrasHTML(){const c=playerCard;let h='';
  if(c)h+=`<section class="card homecard playercard"><h3>${flatIc('chart','#facc15')} بطاقة لاعب</h3><div class="stats"><div class="stat"><div class="v">${ic('flame','#ff8a3d')} ${c.winStreak||0}</div><div class="k">سلسلة فوز</div></div><div class="stat"><div class="v">${c.accuracy||0}%</div><div class="k">دقة الإجابات</div></div><div class="stat"><div class="v">${esc(c.strongest?c.strongest.cat:'—')}</div><div class="k">أقوى قسم</div></div><div class="stat"><div class="v">${(c.expertCats||[]).length}</div><div class="k">قسم خبير</div></div></div><button class="alt" onclick="profileView()">شوف بطاقتك كاملة</button></section>`;
  return h}
 async function quickRoom(){try{const j=await api('quickroom',{});enterRoom(j.code);if(j.waiting)setTimeout(()=>alert('عم نلاقيلك خصم جاهز… أول ما يدخل لاعب بتبدأ المباراة فورًا'),350)}catch(e){alert(e.message)}}
-async function qodView(){clearInterval(poll);setSection('events');window.scrollTo({top:0,left:0,behavior:'instant'});$('app').innerHTML=header()+'<div class="card qodcard"><h3>'+ic('sparkles')+' سؤال اليوم</h3><p class="muted">عم نجيب سؤال اليوم…</p></div>';try{qodState=await api('dailyquestion');renderQod()}catch(e){alert(e.message);home()}}
-function renderQod(){const d=qodState;let h=header()+'<div class="card qodcard gamecard"><h3>'+flatIc('sparkles','#7c3aed')+' سؤال اليوم المميز</h3>';
+async function qodView(){clearInterval(poll);setSection('events');window.scrollTo({top:0,left:0,behavior:'instant'});$('app').innerHTML=header(true)+'<div class="card qodcard"><h3>'+ic('sparkles')+' سؤال اليوم</h3><p class="muted">عم نجيب سؤال اليوم…</p></div>';try{qodState=await api('dailyquestion');renderQod()}catch(e){alert(e.message);home()}}
+function renderQod(){const d=qodState;let h=header(!d.done&&!!d.question)+'<div class="card qodcard gamecard"><h3>'+flatIc('sparkles','#7c3aed')+' سؤال اليوم المميز</h3>';
  if(d.done||!d.question)h+='<div class="big">جاوبت سؤال اليوم '+ic('check','#16a34a')+'</div><p style="text-align:center" class="muted">رجع بكرا لسؤال جديد ونجوم مضاعفة.</p>';
  else{const q=d.question;h+=`<p style="text-align:center"><span class="streakchip">${ic('star','#d97706')} جائزة صح: ${d.reward} نجمة ×2</span></p><div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div>${questionVisualHTML(q)}<div class="big">${flatText(q.q)}</div>`+q.options.map((o,i)=>`<button class="opt" onclick="qodAnswer(${i},this)"><span class="letter">${['أ','ب','ج','د'][i]||'•'}</span>${flatText(o)}</button>`).join('')}
  h+='<button class="alt" onclick="home()">رجوع للرئيسية</button></div>';$('app').innerHTML=h}
@@ -2389,7 +2404,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
  if(!force&&sig===lastRoomSig&&$('app').firstChild){updateTimers();updateChatDOM();return}
  lastRoomSig=sig;
  const playing=st.phase!=='lobby';
- let h=header(playing)+`<div class="card ${playing?'gamecard ':''}${st.mode==='kids'?'kidsmode kidscard':''}">`+(playing
+ let h=header(true)+`<div class="card ${playing?'gamecard ':''}${st.mode==='kids'?'kidsmode kidscard':''}">`+(playing
   ?`<div class="pstrip">`+ps.map(p=>`<span class="pchip ${st.mode==='know'&&st.knowTurn===p.id&&st.phase!=='reveal'?'turn':''}" title="${esc(p.name)}">${avatarHTML(p,1)}<b>${p.score}</b>${st.teamMode?`<span class="teambadge team${st.teams?.[p.id]??0}">فريق ${(st.teams?.[p.id]??0)+1}</span>`:''}${st.mode==='know'&&st.knowErrors?`<span class="hearts">${flatIc('heart','#f87171','flatic').repeat(Math.max(0,3-(st.knowErrors[p.id]||0)))}${flatIc('heart','#475569','flatic').repeat(Math.min(3,st.knowErrors[p.id]||0))}</span>`:''}${st.mode==='auction'&&st.passed&&st.passed[p.id]?'<span class="passbadge">انسحب</span>':''}</span>`).join('')+`</div>`
   :`<div class="roomcode">رمز الغرفة<b>${room.code}</b></div>`+ps.map(p=>`<div class="score"><span class="who">${avatarHTML(p,1)}${nameSpan(p)} ${p.id===st.host?ic('crown'):''} ${st.teamMode?`<span class="teambadge team${st.teams?.[p.id]??0}">فريق ${(st.teams?.[p.id]??0)+1}</span>`:''} ${st.teamMode&&st.host===me.id?`<button style="width:auto;min-height:32px;padding:4px 10px;font-size:12px" onclick="switchTeam(${p.id})">بدّل فريق</button>`:''}</span><span class="pts">${ic('trophy')} ${p.score}</span></div>`).join(''));
  if(st.teamMode)h+=`<div class="teamscore ${playing?'compact':''}"><div class="t0">${flatIc('dot','#38bdf8','flatic')} فريق 1: ${st.teamScores?st.teamScores[0]:0}</div><div class="t1">${flatIc('dot','#f87171','flatic')} فريق 2: ${st.teamScores?st.teamScores[1]:0}</div></div>`;
@@ -2593,7 +2608,7 @@ function eventsView(){clearInterval(poll);setSection('events');
  </div></div>`;
  if(!hubCache)refreshHub().then(()=>{if(section==='events'&&document.body.innerText.includes('البطولة والدوريات والجوائز'))eventsView()})}
 async function dailyView(){clearInterval(poll);setSection('events');window.scrollTo({top:0,left:0,behavior:'instant'});
- $('app').innerHTML=header()+'<div class="card"><h3>'+ic('calendar')+' التحدي اليومي</h3><p class="muted">عم نجيب أسئلة اليوم…</p></div>';
+ $('app').innerHTML=header(true)+'<div class="card"><h3>'+ic('calendar')+' التحدي اليومي</h3><p class="muted">عم نجيب أسئلة اليوم…</p></div>';
  try{dailyState=await api('daily');renderDaily()}catch(e){alert(e.message);home()}}
 function renderDaily(){const d=dailyState;let h=header(!d.done&&!!d.question)+'<div class="card'+(!d.done&&d.question?' gamecard':'')+'"><h3>'+ic('calendar')+' التحدي اليومي</h3>';
  if(d.done){h+=`<div class="big">خلصت تحدي اليوم ${ic('check','#4ade80')}</div><p style="text-align:center">نتيجتك <b>${d.score}</b> نقطة • صح ${d.correct!==undefined?d.correct:Math.round(d.score/20)}/${d.total}</p>${inventory['daily-retry']?`<button class="gold" onclick="useBoost('daily-retry')">${ic('refresh','#eef2f8')} أعد التحدي اليومي (عندك ${inventory['daily-retry']})</button>`:''}`;
