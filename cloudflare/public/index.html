@@ -1506,6 +1506,11 @@ html body button:not([class]):not([class]):not([class]):not([class]):not([class]
 /* ===== 2026-12-29 ج: خلفية حاوية البار العلوي الكامل كحلية متناسقة (المربعات الداخلية كما هي) ===== */
 html body .topbar:not(.mini){background:linear-gradient(125deg,var(--mr-navy2) 0%,#124a8a 48%,#0f7fc0 76%,var(--mr-teal) 100%)!important;border:1px solid rgba(125,211,252,.55)!important;box-shadow:0 18px 42px rgba(16,42,77,.30)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html body .topbar:not(.mini) button.gearbtn:not(.shareiconbtn){border-color:rgba(186,225,255,.65)!important;box-shadow:0 8px 20px rgba(3,12,28,.45)!important}
+
+/* ===== 2026-12-29 د: البار الكامل بخيار اللعب بس، يختفي أثناء السكرول ويرجع عند الوقوف ===== */
+html body .topbar:not(.mini){transition:transform .32s ease,opacity .32s ease;will-change:transform,opacity}
+html body .topbar:not(.mini).scrollhide{transform:translateY(calc(-100% - 18px));opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){html body .topbar:not(.mini){transition:none}}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
@@ -1520,6 +1525,9 @@ function updateTimers(){if(!room||!room.state||!room.state.deadline)return;const
  document.querySelectorAll('[data-tbar]').forEach(e=>{const total=+e.dataset.tbar||30;e.style.width=Math.min(100,left/total*100)+'%';const par=e.parentElement;if(par)par.classList.toggle('low',left<=(total<=10?3:5))})}
 setInterval(updateTimers,100);
 const $=id=>document.getElementById(id);
+/* البار العلوي الكامل (بخيار اللعب بس): يختفي أثناء السكرول لتحت أو لفوق، ويرجع بس يوقف التمرير */
+let _tbScrollT=null,_tbRaf=false;
+window.addEventListener('scroll',()=>{if(_tbRaf)return;_tbRaf=true;requestAnimationFrame(()=>{_tbRaf=false;const tb=document.querySelector('.topbar:not(.mini)');if(!tb)return;if(window.scrollY<=4){tb.classList.remove('scrollhide');clearTimeout(_tbScrollT);return}tb.classList.add('scrollhide');clearTimeout(_tbScrollT);_tbScrollT=setTimeout(()=>{const t=document.querySelector('.topbar:not(.mini)');if(t)t.classList.remove('scrollhide')},220)})},{passive:true});
 
 /* أيقونات SVG فلات ملونة مرسومة داخل الصفحة */
 const ICON_PATHS={
@@ -1863,7 +1871,7 @@ const AV_ICON={phoenix:['flame','#ff8a3d'],dragon:['flame','#4ade80'],lion:['cro
 let settings={music:true,sfx:true};
 try{const _sv=JSON.parse(localStorage.getItem('s30settings')||'{}');if(typeof _sv.music==='boolean')settings.music=_sv.music;if(typeof _sv.sfx==='boolean')settings.sfx=_sv.sfx}catch(e){}
 function saveSettings(){localStorage.setItem('s30settings',JSON.stringify(settings))}
-function setSection(s){const changed=section!==s;section=s;if(changed){const a=$('app');if(a){a.classList.remove('page-in');void a.offsetWidth;a.classList.add('page-in')}}}
+function setSection(s){const changed=section!==s;section=s;if(changed){window.scrollTo({top:0,left:0,behavior:'instant'});const a=$('app');if(a){a.classList.remove('page-in');void a.offsetWidth;a.classList.add('page-in')}}}
 /* صوت مولّد بالمتصفح: موسيقى خلفية هادئة + مؤثرات، تبدأ بعد أول تفاعل */
 let AC=null,musicTimer=null,masterGain=null,noteStep=0;
 function audioCtx(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();masterGain=AC.createGain();masterGain.gain.value=.5;masterGain.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
@@ -2354,7 +2362,7 @@ function renderNav(){const n=$('bottomnav');if(!n)return;if(!me||section==='logi
 <button class="${section==='friends'?'on':''}" onclick="friendsView()"><span class="navic">${ic('users',section==='friends'?'#3a2700':'#bcd6f5')}${pendingChallenges?'<span class="navbadge">'+pendingChallenges+'</span>':''}</span>الأصدقاء</button>
 <button class="${section==='shop'?'on':''}" onclick="shopView()"><span class="navic">${ic('cart',section==='shop'?'#fff':'#8b93a5')}</span>المتجر</button>
 <button class="${section==='board'?'on':''}" onclick="boardView()"><span class="navic">${ic('trophy',section==='board'?'#fff':'#8b93a5')}</span>الصدارة</button></div>`}
-function header(compact){renderNav();const xp=me.points%500,xpProg=Math.min(100,Math.round(xp/5));if(compact)return `<div class="topbar mini"><button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button><button class="gearbtn shareiconbtn" onclick="shareGame(this)" title="شارك اللعبة / ادعُ رفقاتك" aria-label="شارك اللعبة">${ic('share','#fff')}</button><span class="xpmini" title="عدّاد الخبرة">مستوى ${me.level}<span class="lvlbar"><div style="width:${xpProg}%"></div></span>خبرة ${xp}/500</span><button class="miniava" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}</button></div>`;const prog=Math.min(100,Math.round((me.points%500)/5));return `<div class="topbar">
+function header(compact){renderNav();const xp=me.points%500,xpProg=Math.min(100,Math.round(xp/5));if(compact)return `<div class="topbar mini"><button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button><button class="gearbtn shareiconbtn" onclick="shareGame(this)" title="شارك اللعبة / ادعُ رفقاتك" aria-label="شارك اللعبة">${ic('share','#fff')}</button><span class="xpmini" title="عدّاد الخبرة">مستوى ${me.level}<span class="lvlbar"><div style="width:${xpProg}%"></div></span>خبرة ${xp}/500</span><button class="miniava" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}</button></div>`;if(section!=='play')return'';const prog=Math.min(100,Math.round((me.points%500)/5));return `<div class="topbar">
 <button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button>
 <button class="gearbtn shareiconbtn" onclick="shareGame(this)" title="شارك اللعبة / ادعُ رفقاتك" aria-label="شارك اللعبة">${ic('share','#fff')}</button>
 <button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}<span class="who">${nameSpan(me,me.dev?' • المطوّر':'')}<span class="toptitle">${ic(TITLE_ICON[me.title]||'medal','#ffd978')}<span class="tt">${esc(me.title||'لاعب جديد')}${playerCard&&playerCard.winStreak?' • سلسلة فوز '+playerCard.winStreak:''}</span></span><span class="lvlrow"><span class="lvlnum">${me.level}</span><span class="lvlbar"><div style="width:${prog}%"></div></span><span class="xpcount">خبرة ${xp}/500</span></span></span></button>
