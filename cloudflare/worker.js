@@ -255,11 +255,11 @@ async function loadSeen(st){await ensureSeen();const humans=humansOf(st);
   st.seen=rows.map(r=>r.qkey)}
 async function freshQuestion(st,mode,cat){
   if(!st.seen)await loadSeen(st);
-  let q=Q.newQuestion(mode,cat,new Set(st.seen),mode==='kids'?(st.kidsAge||'8-10'):(st.difficulty||'medium'));
+  st.expertRound=!!(mode==='category'&&cat&&(st.expertCats||[]).includes(cat));let q=Q.newQuestion(mode,cat,new Set(st.seen),mode==='kids'?(st.kidsAge||'8-10'):(st.expertRound?'pro':(st.difficulty||'medium')));
   if(q.exhausted){ // استُنفد البنك: إعادة خلط من جديد
     await ensureSeen();const humans=humansOf(st);
     if(humans.length)await run(`DELETE FROM seen_questions WHERE qkey LIKE ? AND user_id IN (${humans.map(()=>'?').join(',')})`,mode+'|%',...humans);st.seen=st.seen.filter(k=>!k.startsWith(mode+'|'));
-    q=Q.newQuestion(mode,cat,new Set(st.seen),mode==='kids'?(st.kidsAge||'8-10'):(st.difficulty||'medium'));
+    q=Q.newQuestion(mode,cat,new Set(st.seen),mode==='kids'?(st.kidsAge||'8-10'):(st.expertRound?'pro':(st.difficulty||'medium')));
   }
   st.seen.push(q.key);await ensureSeen();try{await run('INSERT OR IGNORE INTO generated_questions VALUES(?,?,?,?,?,?)',q.key,q.cat||mode,q.q,JSON.stringify(q.options||[]),q.answer??-1,now())}catch(e){}
   for(const id of humansOf(st))await run('INSERT OR IGNORE INTO seen_questions VALUES(?,?,?)',id,q.key,now());
@@ -289,17 +289,34 @@ function knowJudge(st,choice){
   const pid=st.knowTurn,correct=choice!==null&&choice!==undefined&&choice===st.question.answer;
   if(!correct)st.knowErrors[pid]=(st.knowErrors[pid]||0)+1;
   st.knowFlash={player:pid,choice:choice??null,correct,answer:st.question.answer,correctText:st.question.options[st.question.answer],timeout:choice===null||choice===undefined,errors:st.knowErrors[pid]};
-  st.phase='knowflash';st.deadline=now()+800;
+  recordAnswerDelta(st,pid,st.question.cat||'ماذا تعرف؟',correct);st.phase='knowflash';st.deadline=now()+800;
   return st.knowFlash;
 }
+
+/* ===== إضافات 2026-12-29: سلسلة فوز، بطاقة لاعب، خبير، سؤال اليوم، تحديات، غرفة سريعة ===== */
+function emptyPlayStats(){return{winStreak:0,bestStreak:0,answered:0,correct:0,cats:{}}}
+async function getPlayStats(uid){const v=await kvGet(uid,'playStats');return v&&typeof v==='object'?{...emptyPlayStats(),...v,cats:v.cats||{}}:emptyPlayStats()}
+async function savePlayStats(uid,v){await kvSet(uid,'playStats',v);return v}
+function expertCatsOf(stats){return Object.entries(stats.cats||{}).filter(([,c])=>c.correct>=25&&c.answered>0&&c.correct/c.answered>=.7).map(([k])=>k)}
+function strongestCatOf(stats){const rows=Object.entries(stats.cats||{}).filter(([,c])=>c.answered>0).sort((a,b)=>(b[1].correct-a[1].correct)||((b[1].correct/b[1].answered)-(a[1].correct/a[1].answered)));return rows.length?{cat:rows[0][0],answered:rows[0][1].answered,correct:rows[0][1].correct,accuracy:Math.round(rows[0][1].correct/rows[0][1].answered*100)}:null}
+function recordAnswerDelta(st,id,cat,correct){if(!id||id<0)return;st.statDelta=st.statDelta||{};const d=st.statDelta[id]=st.statDelta[id]||{answered:0,correct:0,cats:{}};d.answered++;if(correct)d.correct++;const k=String(cat||'عام').slice(0,40);const c=d.cats[k]=d.cats[k]||{answered:0,correct:0};c.answered++;if(correct)c.correct++}
+async function applyAnswerDelta(uid,d){if(!d)return getPlayStats(uid);const v=await getPlayStats(uid);v.answered+=d.answered||0;v.correct+=d.correct||0;for(const[k,c]of Object.entries(d.cats||{})){const x=v.cats[k]=v.cats[k]||{answered:0,correct:0};x.answered+=c.answered||0;x.correct+=c.correct||0}return savePlayStats(uid,v)}
+async function playerCardData(u){const stats=await getPlayStats(u.id);const fresh=await one('SELECT * FROM users WHERE id=?',u.id)||u;return{user:pubUser(fresh),league:leagueOf(fresh.points),winStreak:stats.winStreak||0,bestStreak:stats.bestStreak||0,answered:stats.answered||0,correct:stats.correct||0,accuracy:stats.answered?Math.round(stats.correct/stats.answered*100):0,strongest:strongestCatOf(stats),expertCats:expertCatsOf(stats),expertProgress:Object.entries(stats.cats||{}).map(([cat,c])=>({cat,correct:c.correct,answered:c.answered,accuracy:c.answered?Math.round(c.correct/c.answered*100):0,need:25,unlocked:c.correct>=25&&c.answered>0&&c.correct/c.answered>=.7})).sort((a,b)=>b.correct-a.correct).slice(0,6)}}
+async function questionOfDay(day){let q=await kvGet(0,'qod:'+day);if(q&&q.q)return q;const seen=new Set();let item=Q.newQuestion('know',null,seen,'hard');let guard=0;while((item.exhausted||!item.options||item.options.length<2)&&guard++<20)item=Q.newQuestion('know',null,seen,'hard');q={day,q:item.q,options:item.options,answer:item.answer,cat:item.cat||'عام',visual:item.visual||null,reward:100};await kvSet(0,'qod:'+day,q);return q}
+async function pendingChallengeCount(uid){await ensureFeatures();const r=await one("SELECT COUNT(*) AS c FROM challenges WHERE to_id=? AND status='pending'",uid);return r?r.c:0}
+async function loadExpertCats(st){const set=new Set();for(const id of humansOf(st)){const stats=await getPlayStats(id);expertCatsOf(stats).forEach(c=>set.add(c))}st.expertCats=[...set];return st.expertCats}
+async function startRoomState(r){const st=r.state;st.modes=(st.modes||[]).filter(m=>MODES.some(x=>x[0]===m));if(!st.modes.length)st.modes=['know','bell','tf'];st.scores={};st.players.forEach(id=>st.scores[id]=0);st.modeIndex=0;st.round=0;st.category=null;st.statDelta={};st.streakInfo={};st.finishedApplied=false;await loadSeen(st);await loadExpertCats(st);await startRound(st);await saveRoom(r)}
+
 async function finishMatch(st){
-  st.phase='finished';
+  if(st.finishedApplied)return;st.finishedApplied=true;st.phase='finished';
   const sorted=[...st.players].sort((a,b)=>(st.scores[b]||0)-(st.scores[a]||0));
   st.teamScores=teamScores(st);st.winnerTeam=st.teamMode?(st.teamScores[0]===st.teamScores[1]?null:(st.teamScores[0]>st.teamScores[1]?0:1)):null;
   const isWinner=id=>st.teamMode?st.teams?.[id]===st.winnerTeam:id===sorted[0];
   st.winner=st.teamMode?(sorted.find(id=>isWinner(id))??sorted[0]):sorted[0];
   st.soloBonus=st.solo&&st.winner!==BOT_ID?diffOf(st).bonus:0;
-  for(const id of st.players){if(id===BOT_ID)continue;const bonus=isWinner(id)?50+(st.solo?diffOf(st).bonus:0):0;
+  const soleWinner=!st.teamMode&&sorted.length>1&&(st.scores[sorted[0]]||0)>(st.scores[sorted[1]]||0);
+  st.streakInfo={};
+  for(const id of st.players){if(id===BOT_ID)continue;const won=st.teamMode?isWinner(id):soleWinner&&id===sorted[0];const stats=await applyAnswerDelta(id,st.statDelta&&st.statDelta[id]);stats.winStreak=won?(stats.winStreak||0)+1:0;stats.bestStreak=Math.max(stats.bestStreak||0,stats.winStreak);await savePlayStats(id,stats);const streakBonus=won?Math.min(100,stats.winStreak*10):0;st.streakInfo[id]={streak:stats.winStreak,best:stats.bestStreak,bonus:streakBonus};const bonus=(isWinner(id)?50+(st.solo?diffOf(st).bonus:0):0)+streakBonus;
    const inv=await getInv(id);const mult=inv.boostActive?2:1;if(mult===2){delete inv.boostActive;await setInv(id,inv);st.boostUsed=st.boostUsed||{};st.boostUsed[id]=true}
    await run('UPDATE users SET points=points+?,stars=stars+?,games=games+1,wins=wins+? WHERE id=?',(st.scores[id]||0)*mult,((st.scores[id]||0)+bonus)*mult,isWinner(id)?1:0,id);await recordWeekly(id,(st.scores[id]||0)*mult,isWinner(id));if(isWinner(id)){if(st.solo&&(st.difficulty==='hard'||st.difficulty==='pro'))await bumpStat(id,'soloHardWins');if(st.solo&&st.difficulty==='pro')await bumpStat(id,'soloProWins');if(!st.solo)await bumpStat(id,'pvpWins')}await checkAwards(id)}
 }
@@ -317,11 +334,11 @@ function reveal(st){
     if(st.bidder)st.scores[st.bidder]=(st.scores[st.bidder]||0)+(pts||-10);
     correctText=`أصاب ${good} من ${st.currentBid}`;
   }else if(mode==='order'){
-    for(const id of st.players){const a=st.answers[id];if(a&&JSON.stringify(a)===JSON.stringify(q.correct))st.scores[id]=(st.scores[id]||0)+20}
+    for(const id of st.players){const a=st.answers[id];const ok=!!(a&&JSON.stringify(a)===JSON.stringify(q.correct));if(a)recordAnswerDelta(st,id,q.cat||'رتّبها',ok);if(ok)st.scores[id]=(st.scores[id]||0)+20}
     correctText=q.correct.join(' ← ');
   }else{
-    const base=mode==='golden'?30:mode==='category'?20:10;
-    for(const id of st.players){const a=st.answers[id];if(a&&a.choice===q.answer){const speed=mode==='kids'?0:Math.max(0,Math.round((st.deadline-a.at)/3000));st.scores[id]=(st.scores[id]||0)+base+speed}else if(mode==='bell'&&a&&a.choice!==undefined)st.scores[id]=(st.scores[id]||0)-5}
+    const base=mode==='golden'?30:mode==='category'?(st.expertRound?30:20):10;
+    for(const id of st.players){const a=st.answers[id];if(a&&a.choice!==undefined)recordAnswerDelta(st,id,q.cat||mode,a.choice===q.answer);if(a&&a.choice===q.answer){const speed=mode==='kids'?0:Math.max(0,Math.round((st.deadline-a.at)/3000));st.scores[id]=(st.scores[id]||0)+base+speed}else if(mode==='bell'&&a&&a.choice!==undefined)st.scores[id]=(st.scores[id]||0)-5}
     correctText=q.options[q.answer];
   }
   st.phase='reveal';st.reveal={correctText,answer:q.answer};st.deadline=now()+(mode==='tf'?1200:3500);
@@ -390,6 +407,7 @@ async function ensureFeatures(){if(featReady)return;
  await run('CREATE TABLE IF NOT EXISTS daily_results(user_id INTEGER,day TEXT,score INTEGER,correct INTEGER,total INTEGER,created INTEGER,PRIMARY KEY(user_id,day))');
  try{await run("ALTER TABLE users ADD COLUMN name_color TEXT DEFAULT ''")}catch(e){}
  try{await run("ALTER TABLE users ADD COLUMN profile_bg TEXT DEFAULT ''")}catch(e){}
+ await run('CREATE TABLE IF NOT EXISTS challenges(id INTEGER PRIMARY KEY,from_id INTEGER,to_id INTEGER,room_code TEXT,status TEXT,created INTEGER)');
  await run('CREATE TABLE IF NOT EXISTS weekly_scores(user_id INTEGER,week TEXT,points INTEGER DEFAULT 0,wins INTEGER DEFAULT 0,games INTEGER DEFAULT 0,PRIMARY KEY(user_id,week))');
  featReady=true}
 async function kvGet(uid,k){await ensureFeatures();const r=await one('SELECT value FROM feature_kv WHERE user_id=? AND key=?',uid,k);try{return r?JSON.parse(r.value):null}catch{return null}}
@@ -402,11 +420,11 @@ async function weeklyRows(week){await ensureFeatures();const rows=await all('SEL
 async function hubData(u){await ensureFeatures();const day=dayKey(),week=weekKey();
  const daily=await one('SELECT * FROM daily_results WHERE user_id=? AND day=?',u.id,day);
  const weekly=await one('SELECT * FROM weekly_scores WHERE user_id=? AND week=?',u.id,week);
- const streak=await kvGet(u.id,'loginStreak')||{count:0,last:''};
+ const streak=await kvGet(u.id,'loginStreak')||{count:0,last:''};const card=await playerCardData(u);
  return{day,week,league:leagueOf(u.points),leagues:LEAGUES,nextLeague:LEAGUES.find(l=>l.min>u.points)||null,
  dailyDone:!!daily,dailyScore:daily?daily.score:null,loginClaimed:await claimed(u.id,'login:'+day),loginStreak:streak.count||0,
  wheelSpun:await claimed(u.id,'wheel:'+day),weeklyPoints:weekly?weekly.points:0,weeklyWins:weekly?weekly.wins:0,
- promotion:(weekly?weekly.points:0)>=500?'مرشح للصعود هذا الأسبوع':(weekly?weekly.points:0)>=150?'في منطقة الأمان':'اجمع 150 نقطة أسبوعية لتأمين مكانك'}}
+ winStreak:card.winStreak,bestStreak:card.bestStreak,accuracy:card.accuracy,strongest:card.strongest,expertCats:card.expertCats,pendingChallenges:await pendingChallengeCount(u.id),qodDone:await claimed(u.id,'qod:'+day),promotion:(weekly?weekly.points:0)>=500?'مرشح للصعود هذا الأسبوع':(weekly?weekly.points:0)>=150?'في منطقة الأمان':'اجمع 150 نقطة أسبوعية لتأمين مكانك'}}
 
 /* ===== جوائز حصرية للمسابقات: تُربح باللعب فقط، لا تُشترى لا بالنجوم ولا بالمصاري ===== */
 const AWARDS=[
@@ -459,7 +477,7 @@ async function dailyFinish(u,sess,day){
  if(!existing)await run('INSERT INTO daily_results VALUES(?,?,?,?,?,?)',u.id,day,sess.score,sess.correct,sess.qs.length,now());
  else if(sess.score>existing.score)await run('UPDATE daily_results SET score=?,correct=?,total=? WHERE user_id=? AND day=?',sess.score,sess.correct,sess.qs.length,u.id,day);
  if(reward>0){await run('UPDATE users SET stars=stars+?,points=points+? WHERE id=?',reward,reward,u.id);await recordWeekly(u.id,reward,false)}
- if(!existing){await bumpStat(u.id,'dailyDone');if(sess.correct>=sess.qs.length)await bumpStat(u.id,'dailyPerfect')}
+ if(!existing){if(sess.statDelta)await applyAnswerDelta(u.id,sess.statDelta[u.id]);await bumpStat(u.id,'dailyDone');if(sess.correct>=sess.qs.length)await bumpStat(u.id,'dailyPerfect')}
  await checkAwards(u.id);
  return reward}
 async function useItemLogic(b,u){
@@ -530,7 +548,7 @@ const api={
   return json(200,{token:t,user:pubUser(await one('SELECT * FROM users WHERE id=?',info.meta.last_row_id))})},
  async login(b){const u=await one('SELECT * FROM users WHERE username=? AND pass=?',b.username,await hash(b.password||''));if(!u)return json(401,{error:'بيانات الدخول غير صحيحة'});
   const t=token();await run('INSERT INTO sessions VALUES(?,?)',t,u.id);return json(200,{token:t,user:pubUser(u)})},
- async me(b,u){return json(200,{user:pubUser(u),account:{nickname:displayName(u),nicknameIsDefault:displayName(u).startsWith('لاعب ')},owned:await owned(u.id),inventory:await getInv(u.id),items:ITEMS.filter(i=>i.excl!=='award').map(i=>({...i,price:priceFor(i,u.country)})),countries:Object.entries(COUNTRIES).map(([k,v])=>({code:k,name:v.name})),modes:MODES})},
+ async me(b,u){return json(200,{user:pubUser(u),account:{nickname:displayName(u),nicknameIsDefault:displayName(u).startsWith('لاعب ')},owned:await owned(u.id),inventory:await getInv(u.id),items:ITEMS.filter(i=>i.excl!=='award').map(i=>({...i,price:priceFor(i,u.country)})),countries:Object.entries(COUNTRIES).map(([k,v])=>({code:k,name:v.name})),modes:MODES,card:await playerCardData(u),pendingChallenges:await pendingChallengeCount(u.id)})},
  async setcountry(b,u){if(COUNTRIES[b.country])await run('UPDATE users SET country=? WHERE id=?',b.country,u.id);return json(200,{ok:true})},
  async developer(b,u){if(b.code!=='BO-HASSAN-2026')return json(403,{error:'كود غير صحيح'});await run('UPDATE users SET dev=1 WHERE id=?',u.id);
   for(const i of ITEMS)if(i.type!=='pack'&&!CONSUMABLES.includes(i.id))await run('INSERT OR IGNORE INTO purchases VALUES(?,?)',u.id,i.id);for(const id of CONSUMABLES)await addInv(u.id,id,3);return json(200,{ok:true})},
@@ -589,7 +607,7 @@ const api={
   r.state.modes=modes;if(['5-7','8-10','11-12'].includes(b.kidsAge))r.state.kidsAge=b.kidsAge;await saveRoom(r);return json(200,{ok:true})},
  async start(b,u){const r=await getRoom(b.code);if(!r||r.state.host!==u.id)return json(403,{error:'المضيف فقط'});
   if(r.state.players.length<2)return json(400,{error:'تحتاج لاعبين على الأقل'});if(r.state.teamMode&&(r.state.players.length!==4||[0,1].some(t=>r.state.players.filter(id=>r.state.teams?.[id]===t).length!==2)))return json(400,{error:'فرق 2 ضد 2 تحتاج 4 لاعبين، لاعبين بكل فريق'});
-  r.state.modes=(r.state.modes||[]).filter(m=>MODES.some(x=>x[0]===m));if(!r.state.modes.length)r.state.modes=['know','bell','tf'];r.state.scores={};r.state.players.forEach(id=>r.state.scores[id]=0);r.state.modeIndex=0;r.state.round=0;r.state.category=null;await loadSeen(r.state);await startRound(r.state);await saveRoom(r);return json(200,{ok:true})},
+  await startRoomState(r);return json(200,{ok:true})},
  async answer(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;await tick(st);
   if(st.phase==='question'&&st.mode==='know'){
     if(st.knowTurn!==u.id){await saveRoom(r);return json(400,{error:'مو دورك، انتظر سؤالك'})}
@@ -614,6 +632,14 @@ const api={
  async picks(b,u){const r=await getRoom(b.code);if(!r)return json(404,{error:'الغرفة غير موجودة'});const st=r.state;await tick(st);
   if(st.mode==='auction'&&st.bidder===u.id){st.picks=b.picks||[];if(b.done)reveal(st)}await saveRoom(r);return json(200,{ok:true})},
 
+
+ async playercard(b,u){return json(200,{card:await playerCardData(u)})},
+ async dailyquestion(b,u){const day=dayKey();const q=await questionOfDay(day);const done=await claimed(u.id,'qod:'+day);return json(200,{day,done,reward:q.reward,question:done?null:{q:q.q,options:q.options,cat:q.cat,visual:q.visual||null}})},
+ async dailyquestionanswer(b,u){const day=dayKey();const q=await questionOfDay(day);if(!(await claim(u.id,'qod:'+day)))return json(400,{error:'جاوبت سؤال اليوم أصلًا، رجع بكرا'});const correct=b.choice===q.answer;const delta={statDelta:{}};recordAnswerDelta(delta,u.id,q.cat,correct);await applyAnswerDelta(u.id,delta.statDelta[u.id]);let reward=0;if(correct){reward=q.reward;await run('UPDATE users SET stars=stars+?,points=points+40 WHERE id=?',reward,u.id);await recordWeekly(u.id,40,false);await checkAwards(u.id)}return json(200,{ok:true,correct,answer:q.answer,correctText:q.options[q.answer],reward,card:await playerCardData(u)})},
+ async challengefriend(b,u){await ensureFeatures();const fid=Number(b.id);if(!fid||fid===u.id)return json(400,{error:'اختر رفيقك'});const fr=await one("SELECT * FROM friends WHERE status='accepted' AND ((a=? AND b=?) OR (a=? AND b=?))",u.id,fid,fid,u.id);if(!fr)return json(403,{error:'التحدي للأصدقاء المقبولين بس، ضيفه صديق أولًا'});const existing=await one("SELECT * FROM challenges WHERE from_id=? AND to_id=? AND status='pending' ORDER BY id DESC",u.id,fid);if(existing)return json(200,{ok:true,code:existing.room_code,already:true});let code;do{code=String(Math.floor(1000+Math.random()*9000))}while(await getRoom(code));const st={host:u.id,players:[u.id],modes:['know','bell','tf'],phase:'lobby',scores:{[u.id]:0},kidsAge:'8-10',modeIndex:0,round:0,chat:[],signals:[],teamMode:false,teams:{[u.id]:0},challengeTo:fid};await run('INSERT INTO rooms VALUES(?,?,?,?)',code,u.id,JSON.stringify(st),now());const info=await run('INSERT INTO challenges(from_id,to_id,room_code,status,created) VALUES(?,?,?,?,?)',u.id,fid,code,'pending',now());return json(200,{ok:true,code,id:info.meta.last_row_id})},
+ async challenges(b,u){await ensureFeatures();const rows=await all('SELECT * FROM challenges WHERE to_id=? OR from_id=? ORDER BY id DESC LIMIT 30',u.id,u.id);const out=[];for(const r of rows){const otherId=r.from_id===u.id?r.to_id:r.from_id;const ou=await one('SELECT * FROM users WHERE id=?',otherId);out.push({id:r.id,code:r.room_code,status:r.status,incoming:r.to_id===u.id,created:r.created,user:ou?pubUser(ou):null})}return json(200,{challenges:out,pending:out.filter(x=>x.incoming&&x.status==='pending').length})},
+ async respondchallenge(b,u){await ensureFeatures();const r=await one('SELECT * FROM challenges WHERE id=? AND to_id=?',Number(b.id),u.id);if(!r)return json(404,{error:'التحدي غير موجود'});if(r.status!=='pending')return json(400,{error:'انتهى هالتحدي'});if(!b.accept){await run("UPDATE challenges SET status='declined' WHERE id=?",r.id);return json(200,{ok:true,declined:true})}const room=await getRoom(r.room_code);if(!room)return json(404,{error:'الغرفة غير موجودة'});if(room.state.phase!=='lobby')return json(400,{error:'المباراة بدأت'});if(!room.state.players.includes(u.id)){if(room.state.players.length>=4)return json(400,{error:'الغرفة ممتلئة'});room.state.players.push(u.id);room.state.scores[u.id]=0;room.state.teams=room.state.teams||{};room.state.teams[u.id]=(room.state.players.length-1)%2;await saveRoom(room)}await run("UPDATE challenges SET status='accepted' WHERE id=?",r.id);return json(200,{ok:true,code:r.room_code})},
+ async quickroom(b,u){const rows=await all('SELECT * FROM rooms ORDER BY created DESC LIMIT 100');for(const row of rows){let st;try{st=JSON.parse(row.state)}catch{continue}if(!st.quick||st.solo||st.type==='chess'||st.phase!=='lobby'||st.players.length!==1||st.players.includes(u.id)||now()-(st.quickAt||row.created)>10*60*1000)continue;const r={code:row.code,host:row.host,state:st};st.players.push(u.id);st.scores[u.id]=0;st.teams=st.teams||{};st.teams[u.id]=1;await startRoomState(r);return json(200,{code:row.code,matched:true,started:true})}let code;do{code=String(Math.floor(1000+Math.random()*9000))}while(await getRoom(code));const st={host:u.id,players:[u.id],modes:['know','bell','tf'],phase:'lobby',scores:{[u.id]:0},kidsAge:'8-10',modeIndex:0,round:0,chat:[],signals:[],teamMode:false,teams:{[u.id]:0},quick:true,quickAt:now()};await run('INSERT INTO rooms VALUES(?,?,?,?)',code,u.id,JSON.stringify(st),now());return json(200,{code,matched:false,waiting:true})},
  async hub(b,u){return json(200,await hubData(u))},
  async awards(b,u){return json(200,await awardsData(u))},
  async claimlogin(b,u){const day=dayKey();if(!(await claim(u.id,'login:'+day)))return json(400,{error:'استلمت جائزة اليوم'});
@@ -642,7 +668,7 @@ const api={
   const cur=sess.qs[sess.idx];const correct=b.choice===cur.answer;
   if(!correct&&sess.secondArmed){sess.secondArmed=false;await kvSet(u.id,'daily:'+day,sess);
    return json(200,{ok:true,correct:false,retry:true,answer:null,idx:sess.idx,total:sess.qs.length,score:sess.score,finished:false,removed:sess.removed||null,question:{q:cur.q,options:cur.options,cat:cur.cat,visual:cur.visual||null}})}
-  if(correct){sess.correct++;sess.score+=20}sess.idx++;sess.removed=null;sess.fiftyIdx=null;sess.secondArmed=false;await kvSet(u.id,'daily:'+day,sess);
+  sess.statDelta=sess.statDelta||{};recordAnswerDelta(sess,u.id,cur.cat||'التحدي اليومي',correct);if(correct){sess.correct++;sess.score+=20}sess.idx++;sess.removed=null;sess.fiftyIdx=null;sess.secondArmed=false;await kvSet(u.id,'daily:'+day,sess);
   let finished=false,reward=0;
   if(sess.idx>=sess.qs.length){finished=true;reward=await dailyFinish(u,sess,day)}
   return json(200,{ok:true,correct,answer:cur.answer,correctText:cur.options[cur.answer],idx:sess.idx,total:sess.qs.length,score:sess.score,finished,reward,
