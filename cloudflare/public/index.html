@@ -1397,6 +1397,88 @@ input:focus,select:focus{border-color:var(--mr-sky)!important;box-shadow:0 0 0 4
 .qodcard{background:linear-gradient(135deg,#f5f3ff,#eff6ff 58%,#fffbeb)!important;border:1px solid #c4b5fd!important}
 @media(min-width:900px){.homelayout{grid-template-columns:minmax(0,1fr) 320px!important}.wrap{padding-inline:22px}.card{padding:22px!important}}
 @media(max-width:640px){.wrap{padding:10px 10px 112px}.topbar{border-radius:20px!important}.card{border-radius:20px!important;padding:16px!important}.homebanner h2{font-size:22px!important}}
+
+/* ===== إصلاح تباين 2026-12-29: القاعدة العامة للأزرار كانت تغلب الألوان المخصصة ===== */
+/* أعمار العقول الصغيرة: وردي/أزرق/أخضر دائمًا، بالرئيسية وباللوبي، جوال وكمبيوتر */
+html body .kidsages.kidsages.kidsages.kidsages.kidsages.kidsages>button:nth-child(1){background:linear-gradient(145deg,#ec4899,#db2777)!important;border:1px solid #be185d!important;color:#fff!important}
+html body .kidsages.kidsages.kidsages.kidsages.kidsages.kidsages>button:nth-child(2){background:linear-gradient(145deg,#38bdf8,#2563eb)!important;border:1px solid #1d4ed8!important;color:#fff!important}
+html body .kidsages.kidsages.kidsages.kidsages.kidsages.kidsages>button:nth-child(3){background:linear-gradient(145deg,#4ade80,#16a34a)!important;border:1px solid #15803d!important;color:#fff!important}
+html body .kidsages.kidsages.kidsages.kidsages.kidsages.kidsages>button:hover{filter:brightness(.96)}
+html body .kidsages.kidsages.kidsages.kidsages.kidsages.kidsages>button.gold{border-color:#fff!important;box-shadow:0 0 0 3px rgba(16,42,77,.85) inset!important;color:#fff!important}
+html body .kidsages .kico .modeic,html body .kidsages .kico .flatic{background:rgba(255,255,255,.28)!important;color:#fff!important}
+html body .kidsages .kico svg{fill:#fff!important}
+/* مشاركة خضراء وإعدادات كحلية أعلى البروفايل وأثناء اللعب */
+html body .topbar button.gearbtn.gearbtn.gearbtn.gearbtn.shareiconbtn{background:linear-gradient(145deg,#22c55e,#15803d)!important;border:1px solid #15803d!important;color:#fff!important;box-shadow:0 8px 20px rgba(21,128,61,.30)!important}
+html body .topbar button.gearbtn.gearbtn.gearbtn.gearbtn:not(.shareiconbtn){background:var(--mr-navy)!important;border:1px solid var(--mr-navy)!important;color:#fff!important;box-shadow:0 8px 20px rgba(16,42,77,.28)!important}
+html body .topbar button.gearbtn.gearbtn.gearbtn.gearbtn svg{fill:#fff!important;color:#fff!important}
+/* بطاقة اللاعب كحلية داكنة فعلًا، نصوصها وقيمها بيضاء واضحة */
+html body .card.playercard.playercard,html body .homecard.playercard.playercard,html body .profcard.playercard.playercard{background:linear-gradient(135deg,var(--mr-navy2),#124a8a 58%,#0e7490)!important;color:#fff!important;border:1px solid rgba(125,211,252,.55)!important;box-shadow:0 20px 44px rgba(16,42,77,.30)!important}
+html body .playercard.playercard h3,html body .playercard.playercard .pname,html body .playercard.playercard b{color:#fff!important}
+html body .playercard.playercard .muted{color:#d7e9fb!important}
+html body .playercard.playercard .stat{background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.26)!important;color:#fff!important;box-shadow:none!important;padding:12px 6px!important}
+html body .playercard.playercard .stat .v{color:#fff!important;font-size:19px!important}
+html body .playercard.playercard .stat .k{color:#d7e9fb!important;font-size:12.5px!important}
+html body .playercard.playercard .setrow{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.20)!important;color:#fff!important;box-shadow:none!important}
+html body .playercard.playercard .setrow .muted{color:#d7e9fb!important}
+html body .playercard.playercard .expertbar{background:rgba(255,255,255,.22)!important}
+@media(max-width:640px){html body .playercard.playercard .stats{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}}
+/* أزرار ذهبية/زرقاء ومختارة ومشاركة وجرس ومايك ومجهّز: ألوانها المقصودة لا الفاتحة */
+html body button.gold.gold.gold.gold.gold.gold:not(.homegreen),html body button.blue.blue.blue.blue.blue.blue:not(.homeyellow){background:linear-gradient(145deg,#155e9c,#0ea5e9)!important;color:#fff!important;border:1px solid #0b6ea8!important;box-shadow:0 10px 24px rgba(14,165,233,.28)!important}
+html body .kidsages button.gold.gold{color:#fff!important}
+html body button.sharebtn.sharebtn.sharebtn.sharebtn.sharebtn.sharebtn{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border:1px solid #15803d!important;box-shadow:0 12px 28px rgba(21,128,61,.30)!important}
+html body button.sharebtn.sharebtn.sharebtn.sharebtn.sharebtn.sharebtn svg{fill:#fff!important}
+html body button.bellbtn.bellbtn.bellbtn.bellbtn.bellbtn.bellbtn{background:linear-gradient(145deg,#facc15,#f59e0b)!important;color:#3b2a05!important;border:1px solid #d97706!important;box-shadow:0 16px 36px rgba(245,158,11,.35)!important}
+html body button.bellbtn.bellbtn.bellbtn.bellbtn.bellbtn.bellbtn svg{fill:#3b2a05!important}
+html body button.micbtn.micbtn.micbtn.micbtn.micbtn.on{background:linear-gradient(145deg,#22c55e,#15803d)!important;color:#fff!important;border:1px solid #15803d!important}
+html body button.equippedbtn.equippedbtn.equippedbtn.equippedbtn.equippedbtn.equippedbtn,html body button.equippedbtn.equippedbtn.equippedbtn.equippedbtn.equippedbtn.equippedbtn:disabled{background:#dcfce7!important;color:#14532d!important;border:1px solid #22c55e!important;box-shadow:0 0 0 1px #22c55e inset!important;opacity:1!important}
+html body button.equippedbtn.equippedbtn.equippedbtn.equippedbtn.equippedbtn.equippedbtn svg{fill:#14532d!important}
+html body .mode.mode.mode.mode.mode.mode.on,html body .opt.opt.opt.opt.opt.opt.sel{background:#dbeafe!important;border:1px solid var(--mr-sky)!important;color:var(--mr-navy)!important;box-shadow:0 0 0 1px var(--mr-sky) inset!important}
+html body .shoptabs.shoptabs.shoptabs button.gold.gold.gold,html body .leaguetabs.leaguetabs.leaguetabs button.gold.gold.gold{background:linear-gradient(145deg,#155e9c,#0ea5e9)!important;color:#fff!important;border-color:#0b6ea8!important}
+/* شريط سفلي كحلي: أزراره شفافة ونصوصه فاتحة، النشط ذهبي */
+html body .nav.nav.nav.nav.nav.nav button{background:transparent!important;border:0!important;color:#bcd6f5!important;box-shadow:none!important}
+html body .nav.nav.nav.nav.nav.nav button:hover{background:rgba(255,255,255,.08)!important}
+html body .nav.nav.nav.nav.nav.nav button.on{color:#fff!important}
+html body .nav.nav.nav.nav.nav.nav button.on .navic{background:linear-gradient(145deg,var(--mr-gold2),var(--mr-gold))!important;color:#3a2700!important}
+html body .nav.nav.nav.nav.nav.nav button.on svg{fill:#3a2700!important}
+html body .nav.nav.nav.nav.nav.nav button:not(.on) svg{fill:#bcd6f5!important}
+/* زائد النجوم وأيقونة شرح الطور: تباين واضح على الفاتح */
+html body .plusbtn.plusbtn.plusbtn.plusbtn.plusbtn.plusbtn,html body .curchip .plusmini.plusmini{background:#dbeafe!important;border:1px solid #93c5fd!important;color:#1d4ed8!important;box-shadow:none!important}
+html body .plusbtn.plusbtn.plusbtn.plusbtn.plusbtn.plusbtn svg,html body .curchip .plusmini.plusmini svg{fill:#1d4ed8!important}
+html body .moderow .infobtn.infobtn{background:#fef3c7!important;border:1px solid #fcd34d!important;color:#b45309!important}
+html body .moderow .infobtn.infobtn svg{fill:#b45309!important}
+/* بانر الرئيسية الداكن: أزراره وحقل الإدخال يبقيان داكنين بنص أبيض */
+html body .homebanner.homebanner.homebanner.homebanner.homebanner button:not(.homeyellow):not(.homegreen){background:rgba(8,20,40,.38)!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important}
+html body .homebanner.homebanner.homebanner.homebanner.homebanner .row input{background:rgba(8,20,40,.42)!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important}
+html body .homebanner.homebanner.homebanner.homebanner.homebanner .row input::placeholder{color:rgba(226,235,250,.80)!important}
+
+/* أعمار العقول الصغيرة أخيرًا حتى لا يغلبها زر gold المختار باللوبي */
+html body .kidsages.kidsages.kidsages.kidsages.kidsages.kidsages>button:nth-child(1){background:linear-gradient(145deg,#ec4899,#db2777)!important;color:#fff!important}
+html body .kidsages.kidsages.kidsages.kidsages.kidsages.kidsages>button:nth-child(2){background:linear-gradient(145deg,#38bdf8,#2563eb)!important;color:#fff!important}
+html body .kidsages.kidsages.kidsages.kidsages.kidsages.kidsages>button:nth-child(3){background:linear-gradient(145deg,#4ade80,#16a34a)!important;color:#fff!important}
+
+/* أزرار رئيسية بلا كلاس (دخول/شراء/تجهيز/حفظ/تحدّيه/إضافة): كحلية بنص وأيقونة بيضاء */
+html body button:not([class]):not([class]):not([class]):not([class]):not([class]):not([class]){background:linear-gradient(145deg,var(--mr-navy),#155e9c)!important;color:#fff!important;border:1px solid var(--mr-navy)!important;box-shadow:0 10px 24px rgba(16,42,77,.26)!important}
+html body button:not([class]):not([class]):not([class]):not([class]):not([class]):not([class]) svg{fill:#fff!important}
+
+/* ===== شطرنج الجوال 2026-12-29: رقعة أكبر بعرض الشاشة + أزرار تحتها + خلفية داكنة (الكمبيوتر كما هو) ===== */
+@media(max-width:899px){
+ html:has(.chesscard){background:#081426!important}
+ html:has(.chesscard) body{background:linear-gradient(180deg,#081426,#0b1f3d 420px,#081426)!important}
+ html body .card.chesscard.chesscard.chesscard{width:calc(100vw - 8px)!important;max-width:none!important;padding:12px 8px 16px!important;background:linear-gradient(180deg,#0b1f3d,#102a4d 55%,#0a1830)!important;border:1px solid rgba(125,211,252,.45)!important;color:#fff!important;box-shadow:0 22px 48px rgba(11,31,61,.45)!important}
+ html body .chesscard.chesscard .chesshead,html body .chesscard.chesscard .chesshead b{color:#fff!important;font-size:17px}
+ html body .chesscard.chesscard .chesshead .muted{color:#c7ddf5!important}
+ html body .chesscard.chesscard .chesslayout{flex-direction:column!important;gap:12px!important}
+ html body .chesscard.chesscard .chessmain{order:1!important;width:100%!important}
+ html body .chesscard.chesscard .chessboardwrap{width:100%!important;max-width:none!important}
+ html body .chesscard.chesscard .chessboard{width:100%!important;border:3px solid #0a1830!important;box-shadow:0 16px 36px rgba(0,0,0,.55)!important}
+ html body .chesscard.chesscard .chessnames{color:#fff!important;font-size:17px!important;margin:7px 2px!important;min-height:26px!important}
+ html body .chesscard.chesscard .chessside{order:2!important;flex:none!important;width:100%!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:9px!important;direction:rtl}
+ html body .chesscard.chesscard .chessside .turnbanner{grid-column:1/-1!important;background:linear-gradient(145deg,#155e9c,#0ea5e9)!important;border:1px solid rgba(125,211,252,.65)!important;color:#fff!important;font-size:16.5px!important;font-weight:900!important;text-align:center!important;padding:12px 10px!important;border-radius:16px!important;box-shadow:0 10px 24px rgba(14,165,233,.30)!important}
+ html body .chesscard.chesscard .chessside .chesslast{grid-column:1/-1!important;color:#c7ddf5!important;text-align:center!important;margin:0!important;font-size:13.5px!important}
+ html body .chesscard.chesscard.chesscard.chesscard.chesscard.chesscard .chessside>button{background:rgba(255,255,255,.13)!important;border:1px solid rgba(125,211,252,.45)!important;color:#fff!important;min-height:56px!important;font-size:14.5px!important;font-weight:800!important;padding:9px 4px!important;border-radius:16px!important;box-shadow:none!important}
+ html body .chesscard.chesscard.chesscard.chesscard.chesscard.chesscard .chessside>button:hover,html body .chesscard.chesscard.chesscard.chesscard.chesscard.chesscard .chessside>button:active{background:rgba(255,255,255,.22)!important}
+ html body .chesscard.chesscard.chesscard.chesscard.chesscard.chesscard .chessside>button svg{fill:#facc15!important;color:#facc15!important}
+}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
