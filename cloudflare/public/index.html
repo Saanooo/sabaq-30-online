@@ -502,6 +502,14 @@ button:disabled svg{fill:#77839a!important}
 .featgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feat{cursor:pointer;text-align:center;padding:14px 8px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(199,219,255,.12);transition:transform .12s}.feat:active{transform:scale(.96)}.feat b{display:block;margin-top:6px}.feat small{color:#98a5ba}
 .wheel{width:210px;height:210px;margin:14px auto;border-radius:50%;position:relative;background:conic-gradient(#f59e0b 0 45deg,#3b82f6 45deg 90deg,#ec4899 90deg 135deg,#22c55e 135deg 180deg,#8b5cf6 180deg 225deg,#ef4444 225deg 270deg,#06b6d4 270deg 315deg,#eab308 315deg 360deg);box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 0 0 10px rgba(255,255,255,.14);transition:transform 3.2s cubic-bezier(.12,.8,.16,1)}
 .wheel:after{content:'★';color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.35);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px}
+.wheelwrap{position:relative;width:230px;margin:18px auto 14px}
+.wheelwrap .wheel{margin:0 auto}
+.wheelpointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:3;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:24px solid #102a4d;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.wlab{position:absolute;left:50%;top:50%;width:70px;margin:-12px 0 0 -35px;text-align:center;color:#fff;font-weight:900;font-size:18px;line-height:1;text-shadow:0 2px 5px rgba(0,0,0,.55);pointer-events:none;z-index:1}
+.wlab small{display:block;font-size:11px;font-weight:800}
+.wheelresult{margin:14px auto 4px;padding:16px;border-radius:18px;background:linear-gradient(145deg,#f59e0b,#f97316);color:#fff;font-size:20px;font-weight:900;box-shadow:0 12px 30px rgba(249,115,22,.4);animation:wheelpop .45s ease}
+.wheelresult small{display:block;font-size:14px;font-weight:700;margin-top:4px}
+@keyframes wheelpop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 .chatbox{margin-top:12px;border-top:1px solid rgba(199,219,255,.12);padding-top:10px}.chatmsgs{max-height:170px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:8px 0}
 .chatmsg{align-self:flex-start;background:rgba(255,255,255,.07);padding:7px 11px;border-radius:14px;max-width:86%;font-size:14px}.chatmsg.mine{align-self:flex-end;background:linear-gradient(145deg,#2563eb,#1d4ed8);color:#fff}.chatmsg b{color:#f6c453;font-size:12px;display:block}.chatmsg.mine b{color:#bfdbfe}
 .quickchat{display:flex;gap:6px;flex-wrap:wrap}.quickchat button{width:auto;min-height:36px;padding:6px 12px;font-size:13px;border-radius:999px}
@@ -2350,7 +2358,7 @@ function header(compact){renderNav();const xp=me.points%500,xpProg=Math.min(100,
 <button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button>
 <button class="gearbtn shareiconbtn" onclick="shareGame(this)" title="شارك اللعبة / ادعُ رفقاتك" aria-label="شارك اللعبة">${ic('share','#fff')}</button>
 <button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}<span class="who">${nameSpan(me,me.dev?' • المطوّر':'')}<span class="toptitle">${ic(TITLE_ICON[me.title]||'medal','#ffd978')}<span class="tt">${esc(me.title||'لاعب جديد')}${playerCard&&playerCard.winStreak?' • سلسلة فوز '+playerCard.winStreak:''}</span></span><span class="lvlrow"><span class="lvlnum">${me.level}</span><span class="lvlbar"><div style="width:${prog}%"></div></span><span class="xpcount">خبرة ${xp}/500</span></span></span></button>
-<div class="curchips"><button class="curchip" onclick="shopView('pack')" title="شراء النجوم">${ic('star')} ${me.stars} <span class="plusmini">${ic('plus','#fff')}</span></button>
+<div class="curchips"><button class="curchip" onclick="shopView('pack')" title="شراء النجوم">${ic('star')} <span id="starchip">${me.stars}</span> <span class="plusmini">${ic('plus','#fff')}</span></button>
 <button class="curchip" onclick="boardView()">${ic('trophy')} ${me.points}</button></div></div>
 `}
 async function shareGame(btn){const url='https://sabaq-30-online.hassanalasali3.workers.dev';const text='تعال العب معي MindRace – سباق العقول!\nلعبة أسئلة ومعلومات متنوعة أونلاين، كل واحد من جواله.\n\n1) افتح الرابط وسجّل حسابك:\n'+url+'\n2) روح لقسم «الأصدقاء» وابحث عن اسمي «'+(me?me.name:'')+'» وضيفني صديق.\n3) بنعمل غرفة وبنلعب مع بعض';
@@ -2645,19 +2653,25 @@ async function tournamentView(){clearInterval(poll);setSection('events');window.
  }catch(e){alert(e.message);home()}}
 function rewardsView(){clearInterval(poll);setSection('events');window.scrollTo({top:0,left:0,behavior:'instant'});const h=hubCache;
  $('app').innerHTML=header()+`<div class="card" style="text-align:center"><h3 style="justify-content:center">${ic('wheel','#f472b6')} عجلة الحظ</h3>
- <div class="wheel" id="wheel"></div>
+ <div class="wheelwrap"><div class="wheelpointer"></div><div class="wheel" id="wheel">${WHEEL_PRIZES.map((v,i)=>`<span class="wlab" style="transform:rotate(${i*45+22.5}deg) translateY(-80px)">${v}<small>نجمة</small></span>`).join('')}</div></div>
+ <div id="wheelresult">${wheelResult}</div>
  <button class="gold" ${h&&h.wheelSpun&&!inventory['wheel-extra']?'disabled':''} onclick="spinWheel(this)">${h&&h.wheelSpun?(inventory['wheel-extra']?'دوّر لفة إضافية (عندك '+inventory['wheel-extra']+')':'دوّرت اليوم، ارجع بكرا'):'دوّر عجلة الحظ'}</button>
- <p class="muted" id="wheelmsg"></p>
  <p>سلسلة دخولك: <b>${h?h.loginStreak:0} يوم ${ic('flame','#ff8a3d')}</b></p>
  <button ${h&&h.loginClaimed?'disabled':''} onclick="claimLogin()">${h&&h.loginClaimed?'استلمت جائزة اليوم ✓':'استلم جائزة الدخول اليومية'}</button>
  <button class="alt" onclick="home()">رجوع للرئيسية</button></div>`;
  refreshHub().then(n=>{if(n&&document.getElementById('wheel')&&!wheelBusy&&(JSON.stringify(n)!==JSON.stringify(h)))rewardsView()})}
 async function claimLogin(){try{const j=await api('claimlogin',{});hubCache=j.hub;await loadMe();alert('مبروك! +'+j.reward+' نجمة، سلسلتك '+j.streak+' يوم');rewardsView()}catch(e){alert(e.message)}}
-let wheelBusy=false;
-async function spinWheel(btn){if(wheelBusy)return;wheelBusy=true;btn.disabled=true;
+const WHEEL_PRIZES=[20,50,30,100,40,200,60,500];
+let wheelBusy=false,wheelDeg=0,wheelResult='';
+async function spinWheel(btn){if(wheelBusy)return;wheelBusy=true;btn.disabled=true;wheelResult='';const res=$('wheelresult');if(res)res.innerHTML='';
  try{const j=await api('spinwheel',{});const w=$('wheel');
-  w.style.transform=`rotate(${1440+(7-j.index)*45+22}deg)`;
-  setTimeout(async()=>{$('wheelmsg').textContent='مبروك! ربحت '+j.reward+' نجمة';if(j.inventory)inventory=j.inventory;await loadMe();refreshHub();wheelBusy=false;rewardsView()},3300);
+  const target=(360-(j.index*45+22.5))%360,cur=((wheelDeg%360)+360)%360;
+  wheelDeg+=1440+((target-cur+360)%360);
+  w.style.transform=`rotate(${wheelDeg}deg)`;
+  setTimeout(async()=>{if(j.inventory)inventory=j.inventory;await loadMe();await refreshHub();
+   wheelResult=`<div class="wheelresult">مبروك! ربحت ${j.reward} نجمة<small>أُضيفت لرصيدك، صار عندك ${me.stars} نجمة</small></div>`;
+   const chip=$('starchip');if(chip)chip.textContent=me.stars;
+   wheelBusy=false;rewardsView()},3350);
  }catch(e){alert(e.message);wheelBusy=false;btn.disabled=false}}
 /* ===== room chat + voice (WebRTC mesh, signaling via server polling) ===== */
 let voiceOn=false,voiceStream=null,peers={},seenSignals=new Set(),chatSig='';
