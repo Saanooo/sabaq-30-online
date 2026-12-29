@@ -1494,6 +1494,10 @@ html body button:not([class]):not([class]):not([class]):not([class]):not([class]
  html body .chesscard.chesscard .chessboardwrap{width:100%!important;max-width:100%!important;margin-inline:auto!important;box-sizing:border-box!important}
  html body .chesscard.chesscard .chessboard{width:100%!important;margin-inline:auto!important;box-sizing:border-box!important}
 }
+
+/* ===== 2026-12-29 ج: خلفية حاوية البار العلوي الكامل كحلية متناسقة (المربعات الداخلية كما هي) ===== */
+html body .topbar:not(.mini){background:linear-gradient(125deg,var(--mr-navy2) 0%,#124a8a 48%,#0f7fc0 76%,var(--mr-teal) 100%)!important;border:1px solid rgba(125,211,252,.55)!important;box-shadow:0 18px 42px rgba(16,42,77,.30)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .topbar:not(.mini) button.gearbtn:not(.shareiconbtn){border-color:rgba(186,225,255,.65)!important;box-shadow:0 8px 20px rgba(3,12,28,.45)!important}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
