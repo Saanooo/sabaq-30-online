@@ -650,7 +650,7 @@ const api={
  async spinwheel(b,u){const day=dayKey();let extra=false;
   if(!(await claim(u.id,'wheel:'+day))){if(!(await consumeInv(u.id,'wheel-extra')))return json(400,{error:'دوّرت العجلة اليوم، أو اشتري لفة إضافية بالنجوم من المتجر'});extra=true}
   const prizes=[20,50,30,100,40,200,60,500];const idx=Math.floor(Math.random()*prizes.length);const reward=prizes[idx];
-  await run('UPDATE users SET stars=stars+? WHERE id=?',reward,u.id);return json(200,{ok:true,reward,index:idx,prizes,extra,inventory:await getInv(u.id)})},
+  await run('UPDATE users SET stars=stars+? WHERE id=?',reward,u.id);return json(200,{ok:true,reward,index:idx,prizes,extra,stars:u.stars+reward,inventory:await getInv(u.id)})},
  async daily(b,u){await ensureFeatures();const day=dayKey();
   const done=await one('SELECT * FROM daily_results WHERE user_id=? AND day=?',u.id,day);
   let sess=await kvGet(u.id,'daily:'+day);
