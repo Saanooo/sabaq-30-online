@@ -1350,12 +1350,59 @@ button.homeyellow:hover{background:#eab308!important}
 .kidsages.kidsages>button:nth-child(2):hover{background:#1d4ed8!important}
 .kidsages.kidsages>button:nth-child(3):hover{background:#15803d!important}
 .kidsages.kidsages>button.gold{border-color:#fff!important;box-shadow:0 0 0 2px rgba(23,32,51,.75) inset!important;color:#fff!important}
+
+/* ===== MindRace 2026-12-29: لوحة ألوان موحدة كحلي/سماوي/ذهبي ===== */
+:root{--mr-navy:#102a4d;--mr-navy2:#0b1f3d;--mr-sky:#0ea5e9;--mr-sky2:#38bdf8;--mr-teal:#0e9e7a;--mr-gold:#f5b301;--mr-gold2:#facc15;--mr-ink:#14213d;--mr-muted:#5b6b82;--mr-line:#dbe6f3;--mr-soft:#f4f8fd;--mr-card:#fff;--mr-shadow:0 14px 36px rgba(16,42,77,.12);--mr-shadow-sm:0 6px 18px rgba(16,42,77,.08)}
+html{background:linear-gradient(180deg,#eef6ff 0,#fff 340px)!important}
+body{background:transparent!important;color:var(--mr-ink)!important}
+body::before{background:radial-gradient(720px 360px at 88% -80px,rgba(56,189,248,.20),transparent 62%),radial-gradient(620px 340px at 4% 105%,rgba(245,179,1,.14),transparent 62%)!important}
+.wrap{max-width:1180px;padding:14px 14px 118px}
+.card:not(.homebanner),.homecard:not(.homebanner),.profcard,.friendspage,.settingscard,.boardcard,.gamecard,.chesscard,.kidscard{background:linear-gradient(180deg,#fff,#f8fbff)!important;border:1px solid var(--mr-line)!important;border-radius:24px!important;box-shadow:var(--mr-shadow-sm)!important;color:var(--mr-ink)!important}
+.card h3{color:var(--mr-navy)!important;letter-spacing:0}
+.muted{color:var(--mr-muted)!important}
+.topbar{background:rgba(255,255,255,.92)!important;border:1px solid rgba(219,230,243,.95)!important;border-radius:24px!important;box-shadow:var(--mr-shadow)!important;padding:8px!important}
+.nav{background:rgba(16,42,77,.97)!important;border-top:1px solid rgba(255,255,255,.14)!important;box-shadow:0 -14px 34px rgba(16,42,77,.28)!important}
+.nav button{color:#bcd6f5!important}.nav button:hover{background:rgba(255,255,255,.08)!important}.nav button.on{color:#fff!important}.nav button.on .navic{background:linear-gradient(145deg,var(--mr-gold2),var(--mr-gold))!important;color:#3a2700!important}.nav button.on svg{fill:#3a2700!important}.nav .navic{position:relative;border-radius:999px!important}
+.navbadge{position:absolute;top:-7px;inset-inline-end:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--mr-navy)}
+.homebanner{background:linear-gradient(125deg,var(--mr-navy2) 0%,#124a8a 48%,#0f7fc0 76%,var(--mr-teal) 100%)!important;border:1px solid rgba(125,211,252,.55)!important;box-shadow:0 22px 48px rgba(16,42,77,.30)!important;overflow:hidden;position:relative}
+.homebanner::after{content:'';position:absolute;width:280px;height:280px;border-radius:50%;inset-inline-end:-90px;top:-130px;background:radial-gradient(circle,rgba(250,204,21,.34),transparent 66%);pointer-events:none}
+.homebanner>*{position:relative;z-index:1}
+button:not(.chsq):not(.homegreen):not(.homeyellow):not(.quickbtn):not(.qodbtn),button.alt,.sharebtn,.bellbtn,.chessside button,.quickchat button,.leaguetabs button,.shoptabs button,.mode,.opt{background:#eef4fb!important;color:var(--mr-navy)!important;border:1px solid #cfdff2!important;border-radius:16px!important;box-shadow:none!important}
+button:not(.chsq):not(.homegreen):not(.homeyellow):not(.quickbtn):not(.qodbtn):hover,.mode:hover,.opt:hover{background:#dfeefc!important;border-color:#a9c8ea!important}
+button.gold:not(.homegreen),button.blue:not(.homeyellow){background:linear-gradient(145deg,#155e9c,#0ea5e9)!important;color:#fff!important;border-color:#0b6ea8!important;box-shadow:0 10px 24px rgba(14,165,233,.28)!important}
+button.homegreen{background:linear-gradient(145deg,var(--mr-navy),#155e9c)!important;border-color:var(--mr-navy)!important;color:#fff!important;box-shadow:0 12px 26px rgba(16,42,77,.28)!important}
+button.homeyellow{background:linear-gradient(145deg,var(--mr-gold2),var(--mr-gold))!important;border-color:#d99a00!important;color:#3a2700!important;box-shadow:0 10px 24px rgba(245,179,1,.30)!important}
+button.quickbtn{background:linear-gradient(145deg,#facc15,#f59e0b)!important;color:#3a2700!important;border:1px solid #d97706!important;box-shadow:0 14px 30px rgba(245,158,11,.38)!important;font-size:19px!important}
+button.quickbtn:hover{filter:brightness(1.04)}
+button.qodbtn{background:linear-gradient(145deg,#7c3aed,#0ea5e9)!important;color:#fff!important;border:1px solid #6d28d9!important;box-shadow:0 12px 28px rgba(124,58,237,.30)!important}
+.mode.on,.opt.sel,.shoptabs button.gold,.leaguetabs button.gold{background:#dbeafe!important;border-color:var(--mr-sky)!important;color:var(--mr-navy)!important;box-shadow:0 0 0 1px var(--mr-sky) inset!important}
+.feat,.moderow,.score,.stat,.setrow,.award,.item,.shop .item{background:#fff!important;border:1px solid var(--mr-line)!important;box-shadow:0 5px 16px rgba(16,42,77,.05)!important}
+.feat:hover,.moderow:hover{border-color:#9fc7ec!important;transform:translateY(-1px)}
+.flatic,.modeic,.featic{border-radius:50%!important}
+input,select{background:#fff!important;border:1.5px solid #b9cfe6!important;color:var(--mr-ink)!important;border-radius:16px!important}
+input:focus,select:focus{border-color:var(--mr-sky)!important;box-shadow:0 0 0 4px rgba(14,165,233,.16)!important}
+.curchip,.gearbtn{background:#eef4fb!important;border:1px solid var(--mr-line)!important;color:var(--mr-navy)!important}
+.topbar button.gearbtn.shareiconbtn{background:linear-gradient(145deg,#22c55e,#15803d)!important;border-color:#15803d!important;color:#fff!important}
+.topbar button.gearbtn:not(.shareiconbtn){background:var(--mr-navy)!important;border-color:var(--mr-navy)!important;color:#fff!important}
+.kidsages.kidsages>button:nth-child(1){background:linear-gradient(145deg,#ec4899,#db2777)!important;border-color:#be185d!important;color:#fff!important}
+.kidsages.kidsages>button:nth-child(2){background:linear-gradient(145deg,#38bdf8,#2563eb)!important;border-color:#1d4ed8!important;color:#fff!important}
+.kidsages.kidsages>button:nth-child(3){background:linear-gradient(145deg,#4ade80,#16a34a)!important;border-color:#15803d!important;color:#fff!important}
+.playercard{background:linear-gradient(135deg,var(--mr-navy2),#124a8a 58%,#0e7490)!important;color:#fff!important;border:1px solid rgba(125,211,252,.55)!important;box-shadow:0 20px 44px rgba(16,42,77,.30)!important;overflow:hidden;position:relative}
+.playercard h3,.playercard .pname{color:#fff!important}.playercard .muted{color:#c7ddf5!important}
+.playercard .stat{background:rgba(255,255,255,.11)!important;border:1px solid rgba(255,255,255,.20)!important;color:#fff!important;box-shadow:none!important}
+.playercard .stat .k{color:#c7ddf5!important}
+.streakchip{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(145deg,#fff7ed,#ffedd5);border:1px solid #fdba74;color:#9a3412;border-radius:999px;padding:6px 12px;font-weight:900}
+.expertbar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}.expertbar>div{height:100%;background:linear-gradient(90deg,var(--mr-sky),var(--mr-teal),var(--mr-gold));border-radius:999px}
+.challengebox{background:linear-gradient(135deg,#fff7ed,#fef3c7)!important;border:1px solid #f59e0b!important}
+.qodcard{background:linear-gradient(135deg,#f5f3ff,#eff6ff 58%,#fffbeb)!important;border:1px solid #c4b5fd!important}
+@media(min-width:900px){.homelayout{grid-template-columns:minmax(0,1fr) 320px!important}.wrap{padding-inline:22px}.card{padding:22px!important}}
+@media(max-width:640px){.wrap{padding:10px 10px 112px}.topbar{border-radius:20px!important}.card{border-radius:20px!important;padding:16px!important}.homebanner h2{font-size:22px!important}}
 </style></head><body><div class="wrap" id="app"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div id="bottomnav"></div>
 <script>
 let soloDiff=localStorage.getItem('s30diff')||'medium';
 let token=localStorage.getItem('s30token')||'',me=null,items=[],owned=[],inventory={},countries=[],modesList=[],roomCode=localStorage.getItem('s30room')||'',room=null,poll=null,orderSel=[],pickSel=[],section='play';
 let lastRoomSig='',roomSeq=0,lastQScrollKey='',serverOffset=0,pendingAns=null,pendingBuzz=false,pendingPicks=false,optimisticBid=null;
-let chatOpen=false,needLobbyScroll=false;
+let chatOpen=false,needLobbyScroll=false,playerCard=null,pendingChallenges=0,qodState=null,challengesCache=null;
 function kidsQHTML(t){const n=(String(t).match(EMOJI_RE)||[]).length;return esc(t).replace(EMOJI_RE,m=>'<span class="qemoji'+(n>2?' many':'')+'">'+flatEmojiHTML(m)+'</span>')}
 function toggleChat(){chatOpen=!chatOpen;if(room)renderRoom(true)}
 function qKey(st){if(!st)return'';const q=st.question||{};return [st.mode,st.modeIndex,st.round,st.deadline,q.q||'',q.visual?JSON.stringify(q.visual):'',st.phase==='pickcat'?'pickcat':''].join('|')}
@@ -2182,7 +2229,7 @@ function questionVisualHTML(q){const v=q&&q.visual;if(!v)return'';
  return `<div class="qvisual"><div class="qvfallback"><span class="qvglyph">${glyph}</span><span>${label}</span></div><img src="${src}" ${srcset?`srcset="${srcset}" sizes="262px"`:''} alt="" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" style="object-position:${pos}" onload="this.classList.add('on')" onerror="this.remove()"></div>${credit}`}
 
 async function boot(){if(token){try{await loadMe();return home()}catch{token='';localStorage.removeItem('s30token')}}loginView()}
-async function loadMe(){const j=await api('me');me=j.user;account=j.account||null;items=j.items;owned=j.owned;inventory=j.inventory||{};countries=j.countries;modesList=(j.modes||[]).filter(m=>m[0]!=='auction')}
+async function loadMe(){const j=await api('me');me=j.user;account=j.account||null;items=j.items;owned=j.owned;inventory=j.inventory||{};countries=j.countries;modesList=(j.modes||[]).filter(m=>m[0]!=='auction');playerCard=j.card||playerCard;pendingChallenges=j.pendingChallenges||0}
 function loginView(){setSection('login');renderNav();$('app').innerHTML=`<div class="hero"><div class="herologo">${ic('clock','#fff')}</div><div class="big">MindRace – سباق العقول</div><p>معلومات متنوعة بلا رياضة • العب مع أصدقائك أونلاين</p></div>
 <div class="card"><h3>${ic('wave')} أهلًا بك</h3>
 <input id="username" placeholder="اسم المستخدم" autocomplete="username" aria-label="اسم المستخدم"><input id="password" type="password" placeholder="كلمة السر" autocomplete="current-password" aria-label="كلمة السر">
@@ -2195,13 +2242,13 @@ async function doRegister(){try{const j=await api('register',{username:$('userna
 function nameSpan(p,extra=''){return `<span class="nm" ${p&&p.nameColor?`style="color:${p.nameColor}"`:''}>${flatText(p?p.name:'')}${extra}</span>`}
 function renderNav(){const n=$('bottomnav');if(!n)return;if(!me||section==='login'){n.innerHTML='';return}n.innerHTML=`<div class="nav">
 <button class="${section==='play'?'on':''}" onclick="home()"><span class="navic">${ic('gamepad',section==='play'?'#fff':'#8b93a5')}</span>اللعب</button>
-<button class="${section==='friends'?'on':''}" onclick="friendsView()"><span class="navic">${ic('users',section==='friends'?'#fff':'#8b93a5')}</span>الأصدقاء</button>
+<button class="${section==='friends'?'on':''}" onclick="friendsView()"><span class="navic">${ic('users',section==='friends'?'#3a2700':'#bcd6f5')}${pendingChallenges?'<span class="navbadge">'+pendingChallenges+'</span>':''}</span>الأصدقاء</button>
 <button class="${section==='shop'?'on':''}" onclick="shopView()"><span class="navic">${ic('cart',section==='shop'?'#fff':'#8b93a5')}</span>المتجر</button>
 <button class="${section==='board'?'on':''}" onclick="boardView()"><span class="navic">${ic('trophy',section==='board'?'#fff':'#8b93a5')}</span>الصدارة</button></div>`}
 function header(compact){renderNav();const xp=me.points%500,xpProg=Math.min(100,Math.round(xp/5));if(compact)return `<div class="topbar mini"><button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button><button class="gearbtn shareiconbtn" onclick="shareGame(this)" title="شارك اللعبة / ادعُ رفقاتك" aria-label="شارك اللعبة">${ic('share','#fff')}</button><span class="xpmini" title="عدّاد الخبرة">مستوى ${me.level}<span class="lvlbar"><div style="width:${xpProg}%"></div></span>خبرة ${xp}/500</span><button class="miniava" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}</button></div>`;const prog=Math.min(100,Math.round((me.points%500)/5));return `<div class="topbar">
 <button class="gearbtn" onclick="settingsView()" title="الإعدادات">${ic('gear','#cfd6e2')}</button>
 <button class="gearbtn shareiconbtn" onclick="shareGame(this)" title="شارك اللعبة / ادعُ رفقاتك" aria-label="شارك اللعبة">${ic('share','#fff')}</button>
-<button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}<span class="who">${nameSpan(me,me.dev?' • المطوّر':'')}<span class="toptitle">${ic(TITLE_ICON[me.title]||'medal','#ffd978')}<span class="tt">${esc(me.title||'لاعب جديد')}</span></span><span class="lvlrow"><span class="lvlnum">${me.level}</span><span class="lvlbar"><div style="width:${prog}%"></div></span><span class="xpcount">خبرة ${xp}/500</span></span></span></button>
+<button class="profilepill" onclick="profileView()" title="ملفي">${avatarHTML(me,1,0,0,1)}<span class="who">${nameSpan(me,me.dev?' • المطوّر':'')}<span class="toptitle">${ic(TITLE_ICON[me.title]||'medal','#ffd978')}<span class="tt">${esc(me.title||'لاعب جديد')}${playerCard&&playerCard.winStreak?' • سلسلة فوز '+playerCard.winStreak:''}</span></span><span class="lvlrow"><span class="lvlnum">${me.level}</span><span class="lvlbar"><div style="width:${prog}%"></div></span><span class="xpcount">خبرة ${xp}/500</span></span></span></button>
 <div class="curchips"><button class="curchip" onclick="shopView('pack')" title="شراء النجوم">${ic('star')} ${me.stars} <span class="plusmini">${ic('plus','#fff')}</span></button>
 <button class="curchip" onclick="boardView()">${ic('trophy')} ${me.points}</button></div></div>
 `}
@@ -2209,13 +2256,12 @@ async function shareGame(btn){const url='https://sabaq-30-online.hassanalasali3.
  if(navigator.share){try{await navigator.share({title:'MindRace – سباق العقول',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}
  if(btn){const old=btn.innerHTML;btn.innerHTML=ok?'✓ اننسخ! الصقه وابعته لرفقاتك':'انسخ الرابط: '+url;setTimeout(()=>{btn.innerHTML=old},2600)}}
-function home(){clearInterval(poll);setSection('play');const feats=[['clock','#60a5fa','التحدي اليومي','أسئلة اليوم ونجوم','dailyView()'],['trophy','#f5b301','بطولة الأسبوع','دوريات وصدارة','tournamentView()'],['dice','#f472b6','عجلة الحظ','جوائز يومية','rewardsView()'],['gem','#a78bfa','الدوريات','اصعد للماسي','boardView()'],['medal','#4ade80','الجوائز الحصرية','تُربح باللعب بس','awardsView()'],['users','#38bdf8','الأصدقاء','ادعُ رفقاتك والعبوا','friendsView()']];
+function home(){clearInterval(poll);setSection('play');const feats=[['clock','#60a5fa','التحدي اليومي','أسئلة اليوم ونجوم','dailyView()'],['trophy','#f5b301','بطولة الأسبوع','دوريات وصدارة','tournamentView()'],['dice','#f472b6','عجلة الحظ','جوائز يومية','rewardsView()'],['gem','#a78bfa','الدوريات','اصعد للماسي','boardView()'],['medal','#4ade80','الجوائز الحصرية','تُربح باللعب بس','awardsView()'],['users','#38bdf8','الأصدقاء','ادعُ رفقاتك والعبوا','friendsView()'],['sparkles','#a78bfa','سؤال اليوم','نجوم مضاعفة ×2','qodView()'],['chart','#0ea5e9','بطاقة لاعب','أقوى قسم ودقتك','profileView()']];
 $('app').innerHTML=header()+`<div class="homelayout"><div class="homemain">
 <section class="card homecard homebanner"><h2>${ic('clock','#ffd978')} MindRace – سباق العقول</h2><p>معلومات متنوعة بلا رياضة، العب مع أصدقائك أونلاين من لاعبين إلى 4</p>
-<button class="gold homegreen" onclick="createRoom()">${ic('plus','#eef2f8')} إنشاء غرفة جديدة</button>
+<button class="quickbtn" onclick="quickRoom()">${ic('bolt','#3a2700')} غرفة سريعة — لاقي خصم فورًا</button><button class="gold homegreen" onclick="createRoom()">${ic('plus','#eef2f8')} إنشاء غرفة جديدة</button>
 <div class="row"><input id="code" placeholder="رمز الغرفة" inputmode="numeric" autocomplete="one-time-code" aria-label="رمز الغرفة"><button class="blue homeyellow" onclick="joinRoom()">${ic('door','#3a2700')} انضمام</button></div>
-${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')} العودة لغرفتي ${roomCode}</button>`:''}</section>
-<section class="card homecard"><h3>${ic('robot')} العب لحالك ضد الكمبيوتر</h3>
+${roomCode?`<button class="alt" onclick="enterRoom('${roomCode}')">${ic('back')} العودة لغرفتي ${roomCode}</button>`:''}</section>${homeExtrasHTML()}<section class="card homecard"><h3>${ic('robot')} العب لحالك ضد الكمبيوتر</h3>
 <p class="muted">مباراة فردية كاملة ضد خصم كمبيوتر، اختر الصعوبة وكلما صعّبتها كبرت مكافأة الفوز. الأسئلة لا تتكرر عليك حتى تستنفد البنك كله.</p>
 <div class="modes diffmodes">${[['easy','سهل','مكافأة +10','#4ade80'],['medium','متوسط','مكافأة +25','#38bdf8'],['hard','صعب','مكافأة +50','#ff7a45'],['pro','محترف','مكافأة +100','#f5b301']].map(([d,n,b,c])=>`<div class="mode ${soloDiff===d?'on':''}" onclick="setDiff('${d}')">${flatIc('bolt',c)}<span>${n}<br><small class="muted">${b}</small></span></div>`).join('')}</div>
 <button class="gold homegreen" onclick="soloRoom()">${ic('robot','#eef2f8')} العب لحالك ضد الكمبيوتر</button></section>
@@ -2229,6 +2275,24 @@ function setDiff(d){soloDiff=d;localStorage.setItem('s30diff',d);home()}
 async function kidsRoom(age){try{const j=await api('solo',{difficulty:'easy',modes:['kids'],kidsAge:age});enterRoom(j.code)}catch(e){alert(e.message)}}
 async function soloRoom(){try{const j=await api('solo',{difficulty:soloDiff});enterRoom(j.code)}catch(e){alert(e.message)}}
 async function joinRoom(){try{const j=await api('joinroom',{code:$('code').value.trim()});enterRoom(j.code)}catch(e){alert(e.message)}}
+function homeExtrasHTML(){const c=playerCard;let h='';
+ if(pendingChallenges)h+=`<section class="card homecard challengebox"><h3>${flatIc('bell','#f59e0b')} عندك ${pendingChallenges} تحدي من رفقاتك</h3><p class="muted">في حدا ناطرك تلعب معه. افتح الأصدقاء واقبل التحدي.</p><button class="gold" onclick="friendsView()">${ic('users','#fff')} شوف التحديات</button></section>`;
+ h+=`<section class="card homecard qodcard"><h3>${flatIc('sparkles','#7c3aed')} سؤال اليوم المميز</h3><p class="muted">سؤال واحد كل يوم، وإذا جاوبت صح بتاخد نجوم مضاعفة ×2.</p><button class="qodbtn" onclick="qodView()">${ic('sparkles','#fff')} جاوب سؤال اليوم</button></section>`;
+ if(c)h+=`<section class="card homecard playercard"><h3>${flatIc('chart','#facc15')} بطاقة لاعب</h3><div class="stats"><div class="stat"><div class="v">${ic('flame','#ff8a3d')} ${c.winStreak||0}</div><div class="k">سلسلة فوز</div></div><div class="stat"><div class="v">${c.accuracy||0}%</div><div class="k">دقة الإجابات</div></div><div class="stat"><div class="v">${esc(c.strongest?c.strongest.cat:'—')}</div><div class="k">أقوى قسم</div></div><div class="stat"><div class="v">${(c.expertCats||[]).length}</div><div class="k">قسم خبير</div></div></div><button class="alt" onclick="profileView()">شوف بطاقتك كاملة</button></section>`;
+ return h}
+async function quickRoom(){try{const j=await api('quickroom',{});enterRoom(j.code);if(j.waiting)setTimeout(()=>alert('عم نلاقيلك خصم جاهز… أول ما يدخل لاعب بتبدأ المباراة فورًا'),350)}catch(e){alert(e.message)}}
+async function qodView(){clearInterval(poll);setSection('events');window.scrollTo({top:0,left:0,behavior:'instant'});$('app').innerHTML=header()+'<div class="card qodcard"><h3>'+ic('sparkles')+' سؤال اليوم</h3><p class="muted">عم نجيب سؤال اليوم…</p></div>';try{qodState=await api('dailyquestion');renderQod()}catch(e){alert(e.message);home()}}
+function renderQod(){const d=qodState;let h=header()+'<div class="card qodcard gamecard"><h3>'+flatIc('sparkles','#7c3aed')+' سؤال اليوم المميز</h3>';
+ if(d.done||!d.question)h+='<div class="big">جاوبت سؤال اليوم '+ic('check','#16a34a')+'</div><p style="text-align:center" class="muted">رجع بكرا لسؤال جديد ونجوم مضاعفة.</p>';
+ else{const q=d.question;h+=`<p style="text-align:center"><span class="streakchip">${ic('star','#d97706')} جائزة صح: ${d.reward} نجمة ×2</span></p><div class="muted" style="text-align:center">${catIcon(q.cat)} ${esc(q.cat||'')}</div>${questionVisualHTML(q)}<div class="big">${flatText(q.q)}</div>`+q.options.map((o,i)=>`<button class="opt" onclick="qodAnswer(${i},this)"><span class="letter">${['أ','ب','ج','د'][i]||'•'}</span>${flatText(o)}</button>`).join('')}
+ h+='<button class="alt" onclick="home()">رجوع للرئيسية</button></div>';$('app').innerHTML=h}
+let qodBusy=false;
+async function qodAnswer(i,btn){if(qodBusy)return;qodBusy=true;btn.classList.add('sel');document.querySelectorAll('#app .opt').forEach(b=>b.disabled=true);try{const j=await api('dailyquestionanswer',{choice:i});btn.classList.add(j.correct?'correct':'wrong');sfx(j.correct?'good':'buzz');if(j.card)playerCard=j.card;await loadMe();setTimeout(()=>{alert(j.correct?'صح! ربحت '+j.reward+' نجمة مضاعفة':'غلط، الإجابة الصحيحة: '+j.correctText);qodState={done:true};renderQod();qodBusy=false},650)}catch(e){alert(e.message);qodBusy=false;qodView()}}
+async function challengeFriend(id){try{const j=await api('challengefriend',{id});alert(j.already?'تحديك لسا ناطر رفيقك يقبل':'بعتنا التحدي لرفيقك، بيوصله إشعار داخل اللعبة');enterRoom(j.code)}catch(e){alert(e.message)}}
+async function respondChallenge(id,accept){try{const j=await api('respondchallenge',{id,accept});challengesCache=null;await loadMe();if(accept&&j.code)enterRoom(j.code);else friendsView()}catch(e){alert(e.message)}}
+function playerCardHTML(){const c=playerCard;if(!c)return'';const prog=(c.expertProgress||[]).map(x=>`<div class="setrow"><div><b>${esc(x.cat)} ${x.unlocked?'• خبير '+ic('crown','#d97706'):''}</b><span class="muted">${x.correct}/${x.need} إجابة صح • دقة ${x.accuracy}%${x.unlocked?' • أسئلة أصعب وجوائز أكبر بتحدي الفئة':''}</span><div class="expertbar"><div style="width:${Math.min(100,Math.round(x.correct/x.need*100))}%"></div></div></div></div>`).join('');
+ return `<div class="card profcard playercard"><h3>${flatIc('chart','#facc15')} بطاقة لاعب</h3><p><span class="streakchip">${ic('flame','#ea580c')} سلسلة فوز: ${c.winStreak||0} • الأفضل: ${c.bestStreak||0}</span></p><div class="stats"><div class="stat"><div class="v">${c.accuracy||0}%</div><div class="k">نسبة الصح</div></div><div class="stat"><div class="v">${c.correct||0}/${c.answered||0}</div><div class="k">إجابات صح</div></div><div class="stat"><div class="v">${esc(c.strongest?c.strongest.cat:'—')}</div><div class="k">أقوى قسم</div></div><div class="stat"><div class="v">${(c.expertCats||[]).length}</div><div class="k">مستوى خبير</div></div></div><p class="muted">مستوى الخبير: 25 إجابة صح بنفس القسم وبدقة 70% أو أكثر بيفتح أسئلة أصعب وجوائز أكبر بتحدي الفئة.</p>${prog||'<p class="muted">العب وجاوب صح لتظهر أقسامك القوية هون.</p>'}</div>`}
+
 function enterRoom(code){chatOpen=false;needLobbyScroll=true;window.scrollTo({top:0,left:0,behavior:'instant'});roomCode=code;localStorage.setItem('s30room',code);setSection('play');lastRoomSig='';pendingAns=null;pendingBuzz=false;pendingPicks=false;orderSel=[];pickSel=[];clearTimeout(poll);loadRoom()}
 async function loadRoom(){const seq=++roomSeq;try{const j=await api('room?code='+roomCode);if(seq!==roomSeq)return;
  if(optimisticBid&&Date.now()<optimisticBid.until&&j.state.mode==='auction'&&!j.state.auctionPicking&&j.state.currentBid<optimisticBid.amount){j.state.currentBid=optimisticBid.amount;j.state.bidder=me.id}
@@ -2255,7 +2319,7 @@ function renderRoom(force){const st=room.state,ps=room.players;const left=Math.m
    }
    else h+='<p class="muted">'+ic('hourglass')+' بانتظار المضيف ليبدأ…</p>';
  }else if(st.phase==='finished'){
-   const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} ${st.teamMode?(st.winnerTeam===null?'تعادل الفريقين!':'الفريق الفائز: فريق '+(st.winnerTeam+1)):'الفائز: '+esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حسابك.${st.soloBonus?' مكافأة الصعوبة +'+st.soloBonus+' '+ic('star'):''}${st.boostUsed&&st.boostUsed[me.id]?' • مضاعفة x2 انطبقت '+ic('flame','#ff8a3d'):''}</p>`;
+   const w=ps.find(p=>p.id===st.winner);h+=`<div class="big">${ic('trophy')} ${st.teamMode?(st.winnerTeam===null?'تعادل الفريقين!':'الفريق الفائز: فريق '+(st.winnerTeam+1)):'الفائز: '+esc(w?w.name:'')}</div><p style="text-align:center">أُضيفت النقاط والنجوم إلى حسابك.${st.soloBonus?' مكافأة الصعوبة +'+st.soloBonus+' '+ic('star'):''}${st.boostUsed&&st.boostUsed[me.id]?' • مضاعفة x2 انطبقت '+ic('flame','#ff8a3d'):''}${st.streakInfo&&st.streakInfo[me.id]&&st.streakInfo[me.id].streak?'<br><span class="streakchip">'+ic('flame','#ea580c')+' سلسلة فوز '+st.streakInfo[me.id].streak+' • مكافأة +'+st.streakInfo[me.id].bonus+' نجمة</span>':''}</p>`;
    if(st.host===me.id)h+='<button class="gold" onclick="startMatch()">'+ic('refresh','#eef2f8')+' العب مجددًا</button>';
  }else{
    if(st.mode==='know'){h+=`<div class="big">${modeIcon(st.mode)} ${modeName(st.mode)}</div><div class="thintimer ${left<=3?'low':''}"><div data-tbar="10" style="width:${Math.min(100,left/10*100)}%"></div></div><div style="text-align:center" class="muted" data-ttext="know">${left} ثوانٍ • 3 أخطاء وتخرج</div>`}
@@ -2308,9 +2372,9 @@ async function buzz(btn){if(pendingBuzz)return;pendingBuzz=true;if(btn){btn.disa
 function toggleOrder(o){if(pendingAns)return;orderSel=orderSel.includes(o)?orderSel.filter(x=>x!==o):[...orderSel,o];sfx('click');renderRoom(true)}
 async function submitOrder(btn){const sel=[...orderSel];orderSel=[];await answer(sel,btn)}
 async function leaveRoom(){if(voiceOn)await toggleVoice();await api('leave',{code:roomCode});roomCode='';localStorage.removeItem('s30room');home()}
-async function friendsView(){clearInterval(poll);setSection('friends');const j=friendsCache||await api('friends');friendsCache=j;api('friends').then(x=>{friendsCache=x;if(section==='friends'&&JSON.stringify(x)!==JSON.stringify(j))friendsView()}).catch(()=>{});
+async function friendsView(){clearInterval(poll);setSection('friends');const j=friendsCache||await api('friends');friendsCache=j;try{challengesCache=await api('challenges');pendingChallenges=challengesCache.pending||0}catch(e){}api('friends').then(x=>{friendsCache=x;if(section==='friends'&&JSON.stringify(x)!==JSON.stringify(j))friendsView()}).catch(()=>{});
  $('app').innerHTML=header()+`<div class="card friendspage"><h3><span class="friendsic">${ic('users','#4285f4')}</span> الأصدقاء</h3><button class="sharebtn" onclick="shareGame(this)">${ic('send','#fff')} شارك اللعبة / ادعُ رفقاتك</button><p class="muted">ابعتهن الرابط واتساب أو أي تطبيق، وبعد ما يسجّلوا بيضيفوك باسمك «${me.name}» من هون.</p><div class="row"><input id="fq" placeholder="ابحث بالاسم المستعار" aria-label="ابحث بالاسم المستعار"><button onclick="searchFriends()">بحث</button></div><div id="fres"></div>
- <h3><span class="friendsic">${ic('users','#4285f4')}</span> أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)}${nameSpan(f.user)}</span><span>${f.status==='accepted'?'صديق '+ic('check','#4ade80'):f.incoming?`<button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<div class="empty">'+icWrap('users','var(--surface2)')+'<p>لا أصدقاء بعد<br>ابحث عن صديقك وأضفه لتلعبا معًا</p></div>'}</div>`}
+ ${challengesCache&&challengesCache.challenges&&challengesCache.challenges.some(x=>x.incoming&&x.status==='pending')?'<h3>'+ic('bell','#f59e0b')+' تحديات وصلتك</h3>'+challengesCache.challenges.filter(x=>x.incoming&&x.status==='pending').map(x=>`<div class="score challengebox"><span class="who">${avatarHTML(x.user,1)}${nameSpan(x.user)} تحدّاك لمباراة</span><span><button style="width:auto;min-height:48px;padding:10px 16px" onclick="respondChallenge(${x.id},true)">اقبل والعب</button> <button class="alt" style="width:auto;min-height:48px;padding:10px 16px" onclick="respondChallenge(${x.id},false)">رفض</button></span></div>`).join(''):''}<h3><span class="friendsic">${ic('users','#4285f4')}</span> أصدقائي وطلباتي</h3>${j.friends.map(f=>`<div class="score"><span class="who">${avatarHTML(f.user,1)}${nameSpan(f.user)}</span><span>${f.status==='accepted'?`<button style="width:auto;min-height:48px;padding:10px 16px" onclick="challengeFriend(${f.user.id})">${ic('bolt','#fff')} تحدّيه</button>`:f.incoming?`<button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('accept',${f.user.id})">قبول</button>`:'بانتظار القبول'}</span></div>`).join('')||'<div class="empty">'+icWrap('users','var(--surface2)')+'<p>لا أصدقاء بعد<br>ابحث عن صديقك وأضفه لتلعبا معًا</p></div>'}</div>`}
 async function searchFriends(){const j=await api('search',{q:$('fq').value});$('fres').innerHTML=j.users.map(u=>`<div class="score"><span class="who">${avatarHTML(u,1)}${nameSpan(u)}</span><button style="width:auto;min-height:48px;padding:10px 18px" onclick="friendAct('request',${u.id})">${ic('plus','#fff')} إضافة</button></div>`).join('')||'<div class="empty"><p>لا نتائج مطابقة</p></div>'}
 async function friendAct(action,id){await api('friend',{action,id});friendsView()}
 let shopTab='avatar';
@@ -2373,7 +2437,7 @@ function profileView(){clearInterval(poll);setSection('profile');const prog=Math
  <div class="stat"><div class="v">${ic('gamepad')} ${me.games}</div><div class="k">مباراة</div></div>
  <div class="stat"><div class="v">${ic('medal')} ${me.wins}</div><div class="k">فوز</div></div></div></div>
  
- <div class="card profcard"><h3>${ic('user')} الحساب والاسم المستعار</h3>
+ ${playerCardHTML()}<div class="card profcard"><h3>${ic('user')} الحساب والاسم المستعار</h3>
  <p class="muted">الاسم الظاهر للاعبين في كل مكان هو اسمك المستعار فقط. إيميلك أو رقمك لا يظهر أبدًا للآخرين.</p>
  ${account&&account.nicknameIsDefault?'<p><b>اختر اسمك المستعار حتى يظهر بدل «لاعب»:</b></p>':''}
  <label class="muted">الاسم المستعار (nickname)</label>
